@@ -117,3 +117,11 @@ export const TREE = [
     ],
   },
 ];
+
+// Posición del primer género de cada letra en el Catalogue of Life (169.289 géneros de animales,
+// calculado el 20-12-2026). La web la usa como punto de partida y la ajusta si ha cambiado.
+export const LETTER_INDEX = {
+  A: 0, B: 17274, C: 24207, D: 40821, E: 47726, F: 56205, G: 58508, H: 63514, I: 71272,
+  J: 74146, K: 75128, L: 77730, M: 85324, N: 97625, O: 104568, P: 109635, Q: 134971,
+  R: 135339, S: 139610, T: 152495, U: 162444, V: 163575, W: 165306, X: 166235, Y: 167478, Z: 167963,
+};

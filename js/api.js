@@ -51,7 +51,8 @@ export async function getJSON(url, { spacing = 0, ttl = CONFIG.cacheDays * DAY }
         continue;
       }
       if (!res.ok) throw new Error(`Error ${res.status} en ${host}`);
-      const data = await res.json();
+      let data;
+      try { data = await res.json(); } catch { await sleep(1000 * 2 ** attempt); continue; }
       cacheSet(url, data, ttl);
       return data;
     }
@@ -312,26 +313,29 @@ export async function findSpecies(name) {
 // reverse=true) y después se piden las especies de cada género.
 const CLB = 'https://api.checklistbank.org/dataset/3LR/nameusage/search';
 const CLB_MAX = 100000;
-export const GENUS_PAGE = 500;
+export const GENUS_PAGE = 100;
+const CLB_SPACING = 700; // la API limita el ritmo: si se le piden muchas cosas seguidas, deja de responder un rato
 let genusTotal = null;
 
 export async function clbGenusPage(p) {
   const start = p * GENUS_PAGE;
   const base = `${CLB}?TAXON_ID=N&rank=genus&status=accepted&sortBy=NAME`;
   if (genusTotal == null || start + GENUS_PAGE <= CLB_MAX) {
-    const d = await getJSON(`${base}&limit=${GENUS_PAGE}&offset=${start}`, { ttl: 30 * DAY });
+    const d = await getJSON(`${base}&limit=${GENUS_PAGE}&offset=${start}`, { ttl: 30 * DAY, spacing: CLB_SPACING });
     genusTotal = d?.total ?? genusTotal;
     if (start + GENUS_PAGE <= CLB_MAX || genusTotal == null) return (d?.result || []).map(r => ({ id: r.usage.id, name: r.usage.name.scientificName }));
   }
   const end = Math.min(start + GENUS_PAGE, genusTotal);
   if (start >= end) return [];
-  const d = await getJSON(`${base}&limit=${end - start}&offset=${genusTotal - end}&reverse=true`, { ttl: 30 * DAY });
+  const d = await getJSON(`${base}&limit=${end - start}&offset=${genusTotal - end}&reverse=true`, { ttl: 30 * DAY, spacing: CLB_SPACING });
   return (d?.result || []).map(r => ({ id: r.usage.id, name: r.usage.name.scientificName })).reverse();
 }
 export const clbGenusTotal = () => genusTotal;
 
-export async function clbSpeciesOf(genusId, offset = 0) {
-  const d = await getJSON(`${CLB}?TAXON_ID=${encodeURIComponent(genusId)}&rank=species&status=accepted&sortBy=NAME&limit=1000&offset=${offset}`, { ttl: 30 * DAY });
+// Especies de varios géneros a la vez, ya ordenadas alfabéticamente (máximo 1000 por petición).
+export async function clbSpeciesOf(genusIds, offset = 0) {
+  const ids = genusIds.map(i => `TAXON_ID=${encodeURIComponent(i)}`).join('&');
+  const d = await getJSON(`${CLB}?${ids}&rank=species&status=accepted&sortBy=NAME&limit=1000&offset=${offset}`, { ttl: 30 * DAY, spacing: CLB_SPACING });
   return {
     total: d?.total ?? 0,
     items: (d?.result || []).map(r => ({
@@ -344,7 +348,7 @@ export async function clbSpeciesOf(genusId, offset = 0) {
 }
 
 export async function clbAnimalSpeciesTotal() {
-  const d = await getJSON(`${CLB}?TAXON_ID=N&rank=species&status=accepted&limit=1`, { ttl: 7 * DAY });
+  const d = await getJSON(`${CLB}?TAXON_ID=N&rank=species&status=accepted&limit=1`, { ttl: 7 * DAY, spacing: CLB_SPACING });
   return d?.total ?? null;
 }
 

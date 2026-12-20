@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS, TREE } from './config.js';
+import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX } from './config.js';
 import * as api from './api.js';
 import { cacheClear } from './cache.js';
 import {
@@ -628,20 +628,21 @@ async function genusAt(i) {
   return page[i % api.GENUS_PAGE] || null;
 }
 
-// Primer género cuyo nombre empieza por la letra (o va después): búsqueda binaria por páginas.
+// Primer género que empieza por la letra. LETTER_INDEX (config.js) da una posición calculada
+// de antemano; aquí solo se ajusta mirando la página de géneros de alrededor, porque el
+// Catalogue of Life se actualiza y las posiciones pueden moverse un poco.
 async function genusIndexFor(letter) {
-  await api.clbGenusPage(0);
-  const total = api.clbGenusTotal();
-  const pages = Math.ceil(total / api.GENUS_PAGE);
-  let lo = 0, hi = pages - 1;
-  while (lo < hi) {
-    const mid = Math.ceil((lo + hi) / 2);
-    const first = (await api.clbGenusPage(mid))[0];
-    if (first && first.name.toUpperCase() < letter) lo = mid; else hi = mid - 1;
+  let i = LETTER_INDEX[letter] ?? 0;
+  for (let step = 0; step < 20; step++) {
+    const p = Math.floor(i / api.GENUS_PAGE);
+    const page = await api.clbGenusPage(p);
+    if (!page.length) return i;
+    if (page[0].name.toUpperCase() >= letter && p > 0) { i = (p - 1) * api.GENUS_PAGE; continue; }
+    const k = page.findIndex(g => g.name.toUpperCase() >= letter);
+    if (k >= 0) return p * api.GENUS_PAGE + k;
+    i = (p + 1) * api.GENUS_PAGE;
   }
-  const page = await api.clbGenusPage(lo);
-  const k = page.findIndex(g => g.name.toUpperCase() >= letter);
-  return k < 0 ? (lo + 1) * api.GENUS_PAGE : lo * api.GENUS_PAGE + k;
+  return i;
 }
 
 async function catalogView(letter, t) {
@@ -682,8 +683,10 @@ async function catalogView(letter, t) {
     if (entries.some(e => e.isIntersecting)) catLoad(t).catch(err => { if (alive(t)) $('#catEnd').textContent = 'No se pudo cargar más: ' + err.message; });
   }, { rootMargin: '1500px 0px' });
   io.observe($('#catEnd'));
-  await catLoad(t);
+  await catLoad(t).catch(err => { if (alive(t)) $('#catEnd').innerHTML = `No se pudo cargar el catálogo (${esc(err.message)}). <a href="#/catalogo">Reintentar</a>`; });
 }
+
+let BATCH = 30; // géneros por petición; se adapta para no pasar de 1000 especies
 
 async function catLoad(t) {
   if (CAT.loading || CAT.done || !alive(t)) return;
@@ -691,23 +694,31 @@ async function catLoad(t) {
   try {
     const fresh = [];
     while (fresh.length < 60 && !CAT.done) {
-      // Pide a la vez las especies de los próximos 10 géneros.
+      if (CAT.so > 0) {
+        // Dentro de un género con más de 1000 especies: seguir paginando ese género.
+        const g = await genusAt(CAT.gi);
+        const { total, items } = await api.clbSpeciesOf([g.id], CAT.so);
+        fresh.push(...items);
+        CAT.so += items.length;
+        if (!items.length || CAT.so >= total) { CAT.gi += 1; CAT.so = 0; }
+        continue;
+      }
       const gens = [];
-      for (let k = 0; k < 10; k++) {
+      for (let k = 0; k < BATCH; k++) {
         const g = await genusAt(CAT.gi + k);
         if (!g) break;
         gens.push(g);
       }
-      if (!gens.length) { CAT.done = true; break; }
-      const lists = await Promise.all(gens.map((g, k) => api.clbSpeciesOf(g.id, k === 0 ? CAT.so : 0).catch(() => ({ total: 0, items: [] }))));
       if (!alive(t)) return;
-      for (let k = 0; k < gens.length; k++) {
-        const { total, items } = lists[k];
-        const from = k === 0 ? CAT.so : 0;
-        fresh.push(...items);
-        if (from + items.length < total) { CAT.so = from + items.length; break; } // género enorme: seguir dentro de él
-        CAT.gi += 1; CAT.so = 0;
+      if (!gens.length) { CAT.done = true; break; }
+      const { total, items } = await api.clbSpeciesOf(gens.map(g => g.id));
+      if (total > items.length) {
+        if (gens.length > 1) { BATCH = Math.max(1, Math.floor(gens.length / 2)); continue; }
+        fresh.push(...items); CAT.so = items.length; continue;
       }
+      fresh.push(...items);
+      CAT.gi += gens.length;
+      if (total < 40 && BATCH < 120) BATCH += 10;
     }
     if (!alive(t)) return;
     CAT.items.push(...fresh);
@@ -717,7 +728,7 @@ async function catLoad(t) {
     for (let i = 0; i < fresh.length; i += 60) {
       const chunk = fresh.slice(i, i + 60);
       api.wikidataBatch(chunk.map(x => x.name)).then(info => {
-        for (const x of chunk) if (info[x.name]) Object.assign(x, { wd: info[x.name] });
+        for (const x of chunk) if (info[x.name]) x.wd = info[x.name];
         if (!alive(t)) return;
         for (const x of chunk) {
           const el = document.getElementById('c-' + api.fichaSlug(x.name));
@@ -727,7 +738,7 @@ async function catLoad(t) {
     }
   } finally { CAT.loading = false; }
   // Si la pantalla no se ha llenado, sigue cargando.
-  if (alive(t) && !CAT.done && document.body.scrollHeight < innerHeight * 2.5) catLoad(t);
+  if (alive(t) && !CAT.done && document.body.scrollHeight < scrollY + innerHeight * 2.5) catLoad(t).catch(() => {});
 }
 
 function catCard(x) {
