@@ -66,12 +66,12 @@ export const GROUPS = [
   {
     section: 'invertebrados', slug: 'crustaceos', name: 'Crustáceos', approx: 70000,
     blurb: 'Caparazón y antenas dobles: cangrejos, gambas, langostas, percebes y cochinillas.',
-    taxa: [{ name: 'Crustacea' }],
+    taxa: [{ name: 'Crustacea', id: 85493 }],
   },
   {
     section: 'invertebrados', slug: 'miriapodos', name: 'Miriápodos', approx: 16000,
     blurb: 'Cuerpos largos con muchísimas patas: ciempiés y milpiés.',
-    taxa: [{ name: 'Myriapoda' }],
+    taxa: [{ name: 'Myriapoda', id: 144128 }],
   },
   {
     section: 'invertebrados', slug: 'moluscos', name: 'Moluscos', approx: 85000,
@@ -81,21 +81,21 @@ export const GROUPS = [
   {
     section: 'invertebrados', slug: 'cnidarios', name: 'Cnidarios', approx: 11000,
     blurb: 'Células urticantes para cazar: medusas, anémonas y corales.',
-    taxa: [{ name: 'Cnidaria' }],
+    taxa: [{ name: 'Cnidaria', id: 47534 }],
   },
   {
     section: 'invertebrados', slug: 'equinodermos', name: 'Equinodermos', approx: 7000,
     blurb: 'Simetría en cinco partes y pies tubulares: estrellas, erizos y pepinos de mar.',
-    taxa: [{ name: 'Echinodermata' }],
+    taxa: [{ name: 'Echinodermata', id: 47549 }],
   },
   {
     section: 'invertebrados', slug: 'anelidos', name: 'Anélidos', approx: 22000,
     blurb: 'Gusanos de cuerpo dividido en anillos: lombrices, sanguijuelas y gusanos marinos.',
-    taxa: [{ name: 'Annelida' }],
+    taxa: [{ name: 'Annelida', id: 47491 }],
   },
   {
     section: 'invertebrados', slug: 'esponjas', name: 'Esponjas', approx: 9000,
     blurb: 'Los animales más sencillos: sin órganos, filtran el agua para alimentarse.',
-    taxa: [{ name: 'Porifera' }],
+    taxa: [{ name: 'Porifera', id: 48824 }],
   },
 ];

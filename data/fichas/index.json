@@ -243,6 +243,17 @@
   "archivo": "thunnus-thynnus"
  },
  {
+  "nombre": "Mariposa isabelina",
+  "cientifico": "Actias isabellae",
+  "sinonimos": [
+   "Graellsia isabellae"
+  ],
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "actias-isabellae"
+ },
+ {
   "nombre": "Abeja melífera",
   "cientifico": "Apis mellifera",
   "grupo": "insectos",
@@ -260,14 +271,14 @@
  },
  {
   "nombre": "Mariposa isabelina",
-  "cientifico": "Actias isabellae",
+  "cientifico": "Graellsia isabellae",
   "sinonimos": [
-   "Graellsia isabellae"
+   "Actias isabellae"
   ],
   "grupo": "insectos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "actias-isabellae"
+  "archivo": "graellsia-isabellae"
  },
  {
   "nombre": "Mariquita de siete puntos",
