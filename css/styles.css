@@ -59,6 +59,15 @@ img { display: block; max-width: 100%; }
     linear-gradient(to bottom, rgb(14 59 67 / 0) 55%, rgb(14 59 67 / .9) 100%),
     url('../img/portada-amanecer-real-900.webp') 70% 40% / cover no-repeat, var(--sea); }
 }
+/* Collage de fotos reales, con el mismo filtro azul en toda la imagen */
+.hero--collage { overflow: hidden; }
+.hero-collage { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 3px; background: var(--sea); }
+.hero-collage img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+.hero--collage::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgb(14 59 67 / .72), rgb(14 59 67 / .72)), linear-gradient(to bottom, rgb(14 59 67 / 0) 55%, rgb(14 59 67 / .9) 100%); }
+.hero--collage > .wrap, .hero--collage > .hero-credit { position: relative; z-index: 1; }
+.hero--collage > .hero-credit { position: absolute; max-width: 70%; text-align: right; }
+@media (max-width: 900px) { .hero-collage { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); } .hero--collage::after { background: rgb(14 59 67 / .78); } }
 .hero--jirafas {
   background:
     linear-gradient(100deg, rgb(14 59 67 / .92) 0%, rgb(14 59 67 / .70) 45%, rgb(14 59 67 / .25) 100%),
@@ -74,7 +83,7 @@ img { display: block; max-width: 100%; }
 .hero h1 { max-width: 16ch; }
 .lead { font-size: clamp(18px, 2vw, 21px); max-width: 62ch; opacity: .92; margin: 0; }
 .lead.dark { color: var(--soft); opacity: 1; }
-.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; margin-top: clamp(-110px, -9vw, -60px); }
+.groups { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; margin-top: clamp(-110px, -9vw, -60px); }
 .group { background: var(--bg); border-radius: var(--radius); overflow: hidden; text-decoration: none; box-shadow: 0 10px 30px rgb(0 0 0 / .18); display: flex; flex-direction: column; transition: transform .2s; }
 .group:hover { transform: translateY(-4px); }
 .group .ph { aspect-ratio: 4 / 3.4; }

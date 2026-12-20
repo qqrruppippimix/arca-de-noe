@@ -10,12 +10,27 @@ export const CONFIG = {
   allowNC: true,         // proyecto solo de divulgación: se admiten también fotos CC BY-NC y CC BY-NC-SA. Si algún día se monetiza, poner false
 };
 
-// Foto de la portada. Pon 'jirafas' para volver a la anterior.
-export const HERO = 'amanecer';
+// Foto de la portada. Opciones: 'collage' (fotos reales), 'amanecer' (ilustración retocada) o 'jirafas'.
+export const HERO = 'collage';
+const U = (u, n) => `<a href="https://unsplash.com/@${u}?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">${n}</a>`;
 export const HEROES = {
+  collage: {
+    // Fotos de Unsplash (licencia Unsplash). img = id de la foto en images.unsplash.com; pos = encuadre.
+    photos: [
+      { img: '1585468274952-66591eb14165', pos: '50% 35%', alt: 'León',          u: 'ingo231177',        n: 'Ingo Stiller' },
+      { img: '1510837267498-0148e51cdfc0', pos: '50% 50%', alt: 'Elefante',      u: 'hgudka97',          n: 'Harshil Gudka' },
+      { img: '1452570053594-1b985d6ea890', pos: '50% 30%', alt: 'Guacamayo',     u: 'imandrewpons',      n: 'Andrew Pons' },
+      { img: '1568430328012-21ed450453ea', pos: '50% 50%', alt: 'Ballena jorobada', u: 'toddcravens',    n: 'Todd Cravens' },
+      { img: '1550853123-b81beb0b1449',    pos: '50% 50%', alt: 'Rana de ojos rojos', u: 'zmachacek',    n: 'Zdeněk Macháček' },
+      { img: '1437622368342-7a3d73a34c8f', pos: '50% 50%', alt: 'Tortuga marina', u: 'wexor',            n: 'Wexor Tmg' },
+      { img: '1544552866-d3ed42536cfd',    pos: '50% 50%', alt: 'Pez payaso',    u: 'sebaspenalambarri', n: 'Sebastian Pena Lambarri' },
+      { img: '1484704193309-27eaa53936a7', pos: '40% 50%', alt: 'Mariposa monarca', u: 'kris_ricepees', n: 'Gary Bendig' },
+    ],
+  },
   amanecer: { credit: '' },
   jirafas: { credit: 'Foto: <a href="https://unsplash.com/@hendrikprinsza?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Hendrik Prinsloo</a> / <a href="https://unsplash.com/?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>' },
 };
+HEROES.collage.credit = 'Fotos: ' + HEROES.collage.photos.map(p => U(p.u, p.n)).join(', ') + ' / <a href="https://unsplash.com/?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>';
 
 // Grupos de la portada. "id" es una pista para ir más rápido; si no coincide,
 // el taxón se busca por su nombre científico en iNaturalist.
