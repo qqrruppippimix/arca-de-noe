@@ -1,0 +1,17 @@
+{
+  "nombre": "Tuátara",
+  "cientifico": "Sphenodon punctatus",
+  "grupo": "reptiles",
+  "orden": "Rhynchocephalia",
+  "lote": "Reptiles y anfibios del mundo · un representante por orden",
+  "descripcion": "Reptil con aspecto de lagarto y una cresta de púas en el lomo. Es el único superviviente de un grupo que vivió junto a los dinosaurios.",
+  "habitat": "Islas pequeñas y libres de depredadores de Nueva Zelanda.",
+  "dieta": "Insectos, sobre todo grillos gigantes (wetas); también caracoles, huevos y pollos de aves marinas.",
+  "medidas": "Hasta unos 60 cm de largo",
+  "curiosidades": [
+    "Tiene un 'tercer ojo' bajo la piel de la frente, sensible a la luz.",
+    "Crece muy despacio y puede vivir más de cien años."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

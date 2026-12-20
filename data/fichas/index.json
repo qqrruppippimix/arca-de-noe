@@ -104,7 +104,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "aquila-adalberti"
+  "archivo": "aquila-adalberti",
+  "orden": "Accipitriformes"
  },
  {
   "nombre": "Quebrantahuesos",
@@ -112,7 +113,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "gypaetus-barbatus"
+  "archivo": "gypaetus-barbatus",
+  "orden": "Accipitriformes"
  },
  {
   "nombre": "Buitre leonado",
@@ -120,7 +122,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "gyps-fulvus"
+  "archivo": "gyps-fulvus",
+  "orden": "Accipitriformes"
  },
  {
   "nombre": "Buitre negro",
@@ -128,7 +131,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "aegypius-monachus"
+  "archivo": "aegypius-monachus",
+  "orden": "Accipitriformes"
  },
  {
   "nombre": "Cigüeña blanca",
@@ -136,7 +140,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "ciconia-ciconia"
+  "archivo": "ciconia-ciconia",
+  "orden": "Ciconiiformes"
  },
  {
   "nombre": "Avutarda",
@@ -144,7 +149,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "otis-tarda"
+  "archivo": "otis-tarda",
+  "orden": "Otidiformes"
  },
  {
   "nombre": "Flamenco común",
@@ -152,7 +158,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "phoenicopterus-roseus"
+  "archivo": "phoenicopterus-roseus",
+  "orden": "Phoenicopteriformes"
  },
  {
   "nombre": "Urogallo común",
@@ -160,7 +167,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "tetrao-urogallus"
+  "archivo": "tetrao-urogallus",
+  "orden": "Galliformes"
  },
  {
   "nombre": "Abejaruco europeo",
@@ -168,7 +176,8 @@
   "grupo": "aves",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "merops-apiaster"
+  "archivo": "merops-apiaster",
+  "orden": "Coraciiformes"
  },
  {
   "nombre": "Lagarto ocelado",
@@ -176,7 +185,8 @@
   "grupo": "reptiles",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "timon-lepidus"
+  "archivo": "timon-lepidus",
+  "orden": "Squamata"
  },
  {
   "nombre": "Galápago europeo",
@@ -184,7 +194,8 @@
   "grupo": "reptiles",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "emys-orbicularis"
+  "archivo": "emys-orbicularis",
+  "orden": "Testudines"
  },
  {
   "nombre": "Víbora hocicuda",
@@ -192,7 +203,8 @@
   "grupo": "reptiles",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "vipera-latastei"
+  "archivo": "vipera-latastei",
+  "orden": "Squamata"
  },
  {
   "nombre": "Camaleón común",
@@ -200,7 +212,8 @@
   "grupo": "reptiles",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "chamaeleo-chamaeleon"
+  "archivo": "chamaeleo-chamaeleon",
+  "orden": "Squamata"
  },
  {
   "nombre": "Gallipato",
@@ -208,7 +221,8 @@
   "grupo": "anfibios",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "pleurodeles-waltl"
+  "archivo": "pleurodeles-waltl",
+  "orden": "Caudata"
  },
  {
   "nombre": "Salamandra común",
@@ -216,7 +230,8 @@
   "grupo": "anfibios",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "salamandra-salamandra"
+  "archivo": "salamandra-salamandra",
+  "orden": "Caudata"
  },
  {
   "nombre": "Sapo partero común",
@@ -224,7 +239,8 @@
   "grupo": "anfibios",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "alytes-obstetricans"
+  "archivo": "alytes-obstetricans",
+  "orden": "Anura"
  },
  {
   "nombre": "Trucha común",
@@ -919,5 +935,383 @@
   "lote": "Mamíferos del mundo · un representante por orden",
   "estado": "borrador",
   "archivo": "equus-quagga"
+ },
+ {
+  "nombre": "Ave lira soberbia",
+  "cientifico": "Menura novaehollandiae",
+  "grupo": "aves",
+  "orden": "Passeriformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "menura-novaehollandiae"
+ },
+ {
+  "nombre": "Pato mandarín",
+  "cientifico": "Aix galericulata",
+  "grupo": "aves",
+  "orden": "Anseriformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "aix-galericulata"
+ },
+ {
+  "nombre": "Frailecillo atlántico",
+  "cientifico": "Fratercula arctica",
+  "grupo": "aves",
+  "orden": "Charadriiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "fratercula-arctica"
+ },
+ {
+  "nombre": "Picozapato",
+  "cientifico": "Balaeniceps rex",
+  "grupo": "aves",
+  "orden": "Pelecaniformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "balaeniceps-rex"
+ },
+ {
+  "nombre": "Gura de Victoria",
+  "cientifico": "Goura victoria",
+  "grupo": "aves",
+  "orden": "Columbiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "goura-victoria"
+ },
+ {
+  "nombre": "Tucán toco",
+  "cientifico": "Ramphastos toco",
+  "grupo": "aves",
+  "orden": "Piciformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "ramphastos-toco"
+ },
+ {
+  "nombre": "Grulla coronada cuelligrís",
+  "cientifico": "Balearica regulorum",
+  "grupo": "aves",
+  "orden": "Gruiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "balearica-regulorum"
+ },
+ {
+  "nombre": "Rabihorcado magnífico",
+  "cientifico": "Fregata magnificens",
+  "grupo": "aves",
+  "orden": "Suliformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "fregata-magnificens"
+ },
+ {
+  "nombre": "Colibrí zunzuncito",
+  "cientifico": "Mellisuga helenae",
+  "grupo": "aves",
+  "orden": "Apodiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "mellisuga-helenae"
+ },
+ {
+  "nombre": "Kakapo",
+  "cientifico": "Strigops habroptilus",
+  "grupo": "aves",
+  "orden": "Psittaciformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "strigops-habroptilus"
+ },
+ {
+  "nombre": "Halcón peregrino",
+  "cientifico": "Falco peregrinus",
+  "grupo": "aves",
+  "orden": "Falconiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "falco-peregrinus"
+ },
+ {
+  "nombre": "Búho real",
+  "cientifico": "Bubo bubo",
+  "grupo": "aves",
+  "orden": "Strigiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "bubo-bubo"
+ },
+ {
+  "nombre": "Somormujo lavanco",
+  "cientifico": "Podiceps cristatus",
+  "grupo": "aves",
+  "orden": "Podicipediformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "podiceps-cristatus"
+ },
+ {
+  "nombre": "Cóndor andino",
+  "cientifico": "Vultur gryphus",
+  "grupo": "aves",
+  "orden": "Cathartiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "vultur-gryphus"
+ },
+ {
+  "nombre": "Cuco común",
+  "cientifico": "Cuculus canorus",
+  "grupo": "aves",
+  "orden": "Cuculiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cuculus-canorus"
+ },
+ {
+  "nombre": "Albatros viajero",
+  "cientifico": "Diomedea exulans",
+  "grupo": "aves",
+  "orden": "Procellariiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "diomedea-exulans"
+ },
+ {
+  "nombre": "Cálao bicorne",
+  "cientifico": "Buceros bicornis",
+  "grupo": "aves",
+  "orden": "Bucerotiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "buceros-bicornis"
+ },
+ {
+  "nombre": "Colimbo grande",
+  "cientifico": "Gavia immer",
+  "grupo": "aves",
+  "orden": "Gaviiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "gavia-immer"
+ },
+ {
+  "nombre": "Chotacabras europeo",
+  "cientifico": "Caprimulgus europaeus",
+  "grupo": "aves",
+  "orden": "Caprimulgiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "caprimulgus-europaeus"
+ },
+ {
+  "nombre": "Quetzal",
+  "cientifico": "Pharomachrus mocinno",
+  "grupo": "aves",
+  "orden": "Trogoniformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pharomachrus-mocinno"
+ },
+ {
+  "nombre": "Pingüino emperador",
+  "cientifico": "Aptenodytes forsteri",
+  "grupo": "aves",
+  "orden": "Sphenisciformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "aptenodytes-forsteri"
+ },
+ {
+  "nombre": "Podargo australiano",
+  "cientifico": "Podargus strigoides",
+  "grupo": "aves",
+  "orden": "Podargiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "podargus-strigoides"
+ },
+ {
+  "nombre": "Avestruz",
+  "cientifico": "Struthio camelus",
+  "grupo": "aves",
+  "orden": "Struthioniformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "struthio-camelus"
+ },
+ {
+  "nombre": "Casuario común",
+  "cientifico": "Casuarius casuarius",
+  "grupo": "aves",
+  "orden": "Casuariiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "casuarius-casuarius"
+ },
+ {
+  "nombre": "Turaco crestirrojo",
+  "cientifico": "Tauraco erythrolophus",
+  "grupo": "aves",
+  "orden": "Musophagiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "tauraco-erythrolophus"
+ },
+ {
+  "nombre": "Pájaro ratón estriado",
+  "cientifico": "Colius striatus",
+  "grupo": "aves",
+  "orden": "Coliiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "colius-striatus"
+ },
+ {
+  "nombre": "Martineta copetona",
+  "cientifico": "Eudromia elegans",
+  "grupo": "aves",
+  "orden": "Tinamiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "eudromia-elegans"
+ },
+ {
+  "nombre": "Nictibio común",
+  "cientifico": "Nyctibius griseus",
+  "grupo": "aves",
+  "orden": "Nyctibiiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "nyctibius-griseus"
+ },
+ {
+  "nombre": "Ganga ibérica",
+  "cientifico": "Pterocles alchata",
+  "grupo": "aves",
+  "orden": "Pterocliformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pterocles-alchata"
+ },
+ {
+  "nombre": "Rabijunco etéreo",
+  "cientifico": "Phaethon aethereus",
+  "grupo": "aves",
+  "orden": "Phaethontiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "phaethon-aethereus"
+ },
+ {
+  "nombre": "Ñandú común",
+  "cientifico": "Rhea americana",
+  "grupo": "aves",
+  "orden": "Rheiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "rhea-americana"
+ },
+ {
+  "nombre": "Chuña de patas rojas",
+  "cientifico": "Cariama cristata",
+  "grupo": "aves",
+  "orden": "Cariamiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cariama-cristata"
+ },
+ {
+  "nombre": "Hoacín",
+  "cientifico": "Opisthocomus hoazin",
+  "grupo": "aves",
+  "orden": "Opisthocomiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "opisthocomus-hoazin"
+ },
+ {
+  "nombre": "Tigana",
+  "cientifico": "Eurypyga helias",
+  "grupo": "aves",
+  "orden": "Eurypygiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "eurypyga-helias"
+ },
+ {
+  "nombre": "Egotelo australiano",
+  "cientifico": "Aegotheles cristatus",
+  "grupo": "aves",
+  "orden": "Aegotheliformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "aegotheles-cristatus"
+ },
+ {
+  "nombre": "Kiwi marrón de la Isla Norte",
+  "cientifico": "Apteryx mantelli",
+  "grupo": "aves",
+  "orden": "Apterygiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "apteryx-mantelli"
+ },
+ {
+  "nombre": "Guácharo",
+  "cientifico": "Steatornis caripensis",
+  "grupo": "aves",
+  "orden": "Steatornithiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "steatornis-caripensis"
+ },
+ {
+  "nombre": "Curol",
+  "cientifico": "Leptosomus discolor",
+  "grupo": "aves",
+  "orden": "Leptosomiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "leptosomus-discolor"
+ },
+ {
+  "nombre": "Mesito variegado",
+  "cientifico": "Mesitornis variegatus",
+  "grupo": "aves",
+  "orden": "Mesitornithiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "mesitornis-variegatus"
+ },
+ {
+  "nombre": "Cocodrilo marino",
+  "cientifico": "Crocodylus porosus",
+  "grupo": "reptiles",
+  "orden": "Crocodylia",
+  "lote": "Reptiles y anfibios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "crocodylus-porosus"
+ },
+ {
+  "nombre": "Tuátara",
+  "cientifico": "Sphenodon punctatus",
+  "grupo": "reptiles",
+  "orden": "Rhynchocephalia",
+  "lote": "Reptiles y anfibios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "sphenodon-punctatus"
+ },
+ {
+  "nombre": "Cecilia anillada",
+  "cientifico": "Siphonops annulatus",
+  "grupo": "anfibios",
+  "orden": "Gymnophiona",
+  "lote": "Reptiles y anfibios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "siphonops-annulatus"
  }
 ]

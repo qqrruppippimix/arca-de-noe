@@ -1,0 +1,17 @@
+{
+  "nombre": "Martineta copetona",
+  "cientifico": "Eudromia elegans",
+  "grupo": "aves",
+  "orden": "Tinamiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave terrestre parda y moteada, con un fino copete en la cabeza. Representa a los tinamiformes: los tinamúes.",
+  "habitat": "Pastizales y matorrales secos de Argentina y Chile.",
+  "dieta": "Semillas, brotes e insectos.",
+  "medidas": "Unos 40 cm de largo",
+  "curiosidades": [
+    "Los tinamúes son parientes de los avestruces y ñandúes, pero sí pueden volar.",
+    "Es el macho quien incuba los huevos de varias hembras."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

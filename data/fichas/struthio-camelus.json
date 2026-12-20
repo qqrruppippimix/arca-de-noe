@@ -1,0 +1,17 @@
+{
+  "nombre": "Avestruz",
+  "cientifico": "Struthio camelus",
+  "grupo": "aves",
+  "orden": "Struthioniformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "La mayor ave del mundo, incapaz de volar pero gran corredora. Representa a los estrutioniformes: los avestruces.",
+  "habitat": "Sabanas, estepas y semidesiertos de África.",
+  "dieta": "Plantas, raíces y semillas; a veces insectos y pequeños animales.",
+  "medidas": "Hasta 2,7 m de alto y 150 kg",
+  "curiosidades": [
+    "Puede correr a unos 70 km/h.",
+    "Pone el huevo más grande de todas las aves vivas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

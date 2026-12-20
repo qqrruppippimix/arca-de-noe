@@ -1,0 +1,17 @@
+{
+  "nombre": "Nictibio común",
+  "cientifico": "Nyctibius griseus",
+  "grupo": "aves",
+  "orden": "Nyctibiiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave nocturna gris y parda que de día se queda inmóvil sobre un tocón y parece parte del árbol. Representa a los nictibiformes.",
+  "habitat": "Bosques y sabanas arboladas de Centroamérica y Sudamérica.",
+  "dieta": "Polillas, escarabajos y otros insectos voladores.",
+  "medidas": "33–38 cm de largo",
+  "curiosidades": [
+    "Tiene muescas en los párpados que le permiten ver con los ojos cerrados.",
+    "Su canto melancólico ha inspirado muchas leyendas sudamericanas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

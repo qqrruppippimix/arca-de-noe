@@ -1,0 +1,17 @@
+{
+  "nombre": "Pájaro ratón estriado",
+  "cientifico": "Colius striatus",
+  "grupo": "aves",
+  "orden": "Coliiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave parda de cola larguísima y cresta, que trepa entre las ramas como un roedor. Representa a los coliformes, un orden que solo existe en África.",
+  "habitat": "Sabanas, matorrales, huertos y jardines del África subsahariana.",
+  "dieta": "Frutos, hojas, brotes y flores.",
+  "medidas": "Unos 35 cm de largo, más de la mitad de cola",
+  "curiosidades": [
+    "Duerme en racimos apretados con otros de su grupo para no perder calor.",
+    "Puede entrar en un letargo nocturno para ahorrar energía."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

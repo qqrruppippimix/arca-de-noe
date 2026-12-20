@@ -2,6 +2,7 @@
   "nombre": "Lagarto ocelado",
   "cientifico": "Timon lepidus",
   "grupo": "reptiles",
+  "orden": "Squamata",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "descripcion": "El mayor lagarto de Europa occidental. Los adultos son verdes, con manchas azules en forma de ojo (ocelos) en los costados.",
   "habitat": "Zonas abiertas y soleadas con piedras y matorral, olivares y viñedos de casi toda la península.",

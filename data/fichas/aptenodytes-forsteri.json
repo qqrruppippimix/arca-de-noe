@@ -1,0 +1,17 @@
+{
+  "nombre": "Pingüino emperador",
+  "cientifico": "Aptenodytes forsteri",
+  "grupo": "aves",
+  "orden": "Sphenisciformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "El pingüino más grande y pesado, negro y blanco con manchas amarillas en el cuello. Representa a los esfenisciformes: los pingüinos.",
+  "habitat": "Hielo y mares de la Antártida.",
+  "dieta": "Peces, calamares y kril.",
+  "medidas": "Hasta 1,2 m de alto y más de 40 kg",
+  "curiosidades": [
+    "El macho incuba el huevo sobre las patas durante unos dos meses en pleno invierno antártico, sin comer.",
+    "Puede bucear a más de 500 m de profundidad."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

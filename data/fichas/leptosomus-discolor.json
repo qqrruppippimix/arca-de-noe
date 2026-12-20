@@ -1,0 +1,17 @@
+{
+  "nombre": "Curol",
+  "cientifico": "Leptosomus discolor",
+  "grupo": "aves",
+  "orden": "Leptosomiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave de cabeza grande, pico robusto y plumaje con brillos verdes; la hembra es parda y moteada. Es la única especie de su orden.",
+  "habitat": "Bosques de Madagascar y de las islas Comoras.",
+  "dieta": "Camaleones, insectos grandes y otros pequeños animales.",
+  "medidas": "40–50 cm de largo",
+  "curiosidades": [
+    "Los camaleones son una de sus presas favoritas.",
+    "No tiene ningún pariente cercano vivo: es una rama única del árbol de las aves."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

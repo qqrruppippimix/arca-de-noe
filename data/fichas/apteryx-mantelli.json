@@ -1,0 +1,17 @@
+{
+  "nombre": "Kiwi marrón de la Isla Norte",
+  "cientifico": "Apteryx mantelli",
+  "grupo": "aves",
+  "orden": "Apterygiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave nocturna sin vuelo, del tamaño de una gallina, con plumas que parecen pelo y un pico largo. Representa a los apterigiformes: los kiwis.",
+  "habitat": "Bosques y matorrales de la Isla Norte de Nueva Zelanda.",
+  "dieta": "Lombrices, larvas, insectos y frutos caídos.",
+  "medidas": "Unos 40 cm de largo y 2–3 kg",
+  "curiosidades": [
+    "Es la única ave con los orificios nasales en la punta del pico: encuentra la comida por el olfato.",
+    "Su huevo pesa alrededor de una quinta parte de lo que pesa la madre."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

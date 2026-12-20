@@ -1,0 +1,17 @@
+{
+  "nombre": "Chuña de patas rojas",
+  "cientifico": "Cariama cristata",
+  "grupo": "aves",
+  "orden": "Cariamiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave zancuda de pastizal, gris parda, con una cresta de plumas sobre el pico. Representa a los cariamiformes.",
+  "habitat": "Pastizales y sabanas de Brasil, Paraguay, Bolivia y Argentina.",
+  "dieta": "Insectos, lagartijas, culebras, roedores y huevos.",
+  "medidas": "75–90 cm de largo",
+  "curiosidades": [
+    "Es pariente vivo de las 'aves del terror', grandes depredadores extinguidos de Sudamérica.",
+    "Golpea sus presas contra el suelo para matarlas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

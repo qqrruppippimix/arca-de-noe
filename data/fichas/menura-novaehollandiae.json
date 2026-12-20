@@ -1,0 +1,17 @@
+{
+  "nombre": "Ave lira soberbia",
+  "cientifico": "Menura novaehollandiae",
+  "grupo": "aves",
+  "orden": "Passeriformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Pájaro del tamaño de un faisán, pardo y de patas fuertes. El macho luce una cola de dieciséis plumas que, abierta, recuerda a una lira. Representa a los paseriformes, el orden que reúne más de la mitad de todas las aves.",
+  "habitat": "Bosques húmedos y de eucaliptos del sureste de Australia.",
+  "dieta": "Lombrices, insectos, arañas y otros pequeños animales que busca removiendo la hojarasca con las patas.",
+  "medidas": "Hasta 1 m de largo el macho, cola incluida",
+  "curiosidades": [
+    "Es uno de los mejores imitadores del mundo: copia el canto de decenas de aves y hasta ruidos humanos.",
+    "Aparece en la moneda australiana de 10 céntimos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

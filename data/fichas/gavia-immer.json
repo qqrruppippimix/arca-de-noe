@@ -1,0 +1,17 @@
+{
+  "nombre": "Colimbo grande",
+  "cientifico": "Gavia immer",
+  "grupo": "aves",
+  "orden": "Gaviiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave buceadora de cabeza negra y dorso ajedrezado blanco y negro. Representa a los gaviformes: los colimbos.",
+  "habitat": "Lagos del norte de América, Groenlandia e Islandia; inverna en la costa.",
+  "dieta": "Peces que persigue bajo el agua.",
+  "medidas": "66–91 cm de largo",
+  "curiosidades": [
+    "Bucea a más de 60 m de profundidad.",
+    "Tiene las patas tan atrás que en tierra apenas puede caminar."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

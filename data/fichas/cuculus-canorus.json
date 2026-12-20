@@ -1,0 +1,17 @@
+{
+  "nombre": "Cuco común",
+  "cientifico": "Cuculus canorus",
+  "grupo": "aves",
+  "orden": "Cuculiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave gris de cola larga cuyo canto da nombre a la especie. Representa a los cuculiformes: cucos, correcaminos y anís.",
+  "habitat": "Bosques, campiñas y matorrales de Europa y Asia; pasa el invierno en África.",
+  "dieta": "Insectos, sobre todo orugas peludas que otras aves evitan.",
+  "medidas": "32–34 cm de largo",
+  "curiosidades": [
+    "Pone sus huevos en nidos de otras especies, que crían al pollo de cuco como si fuera suyo.",
+    "Sus huevos imitan en color a los del pájaro al que se los cuela."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

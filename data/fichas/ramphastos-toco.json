@@ -1,0 +1,17 @@
+{
+  "nombre": "Tucán toco",
+  "cientifico": "Ramphastos toco",
+  "grupo": "aves",
+  "orden": "Piciformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "El mayor de los tucanes, negro con la garganta blanca y un pico naranja enorme pero muy ligero. Representa a los piciformes: pájaros carpinteros y tucanes.",
+  "habitat": "Sabanas, bosques abiertos y riberas de Sudamérica.",
+  "dieta": "Sobre todo frutos; también insectos, huevos y pollos de otras aves.",
+  "medidas": "55–65 cm de largo, con un pico de unos 19 cm",
+  "curiosidades": [
+    "El pico le sirve para refrescarse: regula cuánta sangre pasa por él para perder calor.",
+    "Por dentro, el pico es una estructura hueca reforzada, como una espuma de hueso."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Cecilia anillada",
+  "cientifico": "Siphonops annulatus",
+  "grupo": "anfibios",
+  "orden": "Gymnophiona",
+  "lote": "Reptiles y anfibios del mundo · un representante por orden",
+  "descripcion": "Anfibio sin patas, de cuerpo azul grisáceo cruzado por anillos blancos, que parece una lombriz grande. Representa a los gimnofiones: las cecilias.",
+  "habitat": "Suelos húmedos de bosques de Sudamérica, sobre todo de Brasil.",
+  "dieta": "Lombrices, termitas, hormigas y otros animales del suelo.",
+  "medidas": "30–45 cm de largo",
+  "curiosidades": [
+    "Las crías se alimentan arrancando y comiendo la capa externa de la piel de su madre, que crece de nuevo.",
+    "La madre también segrega por la cloaca un líquido nutritivo que las crías beben, parecido a una leche."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

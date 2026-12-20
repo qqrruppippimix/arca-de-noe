@@ -1,0 +1,17 @@
+{
+  "nombre": "Cóndor andino",
+  "cientifico": "Vultur gryphus",
+  "grupo": "aves",
+  "orden": "Cathartiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Enorme carroñero negro con un collar blanco y la cabeza desnuda. Es una de las aves voladoras más pesadas. Representa a los catartiformes: zopilotes y cóndores de América.",
+  "habitat": "Montañas de los Andes y costas del oeste de Sudamérica.",
+  "dieta": "Carroña de grandes animales.",
+  "medidas": "Hasta 3,3 m de envergadura y 15 kg",
+  "curiosidades": [
+    "Puede volar horas aprovechando las corrientes de aire casi sin batir las alas.",
+    "Es ave nacional de varios países andinos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Casuario común",
+  "cientifico": "Casuarius casuarius",
+  "grupo": "aves",
+  "orden": "Casuariiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave enorme y sin vuelo, de plumaje negro, cuello azul con colgajos rojos y un casco en la cabeza. Representa a los casuariformes: casuarios y emús.",
+  "habitat": "Selvas de Nueva Guinea y del noreste de Australia.",
+  "dieta": "Sobre todo frutos caídos; también hongos, insectos y pequeños animales.",
+  "medidas": "Hasta 1,8 m de alto",
+  "curiosidades": [
+    "Tiene en cada pata una uña en forma de daga de unos 12 cm.",
+    "Al comer frutos enteros, siembra muchos árboles de la selva."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Somormujo lavanco",
+  "cientifico": "Podiceps cristatus",
+  "grupo": "aves",
+  "orden": "Podicipediformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave acuática de cuello largo con un penacho negro y una gorguera castaña en época de cría. Representa a los podicipediformes: los zampullines y somormujos.",
+  "habitat": "Lagos, embalses y lagunas de Europa, Asia, África y Australasia.",
+  "dieta": "Peces, insectos acuáticos, crustáceos y renacuajos.",
+  "medidas": "46–51 cm de largo",
+  "curiosidades": [
+    "La pareja hace una danza nupcial en la que ambos se alzan pecho con pecho con plantas acuáticas en el pico.",
+    "Se traga sus propias plumas, quizá para proteger el estómago de las espinas de los peces."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Ñandú común",
+  "cientifico": "Rhea americana",
+  "grupo": "aves",
+  "orden": "Rheiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "La mayor ave de América, gris parda y sin vuelo. Representa a los reiformes: los ñandúes.",
+  "habitat": "Pampas, pastizales y sabanas de Sudamérica.",
+  "dieta": "Hojas, semillas, frutos, insectos y pequeños animales.",
+  "medidas": "Hasta 1,5 m de alto",
+  "curiosidades": [
+    "El macho construye el nido e incuba los huevos de varias hembras, a veces decenas.",
+    "Al correr abre las alas y las usa como timón para girar en seco."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

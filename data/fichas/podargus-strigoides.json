@@ -1,0 +1,17 @@
+{
+  "nombre": "Podargo australiano",
+  "cientifico": "Podargus strigoides",
+  "grupo": "aves",
+  "orden": "Podargiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave nocturna gris y ancha de cabeza que suele confundirse con un búho. Representa a los podargiformes.",
+  "habitat": "Bosques, parques y zonas arboladas de toda Australia.",
+  "dieta": "Insectos grandes, arañas, caracoles y algún pequeño vertebrado.",
+  "medidas": "34–53 cm de largo",
+  "curiosidades": [
+    "De día se queda inmóvil con el pico hacia arriba y parece una rama rota.",
+    "Pese a su aspecto, no está emparentado con los búhos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

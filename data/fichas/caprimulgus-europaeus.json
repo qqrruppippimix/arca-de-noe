@@ -1,0 +1,17 @@
+{
+  "nombre": "Chotacabras europeo",
+  "cientifico": "Caprimulgus europaeus",
+  "grupo": "aves",
+  "orden": "Caprimulgiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave nocturna de plumaje pardo, que se confunde con la corteza y la hojarasca. Representa a los caprimulgiformes: los chotacabras.",
+  "habitat": "Brezales, pinares claros y matorrales de Europa y Asia; inverna en África.",
+  "dieta": "Polillas y otros insectos voladores que caza al anochecer.",
+  "medidas": "24–28 cm de largo",
+  "curiosidades": [
+    "Su nombre viene de una antigua creencia que le acusaba de mamar de las cabras.",
+    "Su canto es un ronroneo mecánico que puede durar minutos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

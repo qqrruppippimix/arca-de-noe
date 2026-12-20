@@ -1,0 +1,17 @@
+{
+  "nombre": "Rabihorcado magnífico",
+  "cientifico": "Fregata magnificens",
+  "grupo": "aves",
+  "orden": "Suliformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave marina negra de alas larguísimas y cola en tijera. El macho infla en celo un gran saco rojo en la garganta. Representa a los suliformes: alcatraces, cormoranes y rabihorcados.",
+  "habitat": "Costas e islas tropicales del Atlántico y del Pacífico oriental.",
+  "dieta": "Peces voladores y calamares que atrapa en la superficie; a menudo roba la comida a otras aves.",
+  "medidas": "Más de 2 m de envergadura",
+  "curiosidades": [
+    "Sus plumas no son impermeables, así que evita posarse en el agua.",
+    "Puede pasar días enteros planeando sobre el mar sin aterrizar."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Picozapato",
+  "cientifico": "Balaeniceps rex",
+  "grupo": "aves",
+  "orden": "Pelecaniformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Gran ave gris de aspecto prehistórico y un pico enorme con forma de zueco. Representa a los pelecaniformes: pelícanos, garzas e ibis.",
+  "habitat": "Pantanos de papiro del este y centro de África.",
+  "dieta": "Peces, sobre todo peces pulmonados, y también ranas, culebras y crías de cocodrilo.",
+  "medidas": "Hasta 1,5 m de alto y unos 2,5 m de envergadura",
+  "curiosidades": [
+    "Puede quedarse inmóvil durante mucho tiempo esperando a que una presa salga a respirar.",
+    "Saluda y se comunica haciendo castañetear el pico."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

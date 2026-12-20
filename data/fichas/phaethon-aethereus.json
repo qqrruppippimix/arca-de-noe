@@ -1,0 +1,17 @@
+{
+  "nombre": "Rabijunco etéreo",
+  "cientifico": "Phaethon aethereus",
+  "grupo": "aves",
+  "orden": "Phaethontiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave marina blanca de pico rojo con dos larguísimas plumas centrales en la cola. Representa a los faetontiformes: los rabijuncos.",
+  "habitat": "Mares tropicales del Atlántico, el Pacífico oriental, el mar Rojo y el golfo Pérsico.",
+  "dieta": "Peces voladores y calamares que atrapa lanzándose al agua.",
+  "medidas": "Hasta 1 m de largo, contando las plumas de la cola",
+  "curiosidades": [
+    "Las plumas de la cola pueden medir más que el resto del cuerpo.",
+    "Cría en grietas de acantilados en islas remotas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

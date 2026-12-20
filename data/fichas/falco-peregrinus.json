@@ -1,0 +1,17 @@
+{
+  "nombre": "Halcón peregrino",
+  "cientifico": "Falco peregrinus",
+  "grupo": "aves",
+  "orden": "Falconiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Halcón de dorso gris azulado y 'bigotes' negros, presente en casi todo el planeta. Representa a los falconiformes: halcones y caracaras.",
+  "habitat": "Acantilados, montañas, costas y también grandes ciudades, en todos los continentes salvo la Antártida.",
+  "dieta": "Aves que caza en pleno vuelo, sobre todo palomas, estorninos y limícolas.",
+  "medidas": "34–58 cm de largo; las hembras son mayores",
+  "curiosidades": [
+    "En picado supera los 300 km/h: es el animal más rápido del mundo.",
+    "Muchas ciudades tienen parejas que crían en rascacielos y campanarios."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

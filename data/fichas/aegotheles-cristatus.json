@@ -1,0 +1,17 @@
+{
+  "nombre": "Egotelo australiano",
+  "cientifico": "Aegotheles cristatus",
+  "grupo": "aves",
+  "orden": "Aegotheliformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave nocturna pequeña y gris, de ojos grandes y aspecto de búho en miniatura. Representa a los egoteliformes.",
+  "habitat": "Bosques y zonas arboladas de Australia.",
+  "dieta": "Insectos que caza en el aire o en el suelo.",
+  "medidas": "21–25 cm de largo",
+  "curiosidades": [
+    "De día duerme dentro de troncos huecos.",
+    "Sus parientes más cercanos son los vencejos y los colibríes."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

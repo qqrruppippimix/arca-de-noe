@@ -1,0 +1,17 @@
+{
+  "nombre": "Grulla coronada cuelligrís",
+  "cientifico": "Balearica regulorum",
+  "grupo": "aves",
+  "orden": "Gruiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Grulla elegante de plumaje gris con una corona de plumas doradas y mejillas blancas y rojas. Representa a los gruiformes: grullas, rascones y fochas.",
+  "habitat": "Humedales, praderas y campos de cultivo del este y el sur de África.",
+  "dieta": "Semillas, brotes, insectos, ranas y pequeños reptiles.",
+  "medidas": "Alrededor de 1 m de alto",
+  "curiosidades": [
+    "Es de las pocas grullas que pueden posarse y dormir en los árboles.",
+    "Aparece en la bandera y el escudo de Uganda."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

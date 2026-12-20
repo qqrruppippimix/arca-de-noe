@@ -138,6 +138,35 @@ export const TREE = [
       ['Carnivora', 'Carnívoros'], ['Perissodactyla', 'Caballos, rinocerontes y tapires'], ['Artiodactyla', 'Ungulados de dedos pares y cetáceos'],
     ],
   },
+  {
+    grupo: 'aves', titulo: 'Órdenes de aves',
+    ordenes: [
+      ['Struthioniformes', 'Avestruces'], ['Rheiformes', 'Ñandúes'], ['Tinamiformes', 'Tinamúes'], ['Casuariiformes', 'Casuarios y emús'],
+      ['Apterygiformes', 'Kiwis'], ['Galliformes', 'Gallináceas'], ['Anseriformes', 'Patos, gansos y cisnes'], ['Phoenicopteriformes', 'Flamencos'],
+      ['Podicipediformes', 'Zampullines y somormujos'], ['Columbiformes', 'Palomas y tórtolas'], ['Mesitornithiformes', 'Mesitos'], ['Pterocliformes', 'Gangas'],
+      ['Caprimulgiformes', 'Chotacabras'], ['Nyctibiiformes', 'Nictibios'], ['Steatornithiformes', 'Guácharo'], ['Podargiformes', 'Podargos'],
+      ['Aegotheliformes', 'Egotelos'], ['Apodiformes', 'Vencejos y colibríes'], ['Otidiformes', 'Avutardas'], ['Musophagiformes', 'Turacos'],
+      ['Cuculiformes', 'Cucos'], ['Opisthocomiformes', 'Hoacín'], ['Gruiformes', 'Grullas, rascones y fochas'], ['Charadriiformes', 'Limícolas, gaviotas y álcidos'],
+      ['Eurypygiformes', 'Tigana y kagú'], ['Phaethontiformes', 'Rabijuncos'], ['Gaviiformes', 'Colimbos'], ['Sphenisciformes', 'Pingüinos'],
+      ['Procellariiformes', 'Albatros, petreles y pardelas'], ['Ciconiiformes', 'Cigüeñas'], ['Suliformes', 'Alcatraces, cormoranes y rabihorcados'], ['Pelecaniformes', 'Pelícanos, garzas e ibis'],
+      ['Cathartiformes', 'Buitres del Nuevo Mundo'], ['Accipitriformes', 'Águilas, buitres y gavilanes'], ['Strigiformes', 'Búhos y lechuzas'], ['Coliiformes', 'Pájaros ratón'],
+      ['Leptosomiformes', 'Curol'], ['Trogoniformes', 'Trogones y quetzales'], ['Bucerotiformes', 'Cálaos y abubillas'], ['Coraciiformes', 'Martines pescadores, abejarucos y carracas'],
+      ['Piciformes', 'Pájaros carpinteros y tucanes'], ['Cariamiformes', 'Chuñas'], ['Falconiformes', 'Halcones y caracaras'], ['Psittaciformes', 'Loros'],
+      ['Passeriformes', 'Pájaros (paseriformes)'],
+    ],
+  },
+  {
+    grupo: 'reptiles', titulo: 'Órdenes de reptiles',
+    ordenes: [
+      ['Testudines', 'Tortugas'], ['Crocodylia', 'Cocodrilos y aligátores'], ['Rhynchocephalia', 'Tuátara'], ['Squamata', 'Lagartos y serpientes'],
+    ],
+  },
+  {
+    grupo: 'anfibios', titulo: 'Órdenes de anfibios',
+    ordenes: [
+      ['Anura', 'Ranas y sapos'], ['Caudata', 'Salamandras y tritones'], ['Gymnophiona', 'Cecilias'],
+    ],
+  },
 ];
 
 // Posición del primer género de cada letra en el Catalogue of Life (169.289 géneros de animales,

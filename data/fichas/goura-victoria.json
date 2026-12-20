@@ -1,0 +1,17 @@
+{
+  "nombre": "Gura de Victoria",
+  "cientifico": "Goura victoria",
+  "grupo": "aves",
+  "orden": "Columbiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Paloma gigante de color azul grisáceo con una cresta de plumas que parece un abanico de encaje. Representa a los columbiformes: palomas y tórtolas.",
+  "habitat": "Selvas bajas y bosques pantanosos del norte de Nueva Guinea.",
+  "dieta": "Frutos caídos, semillas y algún pequeño invertebrado.",
+  "medidas": "Unos 74 cm y hasta 2,5 kg",
+  "curiosidades": [
+    "Es de las palomas más grandes que existen.",
+    "Pasa casi todo el día caminando por el suelo de la selva."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

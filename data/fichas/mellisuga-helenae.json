@@ -1,0 +1,17 @@
+{
+  "nombre": "Colibrí zunzuncito",
+  "cientifico": "Mellisuga helenae",
+  "grupo": "aves",
+  "orden": "Apodiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "El ave más pequeña del mundo, poco mayor que un abejorro. El macho tiene la cabeza y la garganta de un rojo iridiscente. Representa a los apodiformes: colibríes y vencejos.",
+  "habitat": "Bosques, jardines y matorrales de Cuba.",
+  "dieta": "Néctar de flores y pequeños insectos.",
+  "medidas": "Unos 5–6 cm de largo y menos de 2 g",
+  "curiosidades": [
+    "Sus huevos tienen el tamaño de un grano de café.",
+    "Bate las alas decenas de veces por segundo y puede quedarse quieto en el aire."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

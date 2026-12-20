@@ -1,0 +1,17 @@
+{
+  "nombre": "Tigana",
+  "cientifico": "Eurypyga helias",
+  "grupo": "aves",
+  "orden": "Eurypygiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave de río, delgada y de plumaje finamente barrado. Representa a los euripigiformes.",
+  "habitat": "Orillas de ríos y arroyos de selva en Centroamérica y Sudamérica.",
+  "dieta": "Peces, insectos, crustáceos y ranas.",
+  "medidas": "Unos 45 cm de largo",
+  "curiosidades": [
+    "Al abrir las alas muestra dos grandes manchas que parecen ojos, para asustar a sus enemigos.",
+    "Su pariente más cercano es el kagú, que solo vive en Nueva Caledonia."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

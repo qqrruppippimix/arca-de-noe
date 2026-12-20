@@ -1,0 +1,17 @@
+{
+  "nombre": "Ganga ibérica",
+  "cientifico": "Pterocles alchata",
+  "grupo": "aves",
+  "orden": "Pterocliformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave de estepa parecida a una paloma, de colores ocres y con dos plumas largas en la cola. Representa a los pterocliformes: las gangas.",
+  "habitat": "Llanuras secas y estepas cerealistas de la península ibérica, el norte de África y Oriente Próximo.",
+  "dieta": "Semillas y brotes.",
+  "medidas": "31–39 cm de largo",
+  "curiosidades": [
+    "El macho empapa las plumas del vientre en el agua y lleva así de beber a sus pollos.",
+    "Los grupos vuelan cada mañana muchos kilómetros hasta los bebederos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

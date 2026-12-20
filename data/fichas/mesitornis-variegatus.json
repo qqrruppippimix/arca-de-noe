@@ -1,0 +1,17 @@
+{
+  "nombre": "Mesito variegado",
+  "cientifico": "Mesitornis variegatus",
+  "grupo": "aves",
+  "orden": "Mesitornithiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave pequeña y parda que camina por el suelo del bosque y casi nunca vuela. Representa a los mesitornitiformes, un orden exclusivo de Madagascar.",
+  "habitat": "Bosques secos del oeste y el norte de Madagascar.",
+  "dieta": "Insectos, arañas y semillas que busca en la hojarasca.",
+  "medidas": "Unos 31 cm de largo",
+  "curiosidades": [
+    "Solo existen tres especies de mesitos en el mundo, todas en Madagascar.",
+    "Está amenazado por la tala de los bosques donde vive."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

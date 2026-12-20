@@ -1,0 +1,17 @@
+{
+  "nombre": "Guácharo",
+  "cientifico": "Steatornis caripensis",
+  "grupo": "aves",
+  "orden": "Steatornithiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave nocturna rojiza que vive en cuevas. Es la única ave nocturna que se alimenta de frutos.",
+  "habitat": "Cuevas y bosques del norte de Sudamérica y Trinidad.",
+  "dieta": "Frutos de palmas y laureles que encuentra de noche por el olfato.",
+  "medidas": "40–49 cm de largo y alrededor de 1 m de envergadura",
+  "curiosidades": [
+    "Se orienta en la oscuridad de las cuevas con chasquidos que funcionan como un sonar.",
+    "Sus pollos engordan tanto que antiguamente se cazaban para obtener aceite."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

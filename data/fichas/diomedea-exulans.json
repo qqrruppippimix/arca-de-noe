@@ -1,0 +1,17 @@
+{
+  "nombre": "Albatros viajero",
+  "cientifico": "Diomedea exulans",
+  "grupo": "aves",
+  "orden": "Procellariiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "El ave con las alas más largas del mundo, blanca con las puntas negras. Representa a los procelariformes: albatros, petreles y pardelas.",
+  "habitat": "Océano Austral; cría en islas subantárticas.",
+  "dieta": "Calamares, peces y restos que encuentra en la superficie del mar.",
+  "medidas": "Hasta 3,5 m de envergadura",
+  "curiosidades": [
+    "Puede recorrer miles de kilómetros planeando sobre el océano sin apenas batir las alas.",
+    "Vive más de 50 años y forma parejas para toda la vida."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

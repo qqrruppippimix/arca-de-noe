@@ -1,0 +1,17 @@
+{
+  "nombre": "Cocodrilo marino",
+  "cientifico": "Crocodylus porosus",
+  "grupo": "reptiles",
+  "orden": "Crocodylia",
+  "lote": "Reptiles y anfibios del mundo · un representante por orden",
+  "descripcion": "El reptil más grande del mundo, capaz de vivir tanto en agua dulce como en el mar. Representa a los cocodrilos, aligátores y gaviales.",
+  "habitat": "Estuarios, manglares, ríos y costas desde la India hasta el norte de Australia.",
+  "dieta": "Peces, aves, tortugas y mamíferos, incluso grandes como búfalos.",
+  "medidas": "Los machos superan los 6 m y los 1.000 kg",
+  "curiosidades": [
+    "Tiene la mordida más potente que se ha medido en un animal vivo.",
+    "Puede nadar cientos de kilómetros por mar aprovechando las corrientes."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

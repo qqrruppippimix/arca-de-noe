@@ -1,0 +1,17 @@
+{
+  "nombre": "Pato mandarín",
+  "cientifico": "Aix galericulata",
+  "grupo": "aves",
+  "orden": "Anseriformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Pato pequeño cuyo macho tiene uno de los plumajes más vistosos de todas las aves, con 'velas' naranjas en la espalda. Representa a los anseriformes: patos, gansos y cisnes.",
+  "habitat": "Ríos y lagos rodeados de bosque en el este de Asia; hay poblaciones introducidas en Europa.",
+  "dieta": "Semillas, bellotas, plantas acuáticas, insectos y caracoles.",
+  "medidas": "41–49 cm de largo",
+  "curiosidades": [
+    "Anida en huecos de árboles, y los patitos saltan al suelo desde varios metros de altura al día siguiente de nacer.",
+    "En China y Japón es símbolo de fidelidad en la pareja."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Quetzal",
+  "cientifico": "Pharomachrus mocinno",
+  "grupo": "aves",
+  "orden": "Trogoniformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave verde esmeralda y roja cuyo macho luce plumas de la cola de más de medio metro. Representa a los trogoniformes: trogones y quetzales.",
+  "habitat": "Bosques nubosos de montaña desde el sur de México hasta Panamá.",
+  "dieta": "Frutos, sobre todo aguacatillos silvestres; también insectos y pequeños animales.",
+  "medidas": "Unos 36–40 cm de cuerpo, más las plumas largas del macho",
+  "curiosidades": [
+    "Es el ave nacional de Guatemala, y la moneda del país lleva su nombre.",
+    "Para los mayas y aztecas sus plumas valían más que el oro."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Hoacín",
+  "cientifico": "Opisthocomus hoazin",
+  "grupo": "aves",
+  "orden": "Opisthocomiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave de cresta despeinada, piel azul en la cara y ojos rojos. Es la única especie de su orden.",
+  "habitat": "Bosques inundados y riberas de la Amazonia y el Orinoco.",
+  "dieta": "Casi solo hojas, que fermenta en el buche como hacen las vacas.",
+  "medidas": "Unos 65 cm de largo",
+  "curiosidades": [
+    "Por la fermentación de las hojas huele a estiércol.",
+    "Los pollos tienen garras en las alas para trepar por las ramas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

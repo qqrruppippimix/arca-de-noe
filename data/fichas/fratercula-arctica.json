@@ -1,0 +1,17 @@
+{
+  "nombre": "Frailecillo atlántico",
+  "cientifico": "Fratercula arctica",
+  "grupo": "aves",
+  "orden": "Charadriiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave marina pequeña, blanca y negra, con un pico triangular a franjas de colores en la época de cría. Representa a los caradriformes: gaviotas, charranes, limícolas y álcidos.",
+  "habitat": "Mar abierto del Atlántico norte; cría en acantilados e islas con suelo blando.",
+  "dieta": "Peces pequeños, sobre todo lanzones y arenques jóvenes.",
+  "medidas": "28–30 cm de largo",
+  "curiosidades": [
+    "Puede llevar más de diez peces a la vez en el pico, sujetos contra el paladar.",
+    "El color del pico se cae después de la cría y vuelve a crecer cada primavera."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

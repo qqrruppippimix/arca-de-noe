@@ -1,0 +1,17 @@
+{
+  "nombre": "Turaco crestirrojo",
+  "cientifico": "Tauraco erythrolophus",
+  "grupo": "aves",
+  "orden": "Musophagiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Ave verde de cola larga con una cresta roja y alas que destellan en carmesí al volar. Representa a los musofagiformes: los turacos.",
+  "habitat": "Bosques del oeste de Angola, el único país donde vive.",
+  "dieta": "Frutos, hojas y flores.",
+  "medidas": "Unos 40 cm de largo",
+  "curiosidades": [
+    "Los turacos tienen pigmentos rojos y verdes propios que no aparecen en ninguna otra ave.",
+    "Corre y salta por las ramas como una ardilla."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

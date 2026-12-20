@@ -1,0 +1,17 @@
+{
+  "nombre": "Búho real",
+  "cientifico": "Bubo bubo",
+  "grupo": "aves",
+  "orden": "Strigiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Uno de los búhos más grandes del mundo, de ojos naranjas y largas plumas en forma de orejas. Representa a los estrigiformes: búhos y lechuzas.",
+  "habitat": "Roquedos, cortados y bosques de Europa y Asia, y del norte de África.",
+  "dieta": "Conejos, ratas, erizos, aves e incluso otras rapaces.",
+  "medidas": "Hasta 1,8 m de envergadura",
+  "curiosidades": [
+    "Sus 'orejas' son solo plumas: los oídos están escondidos a los lados de la cabeza.",
+    "Su vuelo es casi silencioso gracias al borde aserrado de las plumas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

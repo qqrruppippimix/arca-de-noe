@@ -1,0 +1,17 @@
+{
+  "nombre": "Cálao bicorne",
+  "cientifico": "Buceros bicornis",
+  "grupo": "aves",
+  "orden": "Bucerotiformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Gran ave de bosque con un pico amarillo coronado por un casco. Representa a los bucerotiformes: cálaos y abubillas.",
+  "habitat": "Selvas de la India, el Himalaya oriental y el sudeste asiático.",
+  "dieta": "Sobre todo frutos, en especial higos; también pequeños animales.",
+  "medidas": "95–130 cm de largo",
+  "curiosidades": [
+    "La hembra se tapia dentro de un árbol hueco para incubar, y el macho la alimenta por una rendija.",
+    "Es un gran dispersor de semillas de la selva."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

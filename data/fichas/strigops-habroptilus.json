@@ -1,0 +1,17 @@
+{
+  "nombre": "Kakapo",
+  "cientifico": "Strigops habroptilus",
+  "grupo": "aves",
+  "orden": "Psittaciformes",
+  "lote": "Aves del mundo · un representante por orden",
+  "descripcion": "Loro nocturno, verde musgo y rechoncho, que no puede volar. Es el loro más pesado del mundo. Representa a los psitaciformes: loros, cacatúas y guacamayos.",
+  "habitat": "Bosques de Nueva Zelanda; hoy sobrevive solo en unas pocas islas libres de depredadores.",
+  "dieta": "Hojas, raíces, semillas, frutos y polen.",
+  "medidas": "Hasta unos 4 kg",
+  "curiosidades": [
+    "Quedan unos 250 ejemplares, y cada uno está censado y tiene nombre propio.",
+    "Solo cría los años en que el árbol rimu da una gran cosecha de frutos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}
