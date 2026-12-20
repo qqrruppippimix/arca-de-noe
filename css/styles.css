@@ -27,6 +27,8 @@ img { display: block; max-width: 100%; }
 .top { background: var(--sea); color: #fff; position: sticky; top: 0; z-index: 1000; }
 .top-in { display: flex; gap: 20px; align-items: center; padding-block: 12px; flex-wrap: wrap; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 22px 'Archivo', sans-serif; }
+.logo img { height: 52px; width: auto; flex: none; }
+@media (max-width: 600px) { .logo img { height: 42px; } }
 .search { position: relative; flex: 1 1 320px; display: flex; gap: 8px; }
 .search input { flex: 1; font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 999px; border: 0; background: #fff; color: #12201f; min-height: 44px; }
 .search button { font: 600 16px 'Source Sans 3', sans-serif; border: 0; border-radius: 999px; padding: 0 20px; background: var(--coral); color: #1c0700; cursor: pointer; min-height: 44px; }
@@ -166,7 +168,9 @@ img { display: block; max-width: 100%; }
 
 /* ---- Pie ---- */
 .foot { background: var(--sea); color: #dbe9e8; margin-top: 40px; }
-.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 24px; font-size: 15px; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding-block: 24px; font-size: 15px; }
+.foot-in p { flex: 1 1 280px; }
+.foot-logo { height: 96px; width: auto; flex: none; }
 .foot p { margin: 0; }
 .foot a { color: #fff; font-weight: 600; }
 
