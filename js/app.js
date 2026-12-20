@@ -67,7 +67,7 @@ async function homeView(t) {
     ${HEROES[HERO]?.photos ? `<div class="hero-collage" aria-hidden="true">${HEROES[HERO].photos.map(p => `<img src="https://images.unsplash.com/photo-${p.img}?auto=format&fit=crop&w=700&h=520&q=70" alt="" style="object-position:${p.pos}" decoding="async">`).join('')}</div>` : ''}
     <div class="wrap hero-in">
       <p class="eyebrow">Proyecto Arca de Noé</p>
-      <h1>Todos los animales del planeta</h1>
+      <h1>Todos los animales del planeta.</h1>
       <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas, organizadas como un gran catálogo.</p>
       <div class="hero-cta">
         <a class="btn btn--coral" href="#/catalogo">Explorar el catálogo</a>
