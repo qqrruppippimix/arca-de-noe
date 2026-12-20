@@ -1,0 +1,16 @@
+{
+  "nombre": "Almeja gigante",
+  "cientifico": "Tridacna gigas",
+  "grupo": "moluscos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "El bivalvo más grande del mundo, con labios ondulados de colores llamativos.",
+  "habitat": "Arrecifes de coral poco profundos del Indopacífico.",
+  "dieta": "Obtiene la mayor parte de su alimento de algas microscópicas que viven en sus tejidos; también filtra plancton.",
+  "medidas": "Más de 1 m y más de 200 kg",
+  "curiosidades": [
+    "La leyenda de que atrapa a los buceadores es falsa: cierra la concha muy despacio.",
+    "Puede vivir más de cien años."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,16 @@
+{
+  "nombre": "Nautilo",
+  "cientifico": "Nautilus pompilius",
+  "grupo": "moluscos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Pariente de pulpos y calamares, pero con una concha externa enrollada y dividida en cámaras. Su linaje es tan antiguo que se le considera un fósil viviente.",
+  "habitat": "Laderas profundas de los arrecifes del Indopacífico.",
+  "dieta": "Carroña, crustáceos y otros pequeños animales.",
+  "medidas": "Concha de unos 20 cm",
+  "curiosidades": [
+    "Controla la flotación regulando el gas y el líquido de las cámaras de su concha, como un submarino.",
+    "Tiene decenas de tentáculos, pero ninguno con ventosas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,16 @@
+{
+  "nombre": "Cangrejo de los cocoteros",
+  "cientifico": "Birgus latro",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "El artrópodo terrestre más grande del mundo. Pariente de los cangrejos ermitaños, trepa a los árboles y abre cocos con sus enormes pinzas.",
+  "habitat": "Islas tropicales de los océanos Índico y Pacífico.",
+  "dieta": "Cocos, frutos, semillas, carroña y pequeños animales.",
+  "medidas": "Hasta unos 4 kg y cerca de 1 m de patas extendidas",
+  "curiosidades": [
+    "Los adultos no saben nadar y se ahogarían en el mar; solo sus larvas viven en el agua.",
+    "Sus pinzas son de las más fuertes de todos los crustáceos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

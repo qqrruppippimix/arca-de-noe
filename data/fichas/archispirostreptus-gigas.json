@@ -1,0 +1,16 @@
+{
+  "nombre": "Milpiés gigante africano",
+  "cientifico": "Archispirostreptus gigas",
+  "grupo": "miriapodos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Uno de los milpiés más grandes del mundo, de color negro, inofensivo y muy lento.",
+  "habitat": "Bosques y zonas con vegetación del este de África.",
+  "dieta": "Hojas muertas, madera podrida y otros restos vegetales.",
+  "medidas": "Puede superar los 30 cm",
+  "curiosidades": [
+    "Cuando se siente amenazado se enrolla en espiral y puede soltar un líquido irritante.",
+    "Es muy popular como mascota por su tamaño y su carácter tranquilo."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

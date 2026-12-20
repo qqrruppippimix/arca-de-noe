@@ -1,0 +1,17 @@
+{
+  "nombre": "Corona de espinas",
+  "cientifico": "Acanthaster planci",
+  "grupo": "equinodermos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Gran estrella de mar cubierta de espinas venenosas, con muchos brazos. Se alimenta de corales.",
+  "habitat": "Arrecifes de coral del Indopacífico.",
+  "dieta": "Pólipos de coral, que digiere sacando su estómago sobre ellos.",
+  "medidas": "Hasta unos 35 cm de diámetro",
+  "curiosidades": [
+    "Sus explosiones de población han destruido grandes zonas de arrecife, como en la Gran Barrera de Coral.",
+    "Puede tener más de veinte brazos."
+  ],
+  "aviso": "Sus espinas son venenosas y su pinchazo, muy doloroso. No la toques.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

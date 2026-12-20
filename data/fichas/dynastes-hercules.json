@@ -1,0 +1,16 @@
+{
+  "nombre": "Escarabajo hércules",
+  "cientifico": "Dynastes hercules",
+  "grupo": "insectos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Uno de los escarabajos más largos del mundo. Los machos tienen un enorme cuerno en la cabeza y otro en el tórax, que usan como tenazas para luchar entre ellos.",
+  "habitat": "Selvas tropicales de Centroamérica, Sudamérica y las Antillas Menores.",
+  "dieta": "Las larvas crecen durante uno o dos años en madera podrida; los adultos comen fruta madura caída.",
+  "medidas": "Machos de hasta unos 17 cm, cuerno incluido",
+  "curiosidades": [
+    "El color de sus élitros cambia con la humedad: pueden pasar de verde oliva a negro.",
+    "Los combates entre machos consisten en levantar al rival con los cuernos y tirarlo al suelo."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

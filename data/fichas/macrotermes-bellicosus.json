@@ -1,0 +1,15 @@
+{
+  "nombre": "Termita constructora africana",
+  "cientifico": "Macrotermes bellicosus",
+  "grupo": "insectos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Termita de las sabanas africanas famosa por sus enormes termiteros de arcilla, que pueden medir varios metros de altura.",
+  "habitat": "Sabanas y bosques secos del África occidental y central.",
+  "dieta": "Restos vegetales que llevan al nido para cultivar un hongo que les ayuda a digerirlos.",
+  "curiosidades": [
+    "El termitero tiene un sistema de chimeneas y galerías que ventila el nido y mantiene estable su temperatura.",
+    "La reina, con el abdomen enormemente hinchado, puede poner miles de huevos al día."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

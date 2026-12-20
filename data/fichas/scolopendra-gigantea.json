@@ -1,0 +1,17 @@
+{
+  "nombre": "Escolopendra gigante amazónica",
+  "cientifico": "Scolopendra gigantea",
+  "grupo": "miriapodos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "El ciempiés más grande del mundo, de color rojizo con patas amarillas.",
+  "habitat": "Selvas y cuevas del norte de Sudamérica y el Caribe.",
+  "dieta": "Insectos, arañas, ranas, lagartijas, roedores y hasta murciélagos.",
+  "medidas": "Puede superar los 25 cm",
+  "curiosidades": [
+    "En algunas cuevas de Venezuela se ha observado cómo caza murciélagos colgándose del techo.",
+    "Mata a sus presas con un veneno que inyecta con un par de garras situadas junto a la cabeza."
+  ],
+  "aviso": "Su mordedura es muy dolorosa y puede causar hinchazón y fiebre. Ante una mordedura, acude al médico.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

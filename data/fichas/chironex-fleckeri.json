@@ -1,0 +1,17 @@
+{
+  "nombre": "Avispa de mar",
+  "cientifico": "Chironex fleckeri",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Medusa de caja casi transparente, considerada uno de los animales más venenosos del mundo.",
+  "habitat": "Aguas costeras del norte de Australia y del sudeste asiático.",
+  "dieta": "Gambas y pequeños peces.",
+  "medidas": "Campana de hasta unos 30 cm y tentáculos de hasta 3 m",
+  "curiosidades": [
+    "Tiene 24 ojos, algunos con cristalino, aunque no tiene cerebro.",
+    "A diferencia de otras medusas, nada de forma activa y bastante deprisa."
+  ],
+  "aviso": "Su picadura puede ser mortal. Ante una picadura, llama a emergencias de inmediato. En Australia se recomienda empapar la zona con vinagre.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

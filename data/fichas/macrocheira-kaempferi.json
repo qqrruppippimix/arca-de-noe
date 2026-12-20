@@ -1,0 +1,16 @@
+{
+  "nombre": "Cangrejo araña gigante japonés",
+  "cientifico": "Macrocheira kaempferi",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "El artrópodo con las patas más largas del mundo: de punta a punta pueden superar los tres metros y medio.",
+  "habitat": "Fondos marinos de Japón, normalmente entre 50 y varios cientos de metros de profundidad.",
+  "dieta": "Carroñero: restos de animales, moluscos y algas.",
+  "medidas": "Hasta unos 3,7 m de patas extendidas",
+  "curiosidades": [
+    "Su cuerpo es relativamente pequeño en comparación con sus larguísimas patas.",
+    "Se cree que puede vivir muchas décadas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

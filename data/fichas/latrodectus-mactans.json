@@ -1,0 +1,17 @@
+{
+  "nombre": "Viuda negra",
+  "cientifico": "Latrodectus mactans",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Araña negra y brillante con una marca roja en forma de reloj de arena bajo el abdomen. Las hembras son mucho mayores que los machos.",
+  "habitat": "Rincones oscuros y protegidos, bajo piedras, troncos y en cobertizos, del sureste de Estados Unidos.",
+  "dieta": "Insectos que caen en su tela irregular.",
+  "medidas": "Hembras de unos 1,5 cm de cuerpo",
+  "curiosidades": [
+    "Su veneno actúa sobre el sistema nervioso y es mucho más potente que el de una serpiente de cascabel, aunque inyecta una cantidad muy pequeña.",
+    "Su nombre se debe a que la hembra a veces se come al macho tras el apareamiento."
+  ],
+  "aviso": "Su picadura puede causar dolor intenso, calambres y malestar general. Ante una picadura, acude a un centro médico.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

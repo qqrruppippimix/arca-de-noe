@@ -1,0 +1,16 @@
+{
+  "nombre": "Calamar colosal",
+  "cientifico": "Mesonychoteuthis hamiltoni",
+  "grupo": "moluscos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "El invertebrado más pesado que se conoce. Vive en las profundidades del océano Antártico y casi no se ha visto con vida.",
+  "habitat": "Aguas profundas y frías del océano Austral, alrededor de la Antártida.",
+  "dieta": "Peces de las profundidades, como la merluza negra, y otros calamares.",
+  "medidas": "El mayor ejemplar estudiado pesaba unos 500 kg",
+  "curiosidades": [
+    "Además de ventosas, sus brazos y tentáculos tienen ganchos que pueden girar.",
+    "En 2025 se filmó por primera vez un ejemplar joven vivo en su medio natural."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,16 @@
+{
+  "nombre": "Gusano bobbit",
+  "cientifico": "Eunice aphroditois",
+  "grupo": "anelidos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Gusano marino depredador que se entierra en la arena del fondo y solo asoma sus mandíbulas, esperando a que pase una presa.",
+  "habitat": "Fondos de arena y grava de mares cálidos del Indopacífico y el Atlántico.",
+  "dieta": "Peces y otros animales que atrapa de un rápido mordisco.",
+  "medidas": "Normalmente alrededor de 1 m; algunos ejemplares superan los 2 m",
+  "curiosidades": [
+    "Ataca a tal velocidad que puede partir un pez por la mitad.",
+    "Puede pasar años escondido en el mismo lugar."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

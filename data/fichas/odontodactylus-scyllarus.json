@@ -1,0 +1,15 @@
+{
+  "nombre": "Camarón mantis pavo real",
+  "cientifico": "Odontodactylus scyllarus",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Crustáceo de colores muy vivos que golpea a sus presas con unas patas en forma de maza a una velocidad extraordinaria.",
+  "habitat": "Arrecifes de coral del Indopacífico, en madrigueras del fondo.",
+  "dieta": "Caracoles, cangrejos, almejas y otros animales de concha dura que rompe a golpes.",
+  "curiosidades": [
+    "Su golpe es tan rápido y potente que puede romper el cristal de un acuario.",
+    "Sus ojos tienen muchos más tipos de receptores de color que los nuestros."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

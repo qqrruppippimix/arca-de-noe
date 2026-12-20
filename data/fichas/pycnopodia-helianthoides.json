@@ -1,0 +1,16 @@
+{
+  "nombre": "Estrella de mar girasol",
+  "cientifico": "Pycnopodia helianthoides",
+  "grupo": "equinodermos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Una de las estrellas de mar más grandes del mundo, con hasta veinticuatro brazos. Es también de las más rápidas.",
+  "habitat": "Costas del Pacífico nororiental, de Alaska a California.",
+  "dieta": "Erizos de mar, almejas, caracoles y otros invertebrados.",
+  "medidas": "Hasta 1 m de diámetro",
+  "curiosidades": [
+    "Al comer erizos ayuda a mantener los bosques de algas, que los erizos devoran si no hay quien los controle.",
+    "Desde 2013 una enfermedad que deshace a las estrellas de mar ha acabado con la gran mayoría de su población."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

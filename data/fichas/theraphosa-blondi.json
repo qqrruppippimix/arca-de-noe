@@ -1,0 +1,16 @@
+{
+  "nombre": "Tarántula Goliat",
+  "cientifico": "Theraphosa blondi",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "La araña más pesada del mundo, con las patas cubiertas de pelos pardos. Vive en madrigueras en el suelo de la selva.",
+  "habitat": "Selvas tropicales del norte de Sudamérica.",
+  "dieta": "Sobre todo insectos y lombrices; a veces ranas, lagartijas o pequeños roedores.",
+  "medidas": "Hasta unos 30 cm con las patas extendidas",
+  "curiosidades": [
+    "Pese a su nombre en inglés, que la llama \"comedora de pájaros\", rara vez come aves.",
+    "Para defenderse lanza con las patas traseras pelos urticantes de su abdomen."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

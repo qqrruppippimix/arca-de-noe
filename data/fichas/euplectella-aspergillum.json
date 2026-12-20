@@ -1,0 +1,16 @@
+{
+  "nombre": "Canastilla de Venus",
+  "cientifico": "Euplectella aspergillum",
+  "grupo": "esponjas",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Esponja de las profundidades con un esqueleto de vidrio (sílice) que forma una delicada red en forma de tubo.",
+  "habitat": "Fondos profundos del océano Pacífico occidental.",
+  "dieta": "Bacterias y partículas que filtra del agua.",
+  "medidas": "Hasta unos 30 cm",
+  "curiosidades": [
+    "A menudo vive dentro una pareja de gambas que entró de joven y ya no puede salir; en Japón se regala en las bodas como símbolo de amor eterno.",
+    "Su esqueleto ha inspirado estudios de arquitectura y de fibra óptica."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

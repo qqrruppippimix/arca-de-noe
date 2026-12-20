@@ -1,0 +1,16 @@
+{
+  "nombre": "Medusa inmortal",
+  "cientifico": "Turritopsis dohrnii",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Diminuta medusa que puede volver a su fase juvenil de pólipo cuando sufre daños o envejece, y empezar su vida de nuevo.",
+  "habitat": "Mares templados y tropicales; originaria del Mediterráneo y extendida por los barcos.",
+  "dieta": "Plancton.",
+  "medidas": "Unos 4–5 mm",
+  "curiosidades": [
+    "Es el único animal conocido capaz de rejuvenecer así una y otra vez.",
+    "En la práctica muere a menudo, devorada o por enfermedades: inmortal no significa invencible."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

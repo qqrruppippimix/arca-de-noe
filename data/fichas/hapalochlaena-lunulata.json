@@ -1,0 +1,17 @@
+{
+  "nombre": "Pulpo de anillos azules",
+  "cientifico": "Hapalochlaena lunulata",
+  "grupo": "moluscos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Pequeño pulpo que, cuando se siente amenazado, muestra unos anillos azules brillantes. Es uno de los animales marinos más venenosos.",
+  "habitat": "Charcas de marea, arrecifes y fondos poco profundos del Indopacífico.",
+  "dieta": "Cangrejos, gambas y pequeños peces.",
+  "medidas": "Unos 10–12 cm con los brazos",
+  "curiosidades": [
+    "Su veneno, la tetrodotoxina, es el mismo que el del pez globo.",
+    "Pese a su peligrosidad, es pequeño y tímido, y solo ataca si se le molesta."
+  ],
+  "aviso": "Su mordedura, a menudo indolora, puede paralizar la respiración y no existe antídoto. No lo toques nunca. Ante una mordedura, llama a emergencias de inmediato.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

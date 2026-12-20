@@ -1,0 +1,16 @@
+{
+  "nombre": "Medusa luna",
+  "cientifico": "Aurelia aurita",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Medusa traslúcida muy común, reconocible por cuatro anillos en forma de herradura en el centro de la campana.",
+  "habitat": "Aguas costeras de casi todos los mares del mundo.",
+  "dieta": "Plancton, larvas y pequeños huevos que atrapa con el moco de su campana.",
+  "medidas": "Campana de hasta unos 40 cm",
+  "curiosidades": [
+    "Los cuatro anillos son sus órganos reproductores.",
+    "Su picadura es muy suave y apenas se nota."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

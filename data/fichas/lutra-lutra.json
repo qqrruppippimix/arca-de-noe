@@ -1,10 +1,10 @@
 {
-  "nombre": "Nutria",
+  "nombre": "Nutria euroasiática",
   "cientifico": "Lutra lutra",
   "grupo": "mamiferos",
-  "lote": "Fauna ibérica emblemática",
-  "descripcion": "Mustélido adaptado al agua, de cuerpo alargado, patas palmeadas y un pelaje muy denso que la aísla del frío. Tras décadas de declive ha vuelto a ocupar muchos ríos de la península.",
-  "habitat": "Ríos, embalses, lagunas y costas con vegetación en las orillas.",
+  "lote": "Lote 1 · Europa y Mediterráneo",
+  "descripcion": "Mustélido adaptado al agua, de cuerpo alargado, patas palmeadas y un pelaje muy denso que la aísla del frío. Es la especie de nutria con mayor distribución del mundo.",
+  "habitat": "Ríos, lagos, embalses y costas de Europa, Asia y el norte de África.",
   "dieta": "Sobre todo peces; también cangrejos, anfibios, aves acuáticas y pequeños mamíferos.",
   "curiosidades": [
     "Deja sus excrementos en piedras bien visibles para marcar el territorio: son la mejor pista para saber que vive en un río.",

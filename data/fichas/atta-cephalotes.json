@@ -1,0 +1,15 @@
+{
+  "nombre": "Hormiga cortadora de hojas",
+  "cientifico": "Atta cephalotes",
+  "grupo": "insectos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Hormiga de las selvas americanas que forma largas filas cargando trozos de hoja. No se las come: las usa para cultivar un hongo dentro del hormiguero, y ese hongo es su alimento.",
+  "habitat": "Selvas y bosques tropicales de Centroamérica y el norte de Sudamérica.",
+  "dieta": "El hongo que cultivan sobre las hojas que cortan.",
+  "curiosidades": [
+    "Una colonia puede tener millones de hormigas de tamaños muy distintos, cada uno con su tarea.",
+    "Se considera una de las primeras \"agricultoras\" del planeta, mucho antes que los seres humanos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

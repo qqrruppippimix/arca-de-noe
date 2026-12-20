@@ -1,0 +1,16 @@
+{
+  "nombre": "Morfo azul",
+  "cientifico": "Morpho menelaus",
+  "grupo": "insectos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Gran mariposa de las selvas tropicales de América, con las alas de un azul metálico deslumbrante. Por debajo son pardas con manchas en forma de ojo, y al volar parece que aparece y desaparece.",
+  "habitat": "Selvas tropicales de Centroamérica y Sudamérica.",
+  "dieta": "Los adultos chupan jugos de fruta fermentada, savia y otros líquidos; las orugas comen hojas de plantas leguminosas.",
+  "medidas": "Envergadura de unos 12–15 cm",
+  "curiosidades": [
+    "Su azul no viene de ningún pigmento: lo producen unas estructuras microscópicas de las escamas que reflejan la luz.",
+    "Esas escamas han inspirado investigaciones sobre pinturas y materiales que cambian de color sin tintes."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

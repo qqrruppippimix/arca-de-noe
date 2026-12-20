@@ -1,0 +1,16 @@
+{
+  "nombre": "Gusano tubícola gigante",
+  "cientifico": "Riftia pachyptila",
+  "grupo": "anelidos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Gusano que vive en las fuentes hidrotermales del fondo del Pacífico, dentro de un tubo blanco y con un penacho rojo en el extremo.",
+  "habitat": "Fuentes hidrotermales del Pacífico oriental, a más de 2.000 m de profundidad.",
+  "dieta": "No tiene boca ni intestino: lo alimentan bacterias que viven dentro de su cuerpo y obtienen energía de compuestos químicos del agua.",
+  "medidas": "Hasta unos 2 m de largo",
+  "curiosidades": [
+    "Su penacho es rojo por la hemoglobina, la misma molécula que colorea nuestra sangre.",
+    "Se descubrió en 1977, cuando se exploraron por primera vez estas fuentes hidrotermales."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

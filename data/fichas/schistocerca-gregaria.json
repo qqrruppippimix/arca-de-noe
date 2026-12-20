@@ -1,0 +1,16 @@
+{
+  "nombre": "Langosta del desierto",
+  "cientifico": "Schistocerca gregaria",
+  "grupo": "insectos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Saltamontes que, cuando su población se dispara, cambia de color y de comportamiento y forma enjambres gigantescos capaces de arrasar cosechas enteras.",
+  "habitat": "Zonas secas y semidesérticas de África, Oriente Próximo y el sur de Asia.",
+  "dieta": "Casi cualquier planta verde: hojas, flores, semillas y cultivos.",
+  "medidas": "Adultos de unos 6–9 cm",
+  "curiosidades": [
+    "Un enjambre puede contener miles de millones de langostas y desplazarse más de cien kilómetros en un día.",
+    "Cada langosta puede comer cada día aproximadamente su propio peso en vegetación."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

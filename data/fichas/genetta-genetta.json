@@ -1,10 +1,10 @@
 {
-  "nombre": "Gineta",
+  "nombre": "Gineta común",
   "cientifico": "Genetta genetta",
   "grupo": "mamiferos",
-  "lote": "Fauna ibérica emblemática",
-  "descripcion": "Carnívoro esbelto de pelaje gris con manchas negras y una cola larga con anillos. Llegó a la península desde el norte de África hace siglos.",
-  "habitat": "Bosques, matorrales y zonas rocosas con buen refugio.",
+  "lote": "Lote 1 · Europa y Mediterráneo",
+  "descripcion": "Carnívoro esbelto de pelaje gris con manchas negras y una cola larga con anillos. Es originaria de África; en Europa vive en la península ibérica y el sur de Francia, adonde llegó hace siglos.",
+  "habitat": "Sabanas, bosques, matorrales y zonas rocosas de África, el suroeste de Europa y Oriente Próximo.",
   "dieta": "Ratones y otros pequeños mamíferos, aves, insectos y frutos.",
   "curiosidades": [
     "Es nocturna y una gran trepadora.",

@@ -1,0 +1,15 @@
+{
+  "nombre": "Cangrejo rojo de la isla de Navidad",
+  "cientifico": "Gecarcoidea natalis",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados del mundo",
+  "descripcion": "Cangrejo terrestre de color rojo intenso que solo vive en la isla de Navidad y las islas Cocos, en el océano Índico.",
+  "habitat": "Bosques húmedos de la isla de Navidad.",
+  "dieta": "Hojas caídas, frutos, flores y restos de otros animales.",
+  "curiosidades": [
+    "Cada año, con las primeras lluvias, decenas de millones de cangrejos bajan a la vez al mar para reproducirse, y la isla corta carreteras para dejarlos pasar.",
+    "Se han construido túneles y puentes especiales para que crucen las carreteras sin peligro."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}
