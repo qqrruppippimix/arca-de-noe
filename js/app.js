@@ -73,7 +73,7 @@ async function homeView(t) {
   </section>
   ${SECTIONS.map((sec, i) => `
   <section class="wrap groups-block ${i ? 'inv' : ''}">
-    ${i ? `<h2 class="sec-title">${esc(sec.name)}</h2><p class="sec-blurb">${esc(sec.blurb)}</p>` : ''}
+    <h2 class="sec-title">${esc(sec.name)}</h2><p class="sec-blurb">${esc(sec.blurb)}</p>
     <div class="groups ${i ? 'small' : ''}">
     ${GROUPS.filter(g => g.section === sec.slug).map(g => `
       <a class="group" href="#/grupo/${g.slug}" id="g-${g.slug}">
