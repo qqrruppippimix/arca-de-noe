@@ -1,0 +1,16 @@
+{
+  "nombre": "Buitre leonado",
+  "cientifico": "Gyps fulvus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Buitre grande de color pardo claro, con el cuello largo y casi desnudo y un collar de plumas blancas. España alberga la mayor parte de los buitres leonados de Europa.",
+  "habitat": "Cortados rocosos donde cría en colonias y grandes zonas abiertas donde busca comida planeando.",
+  "dieta": "Carroñero: cadáveres de grandes animales, sobre todo de ganado.",
+  "medidas": "Envergadura de 2,3–2,8 m",
+  "curiosidades": [
+    "Aprovecha las corrientes de aire caliente para planear durante horas casi sin mover las alas.",
+    "Al eliminar cadáveres del campo ayuda a frenar la propagación de enfermedades."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

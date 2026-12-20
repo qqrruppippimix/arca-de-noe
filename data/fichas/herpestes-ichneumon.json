@@ -1,0 +1,15 @@
+{
+  "nombre": "Meloncillo",
+  "cientifico": "Herpestes ichneumon",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "La única mangosta de Europa: alargada, de patas cortas y pelo gris entrecano, con la cola acabada en un pincel negro.",
+  "habitat": "Matorral mediterráneo, riberas y zonas de vegetación densa del suroeste y el centro peninsular.",
+  "dieta": "Conejos, roedores, reptiles (también serpientes), aves, huevos e insectos.",
+  "curiosidades": [
+    "A diferencia de casi todos los carnívoros ibéricos, está activo de día.",
+    "A veces se desplaza en fila, con las crías detrás de la madre, como si fuera un solo animal muy largo."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,16 @@
+{
+  "nombre": "Galápago europeo",
+  "cientifico": "Emys orbicularis",
+  "grupo": "reptiles",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Pequeña tortuga de agua dulce de caparazón oscuro con puntos o rayas amarillas. Compite con galápagos exóticos liberados por particulares, como el de Florida.",
+  "habitat": "Lagunas, charcas, arroyos lentos y canales con vegetación.",
+  "dieta": "Insectos acuáticos, gusanos, renacuajos, pequeños peces y carroña.",
+  "medidas": "Caparazón de hasta unos 20 cm",
+  "curiosidades": [
+    "Toma el sol sobre troncos y piedras para calentarse.",
+    "La temperatura a la que se incuban los huevos decide si las crías serán machos o hembras."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,15 @@
+{
+  "nombre": "Sapo partero común",
+  "cientifico": "Alytes obstetricans",
+  "grupo": "anfibios",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Pequeño sapo de ojos dorados con la pupila vertical, conocido porque es el macho quien carga con los huevos.",
+  "habitat": "Lugares con refugio, como muros de piedra y taludes, cerca de charcas y fuentes, sobre todo en la mitad norte.",
+  "dieta": "Insectos, arañas, gusanos y otros pequeños invertebrados.",
+  "curiosidades": [
+    "El macho lleva el cordón de huevos enrollado en las patas traseras durante semanas y lo lleva al agua cuando van a nacer los renacuajos.",
+    "Su canto es un silbido suave y agudo que recuerda a una campanilla."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

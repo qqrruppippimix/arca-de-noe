@@ -25,8 +25,14 @@ if (CONFIG.demo) {
 // #/especie/41641         ficha de especie
 // #/buscar/lobo           resultados de búsqueda
 // #/creditos              créditos y fuentes
+// #/progreso              fichas propias ya trabajadas
+// #/nombre/Lynx pardinus  abre la ficha de una especie por su nombre científico
+let FICHAS = new Map();
+const fichasReady = api.getFichasIndex().then(l => { FICHAS = new Map(l.map(x => [x.cientifico.toLowerCase(), x])); });
+
 async function route() {
   const t = ++token;
+  await fichasReady;
   const hash = decodeURIComponent(location.hash.slice(1)) || '/';
   const [path, qs] = hash.split('?');
   const parts = path.split('/').filter(Boolean);
@@ -41,6 +47,8 @@ async function route() {
       case 'especie': return await speciesView(parseInt(parts[1], 10), t);
       case 'buscar': return await searchView(parts.slice(1).join('/'), t);
       case 'creditos': return creditsView();
+      case 'progreso': return progressView();
+      case 'nombre': return await byNameView(parts.slice(1).join('/'), t);
       default: return await homeView(t);
     }
   } catch (err) {
@@ -79,6 +87,7 @@ async function homeView(t) {
       <li><b>Moluscos</b><span>Caracoles, almejas, pulpos y calamares</span></li>
       <li><b>Resto de invertebrados</b><span>Cnidarios, gusanos, equinodermos, esponjas…</span></li>
     </ol>
+    <p class="progress-link"><a href="#/progreso"><b>${num(FICHAS.size)}</b> especies ya tienen ficha propia del Arca · ver el progreso</a></p>
   </section>`;
 
   const first = GROUPS.map(g => g.taxa[0]);
@@ -228,12 +237,15 @@ async function speciesView(id, t) {
   if (!isSpecies(tx.rank)) { location.replace(`#/taxon/${id}`); return; }
 
   const common = cap(tx.preferred_common_name);
-  document.title = `${common || tx.name} · Arca de Noé`;
+  const ficha = await api.getFicha(tx.name).catch(() => null);
+  if (!alive(t)) return;
+  document.title = `${(ficha?.nombre || common || tx.name)} · Arca de Noé`;
   main.innerHTML = `
   <article class="sp">
     <section class="wrap sphead">
       ${crumbs(tx)}
-      <h1>${esc(common || tx.name)}</h1>
+      ${ficha ? '<span class="arca-tag">Ficha del Arca</span>' : ''}
+      <h1>${esc(ficha?.nombre || common || tx.name)}</h1>
       <p class="sci big"><i>${esc(tx.name)}</i> <span id="auth"></span></p>
       ${tx.extinct ? '<p class="ext">Especie extinta</p>' : ''}
     </section>
@@ -248,8 +260,9 @@ async function speciesView(id, t) {
         <dl class="phys" id="phys"><span class="sk-line"></span></dl>
       </aside>
     </section>
+    ${ficha ? arcaBlock(ficha) : ''}
     <section class="wrap block">
-      <h2>Descripción</h2>
+      <h2>${ficha ? 'Más información en Wikipedia' : 'Descripción'}</h2>
       <div id="desc" class="desc"><span class="sk-line"></span><span class="sk-line"></span><span class="sk-line short"></span></div>
     </section>
     <section class="wrap block">
@@ -271,6 +284,7 @@ async function speciesView(id, t) {
     if (!alive(t)) return;
     $('#src').insertAdjacentHTML('beforeend', `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></li>`);
   };
+  if (ficha) addSource(`Ficha del Arca: texto propio (lote "${ficha.lote}", ${ficha.revisado})`, `https://github.com/qqrruppippimix/arca-de-noe/blob/main/data/fichas/${api.fichaSlug(ficha.cientifico)}.json`);
   addSource('iNaturalist: taxonomía, nombres y fotos', api.inatUrl(tx));
 
   const photos = (tx.taxon_photos || []).map(x => x.photo).filter(photoOk).map(inatPhoto);
@@ -335,7 +349,10 @@ async function speciesView(id, t) {
     if (!alive(t)) return;
     const rows = Object.entries(api.PHYS_PROPS).map(([p, label]) =>
       `<dt>${label}</dt><dd>${ph.values[p] ? esc(rangeText(ph.values[p])) : '<span class="nd">sin datos</span>'}</dd>`);
-    rows.push('<dt>Dieta y hábitat</dt><dd><span class="nd">ver la descripción</span></dd>');
+    if (ficha?.medidas) rows.unshift(`<dt>Medidas</dt><dd>${esc(ficha.medidas)}</dd>`);
+    rows.push(ficha
+      ? '<dt>Dieta y hábitat</dt><dd><a href="#arca">en la ficha del Arca</a></dd>'
+      : '<dt>Dieta y hábitat</dt><dd><span class="nd">ver la descripción</span></dd>');
     $('#phys').innerHTML = rows.join('');
     if (ph.qid) addSource('Wikidata: datos físicos', `https://www.wikidata.org/wiki/${ph.qid}`);
   })().catch(fail('#phys', 'No se pudieron cargar los datos físicos.'));
@@ -525,6 +542,56 @@ function creditsView() {
   $('#clear').onclick = async () => { await cacheClear(); toast('Caché vaciada'); };
 }
 
+// ======================= FICHA DEL ARCA =======================
+function arcaBlock(f) {
+  return `<section class="wrap block arca" id="arca">
+    <h2>Ficha del Arca</h2>
+    ${f.aviso ? `<p class="aviso"><b>Atención:</b> ${esc(f.aviso)}</p>` : ''}
+    <p class="arca-desc">${esc(f.descripcion)}</p>
+    <div class="arca-grid">
+      <div><h3>Dónde vive</h3><p>${esc(f.habitat)}</p></div>
+      <div><h3>Qué come</h3><p>${esc(f.dieta)}</p></div>
+    </div>
+    ${f.curiosidades?.length ? `<h3>Curiosidades</h3><ul class="curios">${f.curiosidades.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+    <p class="note">Texto propio del Arca de Noé · lote "${esc(f.lote)}" · ${esc(f.estado === 'revisado' ? 'revisado' : 'borrador pendiente de revisión')} (${esc(f.revisado)})</p>
+  </section>`;
+}
+
+async function byNameView(name, t) {
+  main.innerHTML = loadingView();
+  const tx = await api.findSpecies(name);
+  if (!alive(t)) return;
+  if (!tx) return notFoundView();
+  location.replace(`#/especie/${tx.id}`);
+}
+
+function progressView() {
+  document.title = 'Progreso del Arca · Arca de Noé';
+  const list = [...FICHAS.values()];
+  const byGroup = GROUPS.map(g => ({ g, items: list.filter(x => x.grupo === g.slug) }));
+  const lotes = [...new Set(list.map(x => x.lote))];
+  main.innerHTML = `
+  <section class="wrap thead">
+    <nav class="crumbs"><a href="#/">Inicio</a><span>Progreso del Arca</span></nav>
+    <h1>${num(list.length)} especies con ficha propia</h1>
+    <p class="lead dark">Todas las especies de vertebrados ya están en el Arca con datos en vivo. Estas, además, tienen una ficha escrita para el Arca, con descripción, hábitat, dieta y curiosidades. Las vamos añadiendo por lotes.</p>
+  </section>
+  <section class="wrap">
+    <div class="bars">${byGroup.map(({ g, items }) => `
+      <div class="bar-row"><span class="bar-label">${esc(g.name)}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${Math.max(items.length ? 2 : 0, Math.min(100, (items.length / Math.max(1, list.length)) * 100)).toFixed(1)}%"></span></span>
+        <b>${num(items.length)}</b></div>`).join('')}
+    </div>
+    ${lotes.map(l => `
+      <h2 class="lote">${esc(l)}</h2>
+      ${byGroup.map(({ g, items }) => {
+        const xs = items.filter(x => x.lote === l);
+        return xs.length ? `<h3>${esc(g.name)}</h3><ul class="plist">${xs.map(x =>
+          `<li><a href="#/nombre/${encodeURIComponent(x.cientifico)}">${esc(x.nombre)}</a> <i>${esc(x.cientifico)}</i></li>`).join('')}</ul>` : '';
+      }).join('')}`).join('')}
+  </section>`;
+}
+
 // ======================= PIEZAS COMUNES =======================
 function card(x) {
   const sp = isSpecies(x.rank);
@@ -532,7 +599,8 @@ function card(x) {
   const p = bestPhoto(x);
   const st = iucnFromTaxon(x);
   const common = cap(x.preferred_common_name);
-  return `<a class="card" href="${href}">
+  const arca = sp && FICHAS.has(x.name.toLowerCase());
+  return `<a class="card${arca ? ' has-arca' : ''}" href="${href}">
     <figure class="ph">${photoOk(p)
       ? `<img loading="lazy" src="${esc(p.medium_url || p.square_url)}" alt="${esc(common || x.name)}"><figcaption>${esc(p.attribution)}</figcaption>`
       : `<span class="nophoto">${NOPHOTO}</span>`}</figure>

@@ -1,0 +1,15 @@
+{
+  "nombre": "Urogallo",
+  "cientifico": "Tetrao urogallus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "La mayor de las gallináceas silvestres de Europa. El macho es oscuro, con una mancha roja sobre el ojo; la hembra es parda y mucho más pequeña.",
+  "habitat": "Bosques maduros de montaña de los Pirineos y la cordillera Cantábrica.",
+  "dieta": "Hojas, yemas y brotes de árboles y arbustos, arándanos y, en invierno, acículas de pino.",
+  "curiosidades": [
+    "En celo, los machos cantan al amanecer en lugares tradicionales llamados cantaderos.",
+    "La población cantábrica es una subespecie propia y se encuentra en una situación muy delicada."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

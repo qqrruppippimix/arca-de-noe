@@ -1,0 +1,16 @@
+{
+  "nombre": "Lagarto ocelado",
+  "cientifico": "Timon lepidus",
+  "grupo": "reptiles",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "El mayor lagarto de Europa occidental. Los adultos son verdes, con manchas azules en forma de ojo (ocelos) en los costados.",
+  "habitat": "Zonas abiertas y soleadas con piedras y matorral, olivares y viñedos de casi toda la península.",
+  "dieta": "Insectos grandes, caracoles, frutos y, a veces, pequeños vertebrados.",
+  "medidas": "Puede superar los 60 cm con la cola",
+  "curiosidades": [
+    "Los jóvenes tienen manchas claras bordeadas de negro y van cambiando de aspecto al crecer.",
+    "Si se ve acorralado abre la boca y puede dar mordiscos fuertes."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

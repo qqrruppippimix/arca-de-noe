@@ -1,0 +1,15 @@
+{
+  "nombre": "Flamenco común",
+  "cientifico": "Phoenicopterus roseus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Ave zancuda de patas y cuello muy largos, famosa por su color rosado. Cría en colonias enormes en lugares como la laguna de Fuente de Piedra, Doñana o el delta del Ebro.",
+  "habitat": "Lagunas saladas, marismas y salinas.",
+  "dieta": "Pequeños crustáceos como la artemia, algas y larvas que filtra del agua.",
+  "curiosidades": [
+    "Su color rosa viene de los pigmentos de lo que come; los pollos nacen grises.",
+    "Come con la cabeza boca abajo y filtra el agua con unas láminas del pico, como hacen las ballenas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

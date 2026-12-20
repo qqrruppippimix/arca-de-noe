@@ -174,3 +174,26 @@ img { display: block; max-width: 100%; }
 
 /* Banda de la maqueta (solo con CONFIG.demo) */
 .demo { background: var(--coral); color: #1c0700; text-align: center; font-weight: 600; font-size: 15px; padding: 8px 16px; }
+
+/* ---- Fichas propias del Arca ---- */
+.arca-tag { display: inline-block; background: var(--coral); color: #1c0700; font-weight: 600; font-size: 14px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.arca { margin-top: 12px; }
+.arca .arca-desc { font-size: 19px; max-width: 70ch; }
+.arca-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 32px; }
+.arca h3 { font-size: 19px; margin: 18px 0 6px; }
+.arca-grid p { margin: 0; }
+.curios { padding-left: 1.2em; max-width: 70ch; }
+.curios li { margin: 6px 0; }
+.aviso { background: #fff3cd; color: #4a3800; border-left: 4px solid #e0a800; padding: 10px 14px; border-radius: 6px; max-width: 70ch; }
+.card.has-arca .ctxt::after { content: 'Ficha del Arca'; display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--coral); }
+.progress-link { margin-top: 20px; font-size: 18px; }
+.progress-link a { color: inherit; }
+.progress-link b { color: var(--coral); font-size: 22px; }
+.bars { display: grid; gap: 10px; margin: 8px 0 24px; max-width: 760px; }
+.bar-row { display: grid; grid-template-columns: 7em minmax(0, 1fr) 3em; gap: 12px; align-items: center; }
+.bar-track { height: 14px; background: var(--panel); border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--coral); border-radius: 999px; }
+.lote { margin-top: 28px; }
+.plist { columns: 2 260px; padding-left: 1.2em; }
+.plist li { margin: 4px 0; break-inside: avoid; }
+.plist i { color: var(--soft); }

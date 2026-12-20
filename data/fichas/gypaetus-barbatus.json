@@ -1,0 +1,16 @@
+{
+  "nombre": "Quebrantahuesos",
+  "cientifico": "Gypaetus barbatus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Gran buitre con una \"barba\" de plumas negras bajo el pico y el pecho anaranjado. Ese color no es suyo: lo consigue bañándose en barros ricos en hierro.",
+  "habitat": "Alta montaña con grandes cortados: los Pirineos y zonas de reintroducción como los Picos de Europa o Cazorla.",
+  "dieta": "Es el único vertebrado que se alimenta casi solo de huesos.",
+  "medidas": "Envergadura de 2,6–2,9 m",
+  "curiosidades": [
+    "Deja caer los huesos grandes desde lo alto sobre las piedras para partirlos, de ahí su nombre.",
+    "Su estómago, muy ácido, disuelve los huesos que traga."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

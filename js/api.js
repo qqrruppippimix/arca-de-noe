@@ -272,3 +272,30 @@ export async function getPhysical(sciName) {
 // ---------- Enlaces a las fichas originales ----------
 export const inatUrl = tx => `https://www.inaturalist.org/taxa/${tx.id}`;
 export const gbifUrl = key => `https://www.gbif.org/species/${key}`;
+
+// ---------- Fichas propias del Arca (archivos en data/fichas) ----------
+export const fichaSlug = name => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+let fichasIndex;
+export function getFichasIndex() {
+  fichasIndex ||= fetch('data/fichas/index.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : [])).catch(() => []);
+  return fichasIndex;
+}
+
+export async function getFicha(name) {
+  const list = await getFichasIndex();
+  const item = list.find(x => x.cientifico.toLowerCase() === name.toLowerCase());
+  if (!item) return null;
+  const r = await fetch(`data/fichas/${item.archivo}.json`, { cache: 'no-cache' });
+  return r.ok ? r.json() : null;
+}
+
+// Busca una especie por su nombre científico (para los enlaces de la página de progreso).
+export async function findSpecies(name) {
+  const exact = await resolveTaxon(name).catch(() => null);
+  if (exact && exact.rank === 'species') return exact;
+  const d = await autocomplete(name).catch(() => null);
+  return d?.results?.find(t => t.rank === 'species') || exact || null;
+}

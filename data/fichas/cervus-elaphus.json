@@ -1,0 +1,15 @@
+{
+  "nombre": "Ciervo",
+  "cientifico": "Cervus elaphus",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "El mayor herbívoro salvaje de buena parte de la península. Los machos renuevan cada año su cornamenta: se les cae a finales del invierno y vuelve a crecer cubierta de una piel aterciopelada.",
+  "habitat": "Dehesas, bosques mediterráneos y montes con claros, sobre todo en Sierra Morena, Montes de Toledo, Extremadura y las montañas del norte.",
+  "dieta": "Hierbas, brotes, hojas, bellotas y frutos.",
+  "curiosidades": [
+    "La berrea, su época de celo en septiembre y octubre, llena el monte con los bramidos de los machos.",
+    "La cornamenta de un macho adulto puede pesar varios kilos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

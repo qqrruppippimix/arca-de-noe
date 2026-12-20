@@ -1,0 +1,16 @@
+{
+  "nombre": "Desmán ibérico",
+  "cientifico": "Galemys pyrenaicus",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Pequeño mamífero insectívoro, pariente de los topos, que vive en arroyos de montaña limpios. Tiene una larga trompa móvil y una cola casi tan larga como el cuerpo que usa como timón.",
+  "habitat": "Arroyos y ríos de montaña de aguas frías, limpias y oxigenadas del norte y el centro de la península y de los Pirineos.",
+  "dieta": "Larvas de insectos acuáticos y otros pequeños invertebrados que busca entre las piedras del fondo.",
+  "medidas": "11–16 cm de cuerpo, una cola de longitud parecida y 35–80 g",
+  "curiosidades": [
+    "Solo vive en la península ibérica y en el sur de Francia.",
+    "Es muy sensible a la contaminación y a los cambios de caudal, así que su presencia indica ríos en buen estado."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

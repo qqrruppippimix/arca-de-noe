@@ -1,0 +1,16 @@
+{
+  "nombre": "Víbora hocicuda",
+  "cientifico": "Vipera latastei",
+  "grupo": "reptiles",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Víbora de la península ibérica y el norte de África, reconocible por su hocico levantado en forma de pequeño cuerno y por una banda en zigzag a lo largo del lomo.",
+  "habitat": "Zonas rocosas y de matorral, sobre todo en montaña.",
+  "dieta": "Pequeños roedores y lagartijas; los jóvenes también comen invertebrados.",
+  "curiosidades": [
+    "Es tímida y lenta y huye si puede: las mordeduras a personas son raras.",
+    "Las hembras paren crías ya formadas en lugar de poner huevos."
+  ],
+  "aviso": "Es venenosa. Si muerde a alguien, hay que acudir a un centro médico cuanto antes.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

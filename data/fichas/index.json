@@ -1,0 +1,242 @@
+[
+ {
+  "nombre": "Lince ibérico",
+  "cientifico": "Lynx pardinus",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "lynx-pardinus"
+ },
+ {
+  "nombre": "Lobo ibérico",
+  "cientifico": "Canis lupus",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "canis-lupus"
+ },
+ {
+  "nombre": "Oso pardo",
+  "cientifico": "Ursus arctos",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "ursus-arctos"
+ },
+ {
+  "nombre": "Cabra montés",
+  "cientifico": "Capra pyrenaica",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "capra-pyrenaica"
+ },
+ {
+  "nombre": "Rebeco",
+  "cientifico": "Rupicapra pyrenaica",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "rupicapra-pyrenaica"
+ },
+ {
+  "nombre": "Ciervo",
+  "cientifico": "Cervus elaphus",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "cervus-elaphus"
+ },
+ {
+  "nombre": "Jabalí",
+  "cientifico": "Sus scrofa",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "sus-scrofa"
+ },
+ {
+  "nombre": "Nutria",
+  "cientifico": "Lutra lutra",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "lutra-lutra"
+ },
+ {
+  "nombre": "Desmán ibérico",
+  "cientifico": "Galemys pyrenaicus",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "galemys-pyrenaicus"
+ },
+ {
+  "nombre": "Gineta",
+  "cientifico": "Genetta genetta",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "genetta-genetta"
+ },
+ {
+  "nombre": "Meloncillo",
+  "cientifico": "Herpestes ichneumon",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "herpestes-ichneumon"
+ },
+ {
+  "nombre": "Águila imperial ibérica",
+  "cientifico": "Aquila adalberti",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "aquila-adalberti"
+ },
+ {
+  "nombre": "Quebrantahuesos",
+  "cientifico": "Gypaetus barbatus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "gypaetus-barbatus"
+ },
+ {
+  "nombre": "Buitre leonado",
+  "cientifico": "Gyps fulvus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "gyps-fulvus"
+ },
+ {
+  "nombre": "Buitre negro",
+  "cientifico": "Aegypius monachus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "aegypius-monachus"
+ },
+ {
+  "nombre": "Cigüeña blanca",
+  "cientifico": "Ciconia ciconia",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "ciconia-ciconia"
+ },
+ {
+  "nombre": "Avutarda",
+  "cientifico": "Otis tarda",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "otis-tarda"
+ },
+ {
+  "nombre": "Flamenco común",
+  "cientifico": "Phoenicopterus roseus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "phoenicopterus-roseus"
+ },
+ {
+  "nombre": "Urogallo",
+  "cientifico": "Tetrao urogallus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "tetrao-urogallus"
+ },
+ {
+  "nombre": "Abejaruco",
+  "cientifico": "Merops apiaster",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "merops-apiaster"
+ },
+ {
+  "nombre": "Lagarto ocelado",
+  "cientifico": "Timon lepidus",
+  "grupo": "reptiles",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "timon-lepidus"
+ },
+ {
+  "nombre": "Galápago europeo",
+  "cientifico": "Emys orbicularis",
+  "grupo": "reptiles",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "emys-orbicularis"
+ },
+ {
+  "nombre": "Víbora hocicuda",
+  "cientifico": "Vipera latastei",
+  "grupo": "reptiles",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "vipera-latastei"
+ },
+ {
+  "nombre": "Camaleón común",
+  "cientifico": "Chamaeleo chamaeleon",
+  "grupo": "reptiles",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "chamaeleo-chamaeleon"
+ },
+ {
+  "nombre": "Gallipato",
+  "cientifico": "Pleurodeles waltl",
+  "grupo": "anfibios",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "pleurodeles-waltl"
+ },
+ {
+  "nombre": "Salamandra común",
+  "cientifico": "Salamandra salamandra",
+  "grupo": "anfibios",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "salamandra-salamandra"
+ },
+ {
+  "nombre": "Sapo partero común",
+  "cientifico": "Alytes obstetricans",
+  "grupo": "anfibios",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "alytes-obstetricans"
+ },
+ {
+  "nombre": "Trucha común",
+  "cientifico": "Salmo trutta",
+  "grupo": "peces",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "salmo-trutta"
+ },
+ {
+  "nombre": "Fartet",
+  "cientifico": "Aphanius iberus",
+  "grupo": "peces",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "aphanius-iberus"
+ },
+ {
+  "nombre": "Atún rojo",
+  "cientifico": "Thunnus thynnus",
+  "grupo": "peces",
+  "lote": "Fauna ibérica emblemática",
+  "estado": "borrador",
+  "archivo": "thunnus-thynnus"
+ }
+]

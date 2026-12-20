@@ -1,0 +1,16 @@
+{
+  "nombre": "Gallipato",
+  "cientifico": "Pleurodeles waltl",
+  "grupo": "anfibios",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "El mayor anfibio con cola de Europa: un tritón grande y robusto, de piel rugosa, con una fila de verrugas anaranjadas en cada costado.",
+  "habitat": "Charcas, lagunas temporales, pilones y abrevaderos de buena parte de la península.",
+  "dieta": "Gusanos, larvas, insectos, caracoles y renacuajos.",
+  "medidas": "Hasta unos 30 cm",
+  "curiosidades": [
+    "Si se siente atacado, saca las puntas de las costillas a través de esas verrugas, junto con una secreción tóxica.",
+    "Ha viajado al espacio en varios experimentos científicos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

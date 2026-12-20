@@ -1,0 +1,15 @@
+{
+  "nombre": "Jabalí",
+  "cientifico": "Sus scrofa",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Antepasado salvaje del cerdo doméstico: robusto, de pelo áspero y con colmillos que en los machos asoman fuera de la boca. Su población ha crecido mucho en las últimas décadas y hoy se acerca incluso a las ciudades.",
+  "habitat": "Casi cualquier medio con refugio: bosques, matorrales, cultivos y riberas de toda la península.",
+  "dieta": "Omnívoro: bellotas, raíces, tubérculos, cultivos, lombrices, insectos, huevos y carroña.",
+  "curiosidades": [
+    "Las crías, llamadas rayones, nacen con rayas claras a lo largo del cuerpo y las pierden a los pocos meses.",
+    "Hoza el suelo con el hocico en busca de comida y deja la tierra removida a su paso."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

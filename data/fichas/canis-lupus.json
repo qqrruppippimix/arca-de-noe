@@ -1,0 +1,16 @@
+{
+  "nombre": "Lobo ibérico",
+  "cientifico": "Canis lupus",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "La población de lobo gris propia de la península, algo más pequeña que la del norte de Europa y con marcas oscuras en las patas delanteras y en el lomo. Vive en manadas familiares formadas por una pareja reproductora y sus crías de distintos años.",
+  "habitat": "Muy adaptable: montes, páramos, sierras y campiñas cerealistas, sobre todo en el noroeste y el centro-norte peninsular.",
+  "dieta": "Ungulados silvestres como corzo, ciervo y jabalí; también ganado cuando tiene ocasión y, a veces, carroña.",
+  "medidas": "25–50 kg",
+  "curiosidades": [
+    "Su nombre de subespecie, signatus, significa \"marcado\", por las líneas negras de sus patas delanteras.",
+    "Una manada puede recorrer decenas de kilómetros en una sola noche."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

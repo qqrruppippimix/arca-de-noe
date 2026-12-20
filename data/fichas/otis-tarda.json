@@ -1,0 +1,16 @@
+{
+  "nombre": "Avutarda",
+  "cientifico": "Otis tarda",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Una de las aves voladoras más pesadas del mundo. España alberga una parte muy importante de su población mundial.",
+  "habitat": "Llanuras cerealistas abiertas de la meseta y de Extremadura.",
+  "dieta": "Hojas, brotes y semillas, e insectos como saltamontes y escarabajos, sobre todo en el caso de los pollos.",
+  "medidas": "Machos de 8 a 16 kg; las hembras son mucho más pequeñas",
+  "curiosidades": [
+    "En primavera los machos hacen la \"rueda\": ahuecan el plumaje y se convierten en una bola blanca visible desde muy lejos.",
+    "La diferencia de tamaño entre machos y hembras es de las mayores entre las aves."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

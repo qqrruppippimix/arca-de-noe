@@ -1,0 +1,15 @@
+{
+  "nombre": "Gineta",
+  "cientifico": "Genetta genetta",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Carnívoro esbelto de pelaje gris con manchas negras y una cola larga con anillos. Llegó a la península desde el norte de África hace siglos.",
+  "habitat": "Bosques, matorrales y zonas rocosas con buen refugio.",
+  "dieta": "Ratones y otros pequeños mamíferos, aves, insectos y frutos.",
+  "curiosidades": [
+    "Es nocturna y una gran trepadora.",
+    "Usa siempre los mismos lugares para dejar sus excrementos, llamados letrinas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

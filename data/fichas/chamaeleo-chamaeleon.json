@@ -1,0 +1,15 @@
+{
+  "nombre": "Camaleón común",
+  "cientifico": "Chamaeleo chamaeleon",
+  "grupo": "reptiles",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "El único camaleón que vive en libertad en la península. Se encuentra sobre todo en la costa de Andalucía.",
+  "habitat": "Retamares, pinares y jardines costeros, sobre todo en Cádiz, Málaga y Huelva.",
+  "dieta": "Insectos que atrapa con su lengua.",
+  "curiosidades": [
+    "Su lengua puede ser tan larga como su cuerpo y sale disparada en una fracción de segundo.",
+    "Mueve cada ojo por separado, así que puede mirar en dos direcciones a la vez."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

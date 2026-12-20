@@ -1,0 +1,15 @@
+{
+  "nombre": "Oso pardo",
+  "cientifico": "Ursus arctos",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "El mayor carnívoro terrestre de la península. En España sobrevive en la cordillera Cantábrica y en los Pirineos, donde su población se ha recuperado poco a poco tras quedar al borde de la desaparición a finales del siglo XX.",
+  "habitat": "Bosques de montaña de hayas y robles, con matorral y zonas rocosas donde refugiarse.",
+  "dieta": "Omnívoro: hierbas, raíces, frutos como arándanos y avellanas, bellotas, insectos, miel, carroña y algún mamífero.",
+  "curiosidades": [
+    "Pasa parte del invierno en reposo en una osera, y es allí donde la hembra da a luz.",
+    "Los osos cantábricos son de los más pequeños de su especie."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

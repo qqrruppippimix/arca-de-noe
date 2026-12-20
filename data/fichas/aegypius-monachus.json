@@ -1,0 +1,16 @@
+{
+  "nombre": "Buitre negro",
+  "cientifico": "Aegypius monachus",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "La mayor rapaz de Europa y una de las más grandes del mundo. Es oscuro, con la cabeza cubierta de un plumón pardo.",
+  "habitat": "Montes mediterráneos con grandes árboles: Extremadura, Sierra Morena, el Sistema Central y Mallorca.",
+  "dieta": "Carroña, incluidas las partes más duras como la piel y los tendones; de vez en cuando, presas vivas pequeñas.",
+  "medidas": "Envergadura de 2,5–2,95 m",
+  "curiosidades": [
+    "A diferencia del buitre leonado, cría en las copas de los árboles y no en roquedos.",
+    "Tras años de uso, su nido puede superar los dos metros de diámetro."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

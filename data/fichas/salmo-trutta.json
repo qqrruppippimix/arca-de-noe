@@ -1,0 +1,15 @@
+{
+  "nombre": "Trucha común",
+  "cientifico": "Salmo trutta",
+  "grupo": "peces",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Pez de aguas frías y limpias, de dorso pardo con manchas negras y rojas. Es pariente cercano del salmón atlántico.",
+  "habitat": "Ríos y arroyos de montaña de aguas frías y oxigenadas; algunas poblaciones bajan al mar.",
+  "dieta": "Larvas de insectos acuáticos, insectos que caen al agua, crustáceos y pequeños peces.",
+  "curiosidades": [
+    "Las truchas de mar viven en el mar y remontan los ríos para reproducirse, como el salmón.",
+    "Para desovar necesita fondos de grava limpia."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

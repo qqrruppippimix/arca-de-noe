@@ -1,0 +1,16 @@
+{
+  "nombre": "Águila imperial ibérica",
+  "cientifico": "Aquila adalberti",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Gran águila que solo cría en la península ibérica, de plumaje pardo oscuro con los hombros blancos. A mediados del siglo XX quedaban solo unas pocas decenas de parejas y desde entonces se ha recuperado notablemente.",
+  "habitat": "Dehesas, llanuras con árboles dispersos y montes mediterráneos con abundancia de conejos.",
+  "dieta": "Sobre todo conejos; también palomas, perdices, liebres y otras presas medianas.",
+  "medidas": "Envergadura de unos 2 m",
+  "curiosidades": [
+    "Los jóvenes tienen un plumaje pardo claro que tarda varios años en oscurecerse.",
+    "Los tendidos eléctricos fueron una de sus principales causas de muerte."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

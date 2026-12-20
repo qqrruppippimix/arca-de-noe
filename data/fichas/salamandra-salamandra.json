@@ -1,0 +1,15 @@
+{
+  "nombre": "Salamandra común",
+  "cientifico": "Salamandra salamandra",
+  "grupo": "anfibios",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Anfibio negro con manchas amarillas, a veces con tonos rojizos, que sale sobre todo en noches húmedas y lluviosas.",
+  "habitat": "Bosques húmedos, riberas y montañas con refugios bajo piedras y troncos.",
+  "dieta": "Lombrices, babosas, insectos y otros invertebrados.",
+  "curiosidades": [
+    "Sus colores avisan de que su piel produce sustancias tóxicas.",
+    "En algunas poblaciones del norte las hembras paren directamente salamandras pequeñas en lugar de larvas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

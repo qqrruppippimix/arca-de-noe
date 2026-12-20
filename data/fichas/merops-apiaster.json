@@ -1,0 +1,15 @@
+{
+  "nombre": "Abejaruco",
+  "cientifico": "Merops apiaster",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Ave de colores muy vivos: garganta amarilla, pecho azul verdoso y dorso castaño. Llega desde África en primavera para criar.",
+  "habitat": "Campos abiertos con taludes de tierra, riberas y graveras donde excava sus nidos.",
+  "dieta": "Insectos voladores, sobre todo abejas, avispas y libélulas, que caza al vuelo.",
+  "curiosidades": [
+    "Antes de tragarse una abeja la golpea contra una rama para quitarle el aguijón.",
+    "Excava túneles de más de un metro en taludes de tierra para criar."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

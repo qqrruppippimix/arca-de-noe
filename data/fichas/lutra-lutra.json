@@ -1,0 +1,15 @@
+{
+  "nombre": "Nutria",
+  "cientifico": "Lutra lutra",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Mustélido adaptado al agua, de cuerpo alargado, patas palmeadas y un pelaje muy denso que la aísla del frío. Tras décadas de declive ha vuelto a ocupar muchos ríos de la península.",
+  "habitat": "Ríos, embalses, lagunas y costas con vegetación en las orillas.",
+  "dieta": "Sobre todo peces; también cangrejos, anfibios, aves acuáticas y pequeños mamíferos.",
+  "curiosidades": [
+    "Deja sus excrementos en piedras bien visibles para marcar el territorio: son la mejor pista para saber que vive en un río.",
+    "Al sumergirse cierra las orejas y los orificios de la nariz."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

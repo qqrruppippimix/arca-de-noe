@@ -1,0 +1,15 @@
+{
+  "nombre": "Cigüeña blanca",
+  "cientifico": "Ciconia ciconia",
+  "grupo": "aves",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Gran ave blanca de alas negras y pico y patas rojos, unida a pueblos y campanarios. Muchas ya no migran a África y pasan el invierno en la península, alimentándose en vertederos y arrozales.",
+  "habitat": "Campos abiertos, prados húmedos, riberas y arrozales. Cría en torres, tejados, árboles y postes.",
+  "dieta": "Insectos, lombrices, cangrejo rojo americano, anfibios, pequeños roedores y restos de vertederos.",
+  "curiosidades": [
+    "No canta: se comunica con el crotoreo, un ruido que hace castañeteando el pico.",
+    "Una misma pareja puede volver al mismo nido año tras año."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

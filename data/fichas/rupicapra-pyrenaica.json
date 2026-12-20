@@ -1,0 +1,15 @@
+{
+  "nombre": "Rebeco",
+  "cientifico": "Rupicapra pyrenaica",
+  "grupo": "mamiferos",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Pequeño antílope de montaña: en los Pirineos se le llama sarrio y en la cordillera Cantábrica, rebeco. Machos y hembras tienen cuernos cortos y finos con la punta en forma de gancho.",
+  "habitat": "Pastos de alta montaña, roquedos y bosques de los Pirineos y la cordillera Cantábrica.",
+  "dieta": "Hierbas, líquenes, brotes y hojas; en invierno baja a los bosques en busca de alimento.",
+  "curiosidades": [
+    "En verano su pelaje es pardo rojizo y en invierno se vuelve casi negro, con manchas claras en la cara.",
+    "Corre y salta por pendientes muy fuertes con una agilidad sorprendente."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

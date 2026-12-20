@@ -1,0 +1,16 @@
+{
+  "nombre": "Atún rojo",
+  "cientifico": "Thunnus thynnus",
+  "grupo": "peces",
+  "lote": "Fauna ibérica emblemática",
+  "descripcion": "Gran pez oceánico de cuerpo hidrodinámico, capaz de nadar muy deprisa y de cruzar el Atlántico. Entra en el Mediterráneo para reproducirse.",
+  "habitat": "Mar abierto del Atlántico norte y del Mediterráneo.",
+  "dieta": "Peces como sardinas, caballas y arenques, y calamares.",
+  "medidas": "Puede superar los 3 m y los 600 kg",
+  "curiosidades": [
+    "Puede mantener sus músculos más calientes que el agua que lo rodea, algo poco habitual en un pez.",
+    "Las almadrabas del Estrecho lo pescan desde la Antigüedad."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}
