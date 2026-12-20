@@ -826,3 +826,10 @@ function toast(msg) {
 addEventListener('hashchange', route);
 setupSearch();
 route();
+
+// Collage de la portada también detrás del pie de página
+{
+  const fc = document.getElementById('foot-collage');
+  const photos = HEROES.collage?.photos || [];
+  if (fc) fc.innerHTML = photos.map(p => `<img src="https://images.unsplash.com/photo-${p.img}?auto=format&fit=crop&w=400&h=400&q=60" alt="" style="object-position:${p.pos}" loading="lazy" decoding="async">`).join('');
+}
