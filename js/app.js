@@ -87,7 +87,7 @@ async function homeView(t) {
       <li><b>Moluscos</b><span>Caracoles, almejas, pulpos y calamares</span></li>
       <li><b>Resto de invertebrados</b><span>Cnidarios, gusanos, equinodermos, esponjas…</span></li>
     </ol>
-    <p class="progress-link"><a href="#/progreso"><b>${num(FICHAS.size)}</b> especies ya tienen ficha propia del Arca · ver el progreso</a></p>
+    <p class="progress-link"><a href="#/progreso"><b>${num(new Set(FICHAS.values()).size)}</b> especies ya tienen ficha propia del Arca · ver el progreso</a></p>
   </section>`;
 
   const first = GROUPS.map(g => g.taxa[0]);
