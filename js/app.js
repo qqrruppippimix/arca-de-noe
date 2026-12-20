@@ -16,9 +16,6 @@ const alive = t => t === token;
 if (CONFIG.demo) {
   document.body.insertAdjacentHTML('afterbegin', '<div class="demo">Maqueta con 15 especies de ejemplo. La web publicada consulta en vivo todas las especies, con sus fotos y su mapa.</div>');
 }
-addEventListener('hashchange', route);
-setupSearch();
-route();
 
 // ======================= RUTAS =======================
 // #/                      portada
@@ -560,3 +557,8 @@ function toast(msg) {
   document.body.append(el);
   setTimeout(() => el.remove(), 3500);
 }
+
+// Arranque: al final, cuando ya están definidas todas las funciones y constantes
+addEventListener('hashchange', route);
+setupSearch();
+route();
