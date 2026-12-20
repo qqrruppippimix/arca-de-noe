@@ -11,7 +11,7 @@ export const CONFIG = {
 };
 
 // Foto de la portada. Opciones: 'collage' (fotos reales), 'amanecer' (ilustración retocada) o 'jirafas'.
-export const HERO = 'amanecer';
+export const HERO = 'collage';
 const U = (u, n) => `<a href="https://unsplash.com/@${u}?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">${n}</a>`;
 export const HEROES = {
   collage: {
