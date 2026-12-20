@@ -195,6 +195,9 @@ img { display: block; max-width: 100%; }
 
 /* ---- Pie ---- */
 .foot { background: var(--sea); color: #dbe9e8; margin-top: 40px; }
+.foot-banner { display: block; }
+.foot-banner img { width: 100%; height: auto; max-height: 300px; object-fit: cover; object-position: 65% 50%; }
+@media (max-width: 700px) { .foot-banner img { height: 112px; object-position: 76% 50%; } }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding-block: 24px; font-size: 15px; }
 .foot-in p { flex: 1 1 280px; }
 .foot-logo { height: 96px; width: auto; flex: none; }
