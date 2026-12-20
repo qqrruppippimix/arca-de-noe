@@ -4,7 +4,7 @@ import * as api from './api.js';
 import { cacheClear } from './cache.js';
 import {
   esc, cap, num, isSpecies, rankEs, MAIN_RANKS, IUCN_SCALE, iucnFromCode, iucnFromTaxon,
-  photoOk, inatPhoto, debounce,
+  photoOk, bestPhoto, inatPhoto, debounce,
 } from './util.js';
 
 const $ = sel => document.querySelector(sel);
@@ -85,7 +85,7 @@ async function homeView(t) {
   if (!alive(t)) return;
   GROUPS.forEach((g, i) => {
     const tx = taxa.find(x => x.id === first[i].id);
-    setPhoto($(`#g-${g.slug} .ph`), tx?.default_photo, g.name);
+    setPhoto($(`#g-${g.slug} .ph`), bestPhoto(tx), g.name);
   });
 }
 
@@ -152,7 +152,7 @@ async function taxonView(id, params, t) {
     <button class="more" id="more" hidden>Cargar más</button>
   </section>`;
 
-  setPhoto($('.thero .ph'), tx.default_photo, tx.name);
+  setPhoto($('.thero .ph'), bestPhoto(tx), tx.name);
   api.countSpecies(id).then(n => { if (alive(t)) $('#nsp').textContent = n == null ? '—' : num(n); }).catch(() => {});
   await paginate(t, page => (all ? api.getSpeciesUnder(id, page) : api.getChildren(id, page)));
 }
@@ -165,7 +165,7 @@ async function paginate(t, fetchPage) {
 
   const draw = () => {
     const list = items.filter(x =>
-      (!fphoto.checked || photoOk(x.default_photo)) &&
+      (!fphoto.checked || bestPhoto(x)) &&
       (!fiucn.value || iucnFromTaxon(x)?.code === fiucn.value));
     grid.innerHTML = list.map(card).join('')
       || `<p class="empty">Ningún resultado con estos filtros entre los ${num(items.length)} cargados.</p>`;
@@ -182,17 +182,40 @@ async function paginate(t, fetchPage) {
     const d = await fetchPage(page);
     if (!alive(t)) return;
     total = d?.total_results ?? 0;
-    items = items.concat(d?.results ?? []);
+    const fresh = d?.results ?? [];
+    items = items.concat(fresh);
     page += 1;
     more.disabled = false;
     more.textContent = 'Cargar más';
     draw();
+    fillPhotos(fresh, t, draw).catch(() => {});
   };
 
   fphoto.onchange = draw;
   fiucn.onchange = draw;
   more.onclick = () => load().catch(err => toast(err.message));
   await load();
+}
+
+// Busca fotos de reserva para las tarjetas cuya foto principal no tiene licencia abierta:
+// primero en la galería del taxón (30 taxones por petición) y, si no, en sus avistamientos.
+async function fillPhotos(list, t, redraw) {
+  const missing = list.filter(x => !bestPhoto(x));
+  for (let i = 0; i < missing.length && alive(t); i += 30) {
+    const batch = missing.slice(i, i + 30);
+    const full = await api.getTaxa(batch.map(x => x.id)).catch(() => []);
+    for (const x of batch) {
+      const f = full.find(r => r.id === x.id);
+      if (f) x.taxon_photos = f.taxon_photos;
+    }
+    if (alive(t)) redraw();
+  }
+  for (const x of missing) {
+    if (!alive(t)) return;
+    if (bestPhoto(x)) continue;
+    x.extra_photo = await api.getObservationPhoto(x.id).catch(() => null);
+    if (x.extra_photo && alive(t)) redraw();
+  }
 }
 
 // ======================= FICHA DE ESPECIE =======================
@@ -296,6 +319,9 @@ async function speciesView(id, t) {
       addSource(`Wikipedia (${s.lang}): descripción`, s.url);
     }
     if (!photos.length) {
+      const o = await api.getObservationPhoto(tx.id).catch(() => null);
+      if (!alive(t)) return;
+      if (o) { gallery([inatPhoto(o)]); return; }
       const c = s?.image ? await api.getCommonsPhoto(s.image).catch(() => null) : null;
       if (!alive(t)) return;
       if (c) { gallery([c]); addSource('Wikimedia Commons: fotografía', c.link); } else gallery([]);
@@ -427,7 +453,7 @@ function setupSearch() {
 
   const render = () => {
     list.innerHTML = items.map((x, i) => {
-      const p = photoOk(x.default_photo) ? x.default_photo.square_url : '';
+      const p = bestPhoto(x)?.square_url || '';
       return `<li role="option" class="${i === active ? 'on' : ''}" data-i="${i}">
         ${p ? `<img src="${esc(p)}" alt="">` : '<span class="dot"></span>'}
         <span><b>${esc(cap(x.preferred_common_name) || x.name)}</b><small>${esc(rankEs(x.rank))} · ${esc(x.name)}</small></span></li>`;
@@ -502,7 +528,7 @@ function creditsView() {
 function card(x) {
   const sp = isSpecies(x.rank);
   const href = sp ? `#/especie/${x.id}` : `#/taxon/${x.id}`;
-  const p = x.default_photo;
+  const p = bestPhoto(x);
   const st = iucnFromTaxon(x);
   const common = cap(x.preferred_common_name);
   return `<a class="card" href="${href}">

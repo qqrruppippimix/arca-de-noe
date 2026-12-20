@@ -60,7 +60,7 @@ export function iucnFromTaxon(tx) {
 }
 
 // ---- Licencias de fotos ----
-const OPEN = ['cc0', 'cc-by', 'cc-by-sa', 'unsplash'];
+const OPEN = ['cc0', 'pd', 'cc-by', 'cc-by-sa', 'unsplash'];
 const NC = ['cc-by-nc', 'cc-by-nc-sa'];
 
 export function photoOk(p) {
@@ -70,13 +70,24 @@ export function photoOk(p) {
 }
 
 export const licenseLabel = code => ({
-  'cc0': 'CC0', 'cc-by': 'CC BY', 'cc-by-sa': 'CC BY-SA',
+  'cc0': 'CC0', 'pd': 'Dominio público', 'cc-by': 'CC BY', 'cc-by-sa': 'CC BY-SA',
   'cc-by-nc': 'CC BY-NC', 'cc-by-nc-sa': 'CC BY-NC-SA', 'unsplash': 'Licencia Unsplash',
 }[code] || code || '');
 
-export const licenseUrl = code => (code === 'unsplash' ? 'https://unsplash.com/license' : code === 'cc0'
+export const licenseUrl = code => (code === 'unsplash' ? 'https://unsplash.com/license'
+  : code === 'pd' ? 'https://creativecommons.org/publicdomain/mark/1.0/deed.es'
+  : code === 'cc0'
   ? 'https://creativecommons.org/publicdomain/zero/1.0/deed.es'
   : `https://creativecommons.org/licenses/${String(code).replace('cc-', '')}/4.0/deed.es`);
+
+// Mejor foto válida de un taxón de iNaturalist: la principal si su licencia vale;
+// si no, la primera de su galería (taxon_photos) o la de reserva que se haya buscado aparte.
+export function bestPhoto(tx) {
+  if (!tx) return null;
+  if (photoOk(tx.default_photo)) return tx.default_photo;
+  const g = (tx.taxon_photos || []).map(x => x.photo).find(photoOk);
+  return g || (photoOk(tx.extra_photo) ? tx.extra_photo : null);
+}
 
 // Convierte una foto de iNaturalist en el formato común de la galería.
 export function inatPhoto(p) {

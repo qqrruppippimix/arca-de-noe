@@ -79,6 +79,25 @@ export async function getTaxa(ids) {
   return d?.results ?? [];
 }
 
+// Foto de reserva: la foto con licencia abierta más votada de un avistamiento verificado.
+export async function getObservationPhoto(taxonId) {
+  const licenses = ['cc0', 'cc-by', 'cc-by-sa', ...(CONFIG.allowNC ? ['cc-by-nc', 'cc-by-nc-sa'] : [])];
+  const d = await inat('/observations', {
+    taxon_id: taxonId, photo_license: licenses.join(','), quality_grade: 'research',
+    order_by: 'votes', per_page: 1,
+  }, 30 * DAY);
+  const obs = d?.results?.[0];
+  const p = obs?.photos?.find(x => licenses.includes((x.license_code || '').toLowerCase()));
+  if (!p?.url) return null;
+  return {
+    ...p,
+    square_url: p.url,
+    medium_url: p.url.replace('/square.', '/medium.'),
+    large_url: p.url.replace('/square.', '/large.'),
+    page_url: `https://www.inaturalist.org/photos/${p.id}`,
+  };
+}
+
 // Busca un taxón por su nombre científico exacto (cualquier rango).
 export async function resolveTaxon(name) {
   const d = await inat('/taxa', { q: name, per_page: 10 }, 30 * DAY);
