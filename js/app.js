@@ -1,0 +1,562 @@
+// Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
+import { CONFIG, GROUPS } from './config.js';
+import * as api from './api.js';
+import { cacheClear } from './cache.js';
+import {
+  esc, cap, num, isSpecies, rankEs, MAIN_RANKS, IUCN_SCALE, iucnFromCode, iucnFromTaxon,
+  photoOk, inatPhoto, debounce,
+} from './util.js';
+
+const $ = sel => document.querySelector(sel);
+const main = $('#main');
+const NOPHOTO = CONFIG.demo ? 'En la web publicada, aquí va la foto' : 'Sin foto con licencia abierta';
+let token = 0;                       // cada cambio de ruta invalida las cargas anteriores
+const alive = t => t === token;
+
+if (CONFIG.demo) {
+  document.body.insertAdjacentHTML('afterbegin', '<div class="demo">Maqueta con 15 especies de ejemplo. La web publicada consulta en vivo todas las especies, con sus fotos y su mapa.</div>');
+}
+addEventListener('hashchange', route);
+setupSearch();
+route();
+
+// ======================= RUTAS =======================
+// #/                      portada
+// #/grupo/peces           grupo de la portada
+// #/taxon/40151           clase, orden, familia o género (subgrupos)
+// #/taxon/40151?todas=1   todas las especies bajo ese taxón
+// #/especie/41641         ficha de especie
+// #/buscar/lobo           resultados de búsqueda
+// #/creditos              créditos y fuentes
+async function route() {
+  const t = ++token;
+  const hash = decodeURIComponent(location.hash.slice(1)) || '/';
+  const [path, qs] = hash.split('?');
+  const parts = path.split('/').filter(Boolean);
+  const params = new URLSearchParams(qs || '');
+  closeSuggest();
+  scrollTo(0, 0);
+  try {
+    switch (parts[0]) {
+      case undefined: return await homeView(t);
+      case 'grupo': return await groupView(parts[1], t);
+      case 'taxon': return await taxonView(parseInt(parts[1], 10), params, t);
+      case 'especie': return await speciesView(parseInt(parts[1], 10), t);
+      case 'buscar': return await searchView(parts.slice(1).join('/'), t);
+      case 'creditos': return creditsView();
+      default: return await homeView(t);
+    }
+  } catch (err) {
+    console.error(err);
+    if (alive(t)) errorView(err);
+  }
+}
+
+// ======================= PORTADA =======================
+async function homeView(t) {
+  document.title = 'Arca de Noé · Todos los animales del planeta';
+  main.innerHTML = `
+  <section class="hero">
+    <div class="wrap">
+      <h1>Todos los animales del planeta, especie a especie</h1>
+      <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. Empezamos por los vertebrados: más de 70.000 especies.</p>
+    </div>
+  </section>
+  <section class="wrap groups">
+    ${GROUPS.map(g => `
+      <a class="group" href="#/grupo/${g.slug}" id="g-${g.slug}">
+        <figure class="ph"><span class="sk"></span></figure>
+        <div class="gtxt">
+          <h2>${esc(g.name)}</h2>
+          <p>${esc(g.blurb)}</p>
+          <span class="count">≈ ${num(g.approx)} especies</span>
+        </div>
+      </a>`).join('')}
+  </section>
+  <section class="wrap roadmap">
+    <h2>La ruta del Arca</h2>
+    <ol class="steps">
+      <li class="on"><b>Vertebrados</b><span>Mamíferos, aves, reptiles, anfibios y peces</span></li>
+      <li><b>Artrópodos</b><span>Insectos, arácnidos, crustáceos y miriápodos</span></li>
+      <li><b>Moluscos</b><span>Caracoles, almejas, pulpos y calamares</span></li>
+      <li><b>Resto de invertebrados</b><span>Cnidarios, gusanos, equinodermos, esponjas…</span></li>
+    </ol>
+  </section>`;
+
+  const first = GROUPS.map(g => g.taxa[0]);
+  const taxa = await api.getTaxa(first.map(x => x.id)).catch(() => []);
+  if (!alive(t)) return;
+  GROUPS.forEach((g, i) => {
+    const tx = taxa.find(x => x.id === first[i].id);
+    setPhoto($(`#g-${g.slug} .ph`), tx?.default_photo, g.name);
+  });
+}
+
+// ======================= GRUPO =======================
+async function groupView(slug, t) {
+  const g = GROUPS.find(x => x.slug === slug);
+  if (!g) return homeView(t);
+  main.innerHTML = loadingView();
+  const taxa = await api.resolveGroup(g);
+  if (!alive(t)) return;
+  if (!taxa.length) throw new Error('No se pudo cargar este grupo desde iNaturalist.');
+  if (taxa.length === 1) { location.replace(`#/taxon/${taxa[0].id}`); return; }
+
+  document.title = `${g.name} · Arca de Noé`;
+  main.innerHTML = `
+  <section class="wrap thead">
+    <nav class="crumbs"><a href="#/">Inicio</a><span>${esc(g.name)}</span></nav>
+    <h1>${esc(g.name)}</h1>
+    <p class="lead dark">${esc(g.blurb)} Los "peces" no forman un único grupo en la clasificación científica: aquí reunimos sus distintas clases.</p>
+  </section>
+  <section class="wrap"><div class="grid">${taxa.map(card).join('')}</div></section>`;
+}
+
+// ======================= TAXÓN (carpetas) =======================
+async function taxonView(id, params, t) {
+  main.innerHTML = loadingView();
+  const tx = await api.getTaxon(id);
+  if (!alive(t)) return;
+  if (!tx) return notFoundView();
+  if (isSpecies(tx.rank)) { location.replace(`#/especie/${id}`); return; }
+
+  const all = params.get('todas') === '1';
+  const title = cap(tx.preferred_common_name) || tx.name;
+  document.title = `${title} · Arca de Noé`;
+  main.innerHTML = `
+  <section class="wrap thead">
+    ${crumbs(tx)}
+    <div class="thero">
+      <figure class="ph"><span class="sk"></span></figure>
+      <div>
+        <span class="rank">${esc(rankEs(tx.rank))}</span>
+        <h1>${esc(title)}</h1>
+        ${tx.preferred_common_name ? `<p class="sci">${esc(tx.name)}</p>` : ''}
+        <p class="stat"><b id="nsp">…</b> especies en iNaturalist</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="bar">
+      <div class="seg">
+        <a href="#/taxon/${id}" class="${all ? '' : 'on'}">Subgrupos</a>
+        <a href="#/taxon/${id}?todas=1" class="${all ? 'on' : ''}">Todas las especies</a>
+      </div>
+      <label class="chk"><input type="checkbox" id="fphoto"> Solo con foto</label>
+      <label class="sel">Conservación
+        <select id="fiucn">
+          <option value="">Todas</option>
+          ${IUCN_SCALE.map(s => `<option value="${s.code}">${s.code} · ${s.label}</option>`).join('')}
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="gnote"></p>
+    <button class="more" id="more" hidden>Cargar más</button>
+  </section>`;
+
+  setPhoto($('.thero .ph'), tx.default_photo, tx.name);
+  api.countSpecies(id).then(n => { if (alive(t)) $('#nsp').textContent = n == null ? '—' : num(n); }).catch(() => {});
+  await paginate(t, page => (all ? api.getSpeciesUnder(id, page) : api.getChildren(id, page)));
+}
+
+async function paginate(t, fetchPage) {
+  let page = 1;
+  let items = [];
+  let total = 0;
+  const grid = $('#grid'), more = $('#more'), fphoto = $('#fphoto'), fiucn = $('#fiucn'), note = $('#gnote');
+
+  const draw = () => {
+    const list = items.filter(x =>
+      (!fphoto.checked || photoOk(x.default_photo)) &&
+      (!fiucn.value || iucnFromTaxon(x)?.code === fiucn.value));
+    grid.innerHTML = list.map(card).join('')
+      || `<p class="empty">Ningún resultado con estos filtros entre los ${num(items.length)} cargados.</p>`;
+    const filtered = fphoto.checked || fiucn.value;
+    note.textContent = `Mostrando ${num(list.length)} de ${num(total)}.`
+      + (filtered ? ' Los filtros se aplican a lo ya cargado; pulsa "Cargar más" para buscar en el resto.' : '');
+    more.hidden = items.length >= total;
+  };
+
+  const load = async () => {
+    more.disabled = true;
+    more.textContent = 'Cargando…';
+    if (!items.length) grid.innerHTML = skeletons(12);
+    const d = await fetchPage(page);
+    if (!alive(t)) return;
+    total = d?.total_results ?? 0;
+    items = items.concat(d?.results ?? []);
+    page += 1;
+    more.disabled = false;
+    more.textContent = 'Cargar más';
+    draw();
+  };
+
+  fphoto.onchange = draw;
+  fiucn.onchange = draw;
+  more.onclick = () => load().catch(err => toast(err.message));
+  await load();
+}
+
+// ======================= FICHA DE ESPECIE =======================
+async function speciesView(id, t) {
+  main.innerHTML = loadingView();
+  const tx = await api.getTaxon(id);
+  if (!alive(t)) return;
+  if (!tx) return notFoundView();
+  if (!isSpecies(tx.rank)) { location.replace(`#/taxon/${id}`); return; }
+
+  const common = cap(tx.preferred_common_name);
+  document.title = `${common || tx.name} · Arca de Noé`;
+  main.innerHTML = `
+  <article class="sp">
+    <section class="wrap sphead">
+      ${crumbs(tx)}
+      <h1>${esc(common || tx.name)}</h1>
+      <p class="sci big"><i>${esc(tx.name)}</i> <span id="auth"></span></p>
+      ${tx.extinct ? '<p class="ext">Especie extinta</p>' : ''}
+    </section>
+    <section class="wrap spgrid">
+      <div class="gallery" id="gal"><figure class="main ph"><span class="sk"></span></figure></div>
+      <aside class="facts">
+        <h2>Estado de conservación</h2>
+        <div id="iucn"><span class="sk-line"></span></div>
+        <h2>Taxonomía</h2>
+        <ol class="tax">${taxonomy(tx)}</ol>
+        <h2>Datos físicos</h2>
+        <dl class="phys" id="phys"><span class="sk-line"></span></dl>
+      </aside>
+    </section>
+    <section class="wrap block">
+      <h2>Descripción</h2>
+      <div id="desc" class="desc"><span class="sk-line"></span><span class="sk-line"></span><span class="sk-line short"></span></div>
+    </section>
+    <section class="wrap block">
+      <h2>Dónde vive</h2>
+      <p id="mapnote" class="note">Cargando registros de GBIF…</p>
+      <div id="map" class="map"></div>
+    </section>
+    <section class="wrap block">
+      <h2>Especies emparentadas</h2>
+      <div class="grid" id="rel">${skeletons(4)}</div>
+    </section>
+    <section class="wrap block">
+      <h2>Fuentes de esta ficha</h2>
+      <ul class="src" id="src"></ul>
+    </section>
+  </article>`;
+
+  const addSource = (name, url) => {
+    if (!alive(t)) return;
+    $('#src').insertAdjacentHTML('beforeend', `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></li>`);
+  };
+  addSource('iNaturalist: taxonomía, nombres y fotos', api.inatUrl(tx));
+
+  const photos = (tx.taxon_photos || []).map(x => x.photo).filter(photoOk).map(inatPhoto);
+  if (!photos.length && photoOk(tx.default_photo)) photos.push(inatPhoto(tx.default_photo));
+  if (photos.length) gallery(photos);
+
+  // Cada bloque se carga por su cuenta: si una fuente falla, el resto de la ficha sigue.
+  const fail = (sel, msg) => () => { if (alive(t)) $(sel).innerHTML = `<p class="empty">${msg}</p>`; };
+
+  // GBIF: autor del nombre, UICN y mapa
+  (async () => {
+    const m = await api.gbifMatch(tx.name);
+    if (!alive(t)) return;
+    if (m?.scientificName && m.canonicalName) {
+      $('#auth').textContent = m.scientificName.replace(m.canonicalName, '').trim();
+    }
+    const key = m && (m.acceptedUsageKey || m.usageKey);
+    if (!key) {
+      iucnBox(iucnFromTaxon(tx), 'iNaturalist');
+      $('#mapnote').textContent = 'GBIF no tiene esta especie identificada, así que no hay mapa.';
+      $('#map').remove();
+      return;
+    }
+    addSource('GBIF: registros de presencia y categoría UICN', api.gbifUrl(key, tx.name));
+    const [cat, count] = await Promise.all([
+      api.gbifIUCN(key).catch(() => null),
+      api.gbifCount(key).catch(() => null),
+    ]);
+    if (!alive(t)) return;
+    const fromGbif = iucnFromCode(cat?.code);
+    iucnBox(fromGbif || iucnFromTaxon(tx), CONFIG.demo ? 'datos de ejemplo de la maqueta' : (fromGbif ? 'Lista Roja de la UICN, vía GBIF' : 'iNaturalist'));
+    drawMap(key, count);
+  })().catch(() => { fail('#iucn', 'No se pudo consultar la UICN.')(); fail('#map', 'No se pudo cargar el mapa.')(); });
+
+  // Wikipedia: descripción (y foto de Commons si no hay ninguna de iNaturalist)
+  (async () => {
+    const s = await api.getBestSummary(tx.name, common);
+    if (!alive(t)) return;
+    const box = $('#desc');
+    if (!s) {
+      box.innerHTML = '<p class="empty">Todavía no hay artículo de Wikipedia sobre esta especie.</p>';
+    } else {
+      box.innerHTML = `
+        ${s.lang !== 'es' ? '<p class="flag">No hay artículo en español: este texto viene de la Wikipedia en inglés.</p>' : ''}
+        <p>${esc(s.extract)}</p>
+        <p><a href="${esc(s.url)}" target="_blank" rel="noopener">Seguir leyendo en Wikipedia</a></p>`;
+      addSource(`Wikipedia (${s.lang}): descripción`, s.url);
+    }
+    if (!photos.length) {
+      const c = s?.image ? await api.getCommonsPhoto(s.image).catch(() => null) : null;
+      if (!alive(t)) return;
+      if (c) { gallery([c]); addSource('Wikimedia Commons: fotografía', c.link); } else gallery([]);
+    }
+  })().catch(() => { fail('#desc', 'No se pudo cargar la descripción.')(); if (!photos.length) gallery([]); });
+
+  // Wikidata: datos físicos
+  (async () => {
+    const ph = await api.getPhysical(tx.name);
+    if (!alive(t)) return;
+    const rows = Object.entries(api.PHYS_PROPS).map(([p, label]) =>
+      `<dt>${label}</dt><dd>${ph.values[p] ? esc(rangeText(ph.values[p])) : '<span class="nd">sin datos</span>'}</dd>`);
+    rows.push('<dt>Dieta y hábitat</dt><dd><span class="nd">ver la descripción</span></dd>');
+    $('#phys').innerHTML = rows.join('');
+    if (ph.qid) addSource('Wikidata: datos físicos', `https://www.wikidata.org/wiki/${ph.qid}`);
+  })().catch(fail('#phys', 'No se pudieron cargar los datos físicos.'));
+
+  // Especies del mismo género
+  (async () => {
+    if (!tx.parent_id) { $('#rel').innerHTML = ''; return; }
+    const d = await api.getChildren(tx.parent_id, 1, 13);
+    if (!alive(t)) return;
+    const rel = (d?.results || []).filter(x => x.id !== tx.id && isSpecies(x.rank)).slice(0, 12);
+    $('#rel').innerHTML = rel.map(card).join('') || '<p class="empty">Es la única especie de su género en el catálogo.</p>';
+  })().catch(fail('#rel', 'No se pudieron cargar las especies emparentadas.'));
+}
+
+function rangeText(vals) {
+  const unit = vals[0].unit;
+  const same = vals.filter(v => v.unit === unit).map(v => v.amount);
+  const f = n => n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+  const lo = Math.min(...same), hi = Math.max(...same);
+  return `${lo === hi ? f(lo) : `${f(lo)} – ${f(hi)}`} ${unit}`.trim();
+}
+
+function iucnBox(st, origin) {
+  const box = $('#iucn');
+  if (!box) return;
+  const scale = IUCN_SCALE.map(s =>
+    `<li class="${st?.code === s.code ? 'on' : ''}" style="--c:${s.color};--t:${s.text}" title="${s.label}">${s.code}</li>`).join('');
+  box.innerHTML = `
+    <ol class="scale">${scale}</ol>
+    <p class="iucn-now">${st
+      ? `<b>${esc(st.label)}</b> <span>(${st.code})</span>`
+      : '<b>Sin evaluar</b> <span>no consta una categoría global</span>'}</p>
+    ${st ? `<p class="note">Fuente: ${esc(origin)}</p>` : ''}`;
+}
+
+function drawMap(key, count) {
+  if (CONFIG.demo) {
+    $('#mapnote').textContent = '';
+    $('#map').innerHTML = '<p class="nophoto">En la web publicada, aquí aparece el mapa mundial con los avistamientos registrados en GBIF.</p>';
+    return;
+  }
+  $('#mapnote').textContent = count != null
+    ? `${num(count)} registros de presencia en GBIF. Cuanto más intenso el color, más registros en esa zona.`
+    : 'Registros de presencia en GBIF.';
+  if (!window.L) { $('#map').innerHTML = '<p class="empty">No se pudo cargar la librería del mapa.</p>'; return; }
+  const map = L.map('map', { worldCopyJump: true, scrollWheelZoom: false, minZoom: 1, maxZoom: 8 }).setView([20, 0], 1);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  L.tileLayer(api.gbifTileUrl(key), {
+    attribution: 'Registros: <a href="https://www.gbif.org">GBIF.org</a>', opacity: 0.9,
+  }).addTo(map);
+}
+
+function gallery(list) {
+  const box = $('#gal');
+  if (!box) return;
+  if (!list.length) {
+    box.innerHTML = `<figure class="main ph"><span class="nophoto">${CONFIG.demo ? NOPHOTO : 'Esta especie aún no tiene fotos con licencia abierta'}</span></figure>`;
+    return;
+  }
+  const show = i => {
+    const p = list[i];
+    box.querySelector('.main').innerHTML = `
+      <a href="${esc(p.large)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="Fotografía ${i + 1}"></a>
+      <figcaption>${esc(p.credit)} · <a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a> · <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.origin)}</a></figcaption>`;
+    box.querySelectorAll('.thumbs button').forEach((b, j) => b.classList.toggle('on', j === i));
+  };
+  box.innerHTML = `<figure class="main ph"></figure>
+    ${list.length > 1 ? `<div class="thumbs">${list.map((p, i) =>
+      `<button type="button" aria-label="Ver foto ${i + 1}"><img loading="lazy" src="${esc(p.src)}" alt=""></button>`).join('')}</div>` : ''}`;
+  box.querySelectorAll('.thumbs button').forEach((b, i) => { b.onclick = () => show(i); });
+  show(0);
+}
+
+function taxonomy(tx) {
+  const chain = [...(tx.ancestors || []), tx].filter(a => MAIN_RANKS.includes(a.rank));
+  return chain.map(a => {
+    const self = a.id === tx.id;
+    const name = isSpecies(a.rank) || a.rank === 'genus' ? `<i>${esc(a.name)}</i>` : esc(a.name);
+    const common = a.preferred_common_name ? ` <small>${esc(cap(a.preferred_common_name))}</small>` : '';
+    const inner = self ? `<b>${name}</b>` : `<a href="#/taxon/${a.id}">${name}</a>`;
+    return `<li><span>${esc(rankEs(a.rank))}</span>${inner}${common}</li>`;
+  }).join('');
+}
+
+// ======================= BÚSQUEDA =======================
+async function searchView(q, t) {
+  $('#q').value = q;
+  document.title = `Buscar "${q}" · Arca de Noé`;
+  main.innerHTML = `
+  <section class="wrap thead">
+    <nav class="crumbs"><a href="#/">Inicio</a><span>Búsqueda</span></nav>
+    <h1>Resultados para "${esc(q)}"</h1>
+  </section>
+  <section class="wrap">
+    <div class="bar">
+      <label class="chk"><input type="checkbox" id="fphoto"> Solo con foto</label>
+      <label class="sel">Conservación
+        <select id="fiucn"><option value="">Todas</option>
+          ${IUCN_SCALE.map(s => `<option value="${s.code}">${s.code} · ${s.label}</option>`).join('')}
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="gnote"></p>
+    <button class="more" id="more" hidden>Cargar más</button>
+  </section>`;
+  if (q.trim().length < 2) { $('#grid').innerHTML = '<p class="empty">Escribe al menos dos letras.</p>'; return; }
+  await paginate(t, page => api.searchTaxa(q, page));
+}
+
+function setupSearch() {
+  const form = $('#search'), input = $('#q'), list = $('#suggest');
+  let items = [], active = -1;
+
+  const render = () => {
+    list.innerHTML = items.map((x, i) => {
+      const p = photoOk(x.default_photo) ? x.default_photo.square_url : '';
+      return `<li role="option" class="${i === active ? 'on' : ''}" data-i="${i}">
+        ${p ? `<img src="${esc(p)}" alt="">` : '<span class="dot"></span>'}
+        <span><b>${esc(cap(x.preferred_common_name) || x.name)}</b><small>${esc(rankEs(x.rank))} · ${esc(x.name)}</small></span></li>`;
+    }).join('');
+    list.hidden = !items.length;
+  };
+  const go = x => { closeSuggest(); location.hash = isSpecies(x.rank) ? `#/especie/${x.id}` : `#/taxon/${x.id}`; };
+
+  const lookup = debounce(async q => {
+    if (q.length < 3) { items = []; render(); return; }
+    try {
+      const d = await api.autocomplete(q);
+      if (input.value.trim() !== q) return;
+      items = d?.results || [];
+      active = -1;
+      render();
+    } catch { /* el buscador de la página sigue funcionando */ }
+  }, 450);
+
+  input.addEventListener('input', () => lookup(input.value.trim()));
+  input.addEventListener('keydown', e => {
+    if (list.hidden) return;
+    if (e.key === 'ArrowDown') { active = Math.min(active + 1, items.length - 1); render(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { active = Math.max(active - 1, -1); render(); e.preventDefault(); }
+    if (e.key === 'Escape') closeSuggest();
+    if (e.key === 'Enter' && active >= 0) { e.preventDefault(); go(items[active]); }
+  });
+  list.addEventListener('mousedown', e => {
+    const li = e.target.closest('li');
+    if (li) { e.preventDefault(); go(items[+li.dataset.i]); }
+  });
+  input.addEventListener('blur', () => setTimeout(closeSuggest, 150));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (q) { closeSuggest(); location.hash = `#/buscar/${encodeURIComponent(q)}`; }
+  });
+  window.closeSuggest = () => { items = []; active = -1; list.hidden = true; list.innerHTML = ''; };
+}
+function closeSuggest() { window.closeSuggest?.(); }
+
+// ======================= CRÉDITOS =======================
+function creditsView() {
+  document.title = 'Créditos y fuentes · Arca de Noé';
+  main.innerHTML = `
+  <section class="wrap thead">
+    <nav class="crumbs"><a href="#/">Inicio</a><span>Créditos y fuentes</span></nav>
+    <h1>Créditos y fuentes</h1>
+    <p class="lead dark">El Arca de Noé no guarda copias de los datos: cada ficha se construye en el momento con información científica abierta. Gracias a las personas e instituciones que la comparten.</p>
+  </section>
+  <section class="wrap prose">
+    <h2>De dónde sale cada dato</h2>
+    <ul>
+      <li><b><a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a></b>: clasificación, nombres comunes en español y fotografías. Cada foto muestra su autor y su licencia.</li>
+      <li><b><a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a></b> (Global Biodiversity Information Facility): registros de presencia para el mapa, nombre científico con su autor y categoría de la Lista Roja.</li>
+      <li><b><a href="https://www.iucnredlist.org" target="_blank" rel="noopener">Lista Roja de la UICN</a></b>: categorías de conservación, consultadas a través de GBIF e iNaturalist.</li>
+      <li><b><a href="https://es.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a></b>: textos descriptivos, con licencia CC BY-SA.</li>
+      <li><b><a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a></b>: datos físicos (masa, longitud, esperanza de vida), con licencia CC0.</li>
+      <li><b><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></b>: fotos de reserva cuando iNaturalist no tiene ninguna con licencia abierta.</li>
+      <li><b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></b>: mapa base.</li>
+    </ul>
+    <h2>Licencias de las fotografías</h2>
+    <p>Solo se muestran fotos con licencias que permiten reutilizarlas: CC0, CC BY y CC BY-SA${CONFIG.allowNC ? ', además de CC BY-NC y CC BY-NC-SA (uso no comercial)' : ''}. Si una especie no tiene ninguna, la ficha lo indica en lugar de mostrar una imagen sin permiso.</p>
+    <h2>Sobre la exactitud</h2>
+    <p>La clasificación de los seres vivos cambia a medida que avanza la ciencia y las fuentes no siempre coinciden. Si un dato no existe, la ficha muestra "sin datos": nunca lo inventamos.</p>
+    <p><button class="more" id="clear">Vaciar la caché de este navegador</button></p>
+  </section>`;
+  $('#clear').onclick = async () => { await cacheClear(); toast('Caché vaciada'); };
+}
+
+// ======================= PIEZAS COMUNES =======================
+function card(x) {
+  const sp = isSpecies(x.rank);
+  const href = sp ? `#/especie/${x.id}` : `#/taxon/${x.id}`;
+  const p = x.default_photo;
+  const st = iucnFromTaxon(x);
+  const common = cap(x.preferred_common_name);
+  return `<a class="card" href="${href}">
+    <figure class="ph">${photoOk(p)
+      ? `<img loading="lazy" src="${esc(p.medium_url || p.square_url)}" alt="${esc(common || x.name)}"><figcaption>${esc(p.attribution)}</figcaption>`
+      : `<span class="nophoto">${NOPHOTO}</span>`}</figure>
+    <div class="ctxt">
+      ${sp ? '' : `<span class="rank">${esc(rankEs(x.rank))}</span>`}
+      <h3>${esc(common || x.name)}</h3>
+      ${common ? `<p class="sci ${sp || x.rank === 'genus' ? 'it' : ''}">${esc(x.name)}</p>` : ''}
+      ${st ? `<span class="badge" style="--c:${st.color};--t:${st.text}" title="${esc(st.label)}">${st.code}</span>` : ''}
+    </div>
+  </a>`;
+}
+
+function crumbs(tx) {
+  const keep = ['class', 'order', 'family', 'genus'];
+  const chain = (tx.ancestors || []).filter(a => keep.includes(a.rank));
+  return `<nav class="crumbs"><a href="#/">Inicio</a>${chain.map(a =>
+    `<a href="#/taxon/${a.id}">${esc(cap(a.preferred_common_name) || a.name)}</a>`).join('')}<span>${esc(cap(tx.preferred_common_name) || tx.name)}</span></nav>`;
+}
+
+function setPhoto(fig, p, alt) {
+  if (!fig) return;
+  fig.innerHTML = photoOk(p)
+    ? `<img src="${esc(p.medium_url || p.square_url)}" alt="${esc(alt)}"><figcaption>${esc(p.attribution)}</figcaption>`
+    : `<span class="nophoto">${NOPHOTO}</span>`;
+}
+
+const skeletons = n => Array.from({ length: n }, () =>
+  '<div class="card sk-card"><figure class="ph"><span class="sk"></span></figure><div class="ctxt"><span class="sk-line"></span><span class="sk-line short"></span></div></div>').join('');
+
+const loadingView = () => `<section class="wrap thead"><span class="sk-line short"></span><span class="sk-line big"></span></section><section class="wrap"><div class="grid">${skeletons(8)}</div></section>`;
+
+function notFoundView() {
+  main.innerHTML = `<section class="wrap thead"><h1>No encontramos este animal</h1>
+    <p class="lead dark">Puede que el enlace esté mal o que el taxón ya no exista en iNaturalist.</p>
+    <p><a class="more" href="#/">Volver al inicio</a></p></section>`;
+}
+
+function errorView(err) {
+  main.innerHTML = `<section class="wrap thead"><h1>Algo no ha ido bien</h1>
+    <p class="lead dark">${esc(err.message || 'Error desconocido')}</p>
+    <p><button class="more" id="retry">Reintentar</button></p></section>`;
+  $('#retry').onclick = route;
+}
+
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.append(el);
+  setTimeout(() => el.remove(), 3500);
+}

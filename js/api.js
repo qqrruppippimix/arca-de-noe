@@ -1,0 +1,255 @@
+// Capa de servicio: TODAS las llamadas a fuentes externas pasan por este módulo.
+// Si mañana cambia una fuente, solo se toca este archivo.
+//
+// Fuentes: iNaturalist (taxonomía, nombres, fotos), GBIF (UICN, mapa, nombre con autor),
+// Wikipedia (descripción), Wikidata (datos físicos), Wikimedia Commons (fotos de reserva).
+
+import { CONFIG } from './config.js';
+import { cacheGet, cacheSet } from './cache.js';
+import { sleep } from './util.js';
+
+const INAT = 'https://api.inaturalist.org/v1';
+const GBIF = 'https://api.gbif.org/v1';
+const DAY = 864e5;
+
+// ---------- Cola por servidor (throttling) ----------
+const queues = {};
+function waitTurn(host, spacingMs) {
+  const q = queues[host] || (queues[host] = { last: 0, chain: Promise.resolve() });
+  const turn = q.chain.then(async () => {
+    const wait = q.last + spacingMs - Date.now();
+    if (wait > 0) await sleep(wait);
+    q.last = Date.now();
+  });
+  q.chain = turn.catch(() => {});
+  return turn;
+}
+
+// ---------- Petición JSON con caché, deduplicación y reintentos ----------
+const inflight = new Map();
+
+export async function getJSON(url, { spacing = 0, ttl = CONFIG.cacheDays * DAY } = {}) {
+  const cached = await cacheGet(url);
+  if (cached) return cached;
+  if (inflight.has(url)) return inflight.get(url);
+
+  const job = (async () => {
+    const host = new URL(url).host;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      await waitTurn(host, spacing);
+      let res;
+      try {
+        res = await fetch(url, { headers: { Accept: 'application/json' } });
+      } catch (err) {
+        if (attempt === 3) throw new Error(`No se pudo conectar con ${host}`);
+        await sleep(1000 * 2 ** attempt);
+        continue;
+      }
+      if (res.status === 404) return null;
+      if (res.status === 429 || res.status >= 500) {   // saturado: espera exponencial
+        await sleep(1500 * 2 ** attempt);
+        continue;
+      }
+      if (!res.ok) throw new Error(`Error ${res.status} en ${host}`);
+      const data = await res.json();
+      cacheSet(url, data, ttl);
+      return data;
+    }
+    throw new Error(`${host} no responde ahora mismo. Prueba de nuevo en un minuto.`);
+  })();
+
+  inflight.set(url, job);
+  try { return await job; } finally { inflight.delete(url); }
+}
+
+// ---------- iNaturalist ----------
+const inat = (path, params = {}, ttl) => getJSON(
+  `${INAT}${path}?${new URLSearchParams({ locale: CONFIG.locale, ...params })}`,
+  { spacing: CONFIG.inatSpacingMs, ttl },
+);
+
+export async function getTaxon(id) {
+  const d = await inat(`/taxa/${id}`);
+  return d?.results?.[0] ?? null;
+}
+
+export async function getTaxa(ids) {
+  if (!ids.length) return [];
+  const d = await inat(`/taxa/${ids.join(',')}`);
+  return d?.results ?? [];
+}
+
+// Busca un taxón por su nombre científico exacto (cualquier rango).
+export async function resolveTaxon(name) {
+  const d = await inat('/taxa', { q: name, per_page: 10 }, 30 * DAY);
+  return d?.results?.find(t => t.name.toLowerCase() === name.toLowerCase()) ?? null;
+}
+
+// Hijos directos de un taxón (p. ej. los órdenes de una clase).
+export function getChildren(id, page = 1, perPage = CONFIG.pageSize) {
+  return inat('/taxa', {
+    parent_id: id, is_active: true, per_page: perPage, page,
+    order_by: 'observations_count', order: 'desc',
+  });
+}
+
+// Todas las especies por debajo de un taxón, de la más observada a la menos.
+export function getSpeciesUnder(id, page = 1) {
+  return inat('/taxa', {
+    taxon_id: id, rank: 'species', is_active: true, per_page: CONFIG.pageSize, page,
+    order_by: 'observations_count', order: 'desc',
+  });
+}
+
+export async function countSpecies(id) {
+  const d = await inat('/taxa', { taxon_id: id, rank: 'species', is_active: true, per_page: 1 });
+  return d?.total_results ?? null;
+}
+
+let vertebrataPromise;
+export function vertebrataId() {
+  // Para limitar el buscador a vertebrados. Si no se encuentra, busca en todo Animalia (id 1).
+  vertebrataPromise ||= resolveTaxon('Vertebrata').then(t => t?.id ?? 1).catch(() => 1);
+  return vertebrataPromise;
+}
+
+export async function autocomplete(q) {
+  const taxon_id = await vertebrataId();
+  return inat('/taxa/autocomplete', { q, taxon_id, per_page: 8, is_active: true });
+}
+
+export async function searchTaxa(q, page = 1) {
+  const taxon_id = await vertebrataId();
+  return inat('/taxa', { q, taxon_id, is_active: true, per_page: CONFIG.pageSize, page });
+}
+
+// Resuelve los taxones de un grupo de la portada (con su id de pista o por nombre).
+export async function resolveGroup(group) {
+  const hinted = group.taxa.filter(x => x.id);
+  const byId = await getTaxa(hinted.map(x => x.id)).catch(() => []);
+  const out = [];
+  for (const x of group.taxa) {
+    let tx = x.id ? byId.find(r => r.id === x.id && r.name === x.name) : null;
+    if (!tx) tx = await resolveTaxon(x.name).catch(() => null);
+    if (tx && !out.some(o => o.id === tx.id)) out.push(tx);
+  }
+  return out;
+}
+
+// ---------- GBIF ----------
+export async function gbifMatch(name) {
+  const d = await getJSON(`${GBIF}/species/match?${new URLSearchParams({ name, kingdom: 'Animalia' })}`, { ttl: 30 * DAY });
+  return d && d.matchType && d.matchType !== 'NONE' ? d : null;
+}
+
+export function gbifIUCN(key) {
+  return getJSON(`${GBIF}/species/${key}/iucnRedListCategory`, { ttl: 30 * DAY });
+}
+
+export async function gbifCount(key) {
+  const d = await getJSON(`${GBIF}/occurrence/search?taxonKey=${key}&limit=0`);
+  return d?.count ?? null;
+}
+
+export const gbifTileUrl = key =>
+  `https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?taxonKey=${key}&bin=hex&hexPerTile=40&style=classic.poly`;
+
+// ---------- Wikipedia ----------
+async function wikiSummary(lang, title) {
+  const d = await getJSON(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`);
+  if (!d || d.type === 'disambiguation' || !d.extract) return null;
+  return {
+    lang,
+    title: d.title,
+    extract: d.extract,
+    url: d.content_urls?.desktop?.page || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(d.title)}`,
+    image: d.originalimage?.source || d.thumbnail?.source || null,
+  };
+}
+
+// Prueba primero en español (nombre científico, luego común) y después en inglés.
+export async function getBestSummary(sciName, commonName) {
+  const tries = [['es', sciName], ['es', commonName], ['en', sciName]].filter(([, t]) => t);
+  for (const [lang, title] of tries) {
+    const s = await wikiSummary(lang, title).catch(() => null);
+    if (s) return s;
+  }
+  return null;
+}
+
+// ---------- Wikimedia Commons (foto de reserva con licencia comprobada) ----------
+export async function getCommonsPhoto(imageUrl) {
+  if (!imageUrl || !imageUrl.includes('/wikipedia/commons/')) return null;
+  const parts = new URL(imageUrl).pathname.split('/');
+  const file = decodeURIComponent(parts.includes('thumb') ? parts[parts.length - 2] : parts[parts.length - 1]);
+  const params = new URLSearchParams({
+    action: 'query', format: 'json', origin: '*', prop: 'imageinfo',
+    iiprop: 'url|extmetadata', iiurlwidth: '1200', titles: `File:${file}`,
+  });
+  const d = await getJSON(`https://commons.wikimedia.org/w/api.php?${params}`);
+  const page = d && Object.values(d.query?.pages || {})[0];
+  const info = page?.imageinfo?.[0];
+  if (!info) return null;
+  const meta = info.extmetadata || {};
+  const lic = (meta.LicenseShortName?.value || '').trim();
+  const open = /^(cc0|cc[ -]by|public domain|pd)/i.test(lic) && !/\b(nc|nd)\b/i.test(lic);
+  if (!open) return null;
+  const artist = htmlToText(meta.Artist?.value || 'Autor desconocido');
+  return {
+    src: info.thumburl || info.url,
+    large: info.url,
+    credit: `${artist} · ${lic}`,
+    license: lic,
+    licenseUrl: meta.LicenseUrl?.value || info.descriptionurl,
+    link: info.descriptionurl,
+    origin: 'Wikimedia Commons',
+  };
+}
+
+function htmlToText(html) {
+  return new DOMParser().parseFromString(html, 'text/html').body.textContent.trim();
+}
+
+// ---------- Wikidata (datos físicos) ----------
+const UNITS = {
+  Q11570: 'kg', Q41803: 'g', Q191118: 't', Q100995: 'lb',
+  Q11573: 'm', Q174728: 'cm', Q174789: 'mm', Q218593: 'in', Q3710: 'ft',
+  Q577: 'años', Q5151: 'meses', Q23387: 'semanas', Q573: 'días',
+};
+export const PHYS_PROPS = {
+  P2067: 'Masa',
+  P2043: 'Longitud',
+  P2048: 'Altura',
+  P2250: 'Esperanza de vida',
+};
+
+export async function getPhysical(sciName) {
+  const safe = sciName.replace(/["\\]/g, '');
+  const query = `SELECT ?item ?p ?amount ?unit WHERE {
+    ?item wdt:P225 "${safe}" .
+    VALUES ?p { wd:P2067 wd:P2043 wd:P2048 wd:P2250 }
+    ?p wikibase:claim ?claim ; wikibase:statementValue ?sv .
+    ?item ?claim ?st . ?st ?sv ?node .
+    ?node wikibase:quantityAmount ?amount ; wikibase:quantityUnit ?unit .
+  } LIMIT 60`;
+  const d = await getJSON(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`, { ttl: 30 * DAY });
+  const rows = d?.results?.bindings || [];
+  const values = {};
+  let qid = null;
+  for (const r of rows) {
+    qid ||= r.item.value.split('/').pop();
+    const p = r.p.value.split('/').pop();
+    const unitId = r.unit.value.split('/').pop();
+    (values[p] ||= []).push({ amount: parseFloat(r.amount.value), unit: UNITS[unitId] ?? '' });
+  }
+  if (!qid) {   // la especie existe en Wikidata aunque no tenga datos físicos
+    const q2 = `SELECT ?item WHERE { ?item wdt:P225 "${safe}" } LIMIT 1`;
+    const d2 = await getJSON(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q2)}`, { ttl: 30 * DAY }).catch(() => null);
+    qid = d2?.results?.bindings?.[0]?.item?.value.split('/').pop() || null;
+  }
+  return { qid, values };
+}
+
+// ---------- Enlaces a las fichas originales ----------
+export const inatUrl = tx => `https://www.inaturalist.org/taxa/${tx.id}`;
+export const gbifUrl = key => `https://www.gbif.org/species/${key}`;
