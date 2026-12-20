@@ -304,3 +304,71 @@ export async function findSpecies(name) {
   const d = await autocomplete(name).catch(() => null);
   return d?.results?.find(t => t.rank === 'species') || exact || null;
 }
+
+// ---------- Catálogo total (Catalogue of Life vía ChecklistBank) ----------
+// La API ordena alfabéticamente pero solo deja paginar hasta el resultado 100.000.
+// Para recorrer el millón y medio de especies se avanza género a género: los géneros
+// se piden de 500 en 500 (desde el principio o, pasado el 100.000, desde el final con
+// reverse=true) y después se piden las especies de cada género.
+const CLB = 'https://api.checklistbank.org/dataset/3LR/nameusage/search';
+const CLB_MAX = 100000;
+export const GENUS_PAGE = 500;
+let genusTotal = null;
+
+export async function clbGenusPage(p) {
+  const start = p * GENUS_PAGE;
+  const base = `${CLB}?TAXON_ID=N&rank=genus&status=accepted&sortBy=NAME`;
+  if (genusTotal == null || start + GENUS_PAGE <= CLB_MAX) {
+    const d = await getJSON(`${base}&limit=${GENUS_PAGE}&offset=${start}`, { ttl: 30 * DAY });
+    genusTotal = d?.total ?? genusTotal;
+    if (start + GENUS_PAGE <= CLB_MAX || genusTotal == null) return (d?.result || []).map(r => ({ id: r.usage.id, name: r.usage.name.scientificName }));
+  }
+  const end = Math.min(start + GENUS_PAGE, genusTotal);
+  if (start >= end) return [];
+  const d = await getJSON(`${base}&limit=${end - start}&offset=${genusTotal - end}&reverse=true`, { ttl: 30 * DAY });
+  return (d?.result || []).map(r => ({ id: r.usage.id, name: r.usage.name.scientificName })).reverse();
+}
+export const clbGenusTotal = () => genusTotal;
+
+export async function clbSpeciesOf(genusId, offset = 0) {
+  const d = await getJSON(`${CLB}?TAXON_ID=${encodeURIComponent(genusId)}&rank=species&status=accepted&sortBy=NAME&limit=1000&offset=${offset}`, { ttl: 30 * DAY });
+  return {
+    total: d?.total ?? 0,
+    items: (d?.result || []).map(r => ({
+      name: r.usage.name.scientificName,
+      author: r.usage.name.authorship || '',
+      family: (r.classification || []).find(c => c.rank === 'family')?.name || '',
+      klass: (r.classification || []).find(c => c.rank === 'class')?.name || '',
+    })),
+  };
+}
+
+export async function clbAnimalSpeciesTotal() {
+  const d = await getJSON(`${CLB}?TAXON_ID=N&rank=species&status=accepted&limit=1`, { ttl: 7 * DAY });
+  return d?.total ?? null;
+}
+
+// Foto (Wikimedia Commons) y nombre común en español de muchas especies a la vez.
+export async function wikidataBatch(names) {
+  if (!names.length) return {};
+  const vals = names.map(n => `"${n.replace(/["\\]/g, '')}"`).join(' ');
+  const q = `SELECT ?n ?img ?cn ?lab WHERE { VALUES ?n { ${vals} } ?i wdt:P225 ?n .
+    OPTIONAL { ?i wdt:P18 ?img } OPTIONAL { ?i wdt:P1843 ?cn FILTER(lang(?cn) = "es") }
+    OPTIONAL { ?i rdfs:label ?lab FILTER(lang(?lab) = "es") } }`;
+  const d = await getJSON(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(q)}`, { ttl: 30 * DAY });
+  const out = {};
+  for (const b of d?.results?.bindings || []) {
+    const n = b.n.value;
+    const o = out[n] || (out[n] = {});
+    if (!o.img && b.img) {
+      const file = decodeURIComponent(b.img.value.split('/Special:FilePath/')[1] || '');
+      if (file) {
+        o.img = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=320`;
+        o.imgPage = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}`;
+      }
+    }
+    if (!o.es && b.cn) o.es = b.cn.value;
+    if (!o.es && b.lab && b.lab.value.toLowerCase() !== n.toLowerCase()) o.es = b.lab.value;
+  }
+  return out;
+}

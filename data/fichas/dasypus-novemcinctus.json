@@ -1,0 +1,16 @@
+{
+  "nombre": "Armadillo de nueve bandas",
+  "cientifico": "Dasypus novemcinctus",
+  "grupo": "mamiferos",
+  "orden": "Cingulata",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Mamífero cubierto de una coraza de placas óseas, con bandas flexibles en el centro del cuerpo.",
+  "habitat": "Bosques, praderas y matorrales desde el sur de Estados Unidos hasta Argentina.",
+  "dieta": "Insectos, larvas, lombrices y otros invertebrados que desentierra con el hocico.",
+  "curiosidades": [
+    "Casi siempre tiene cuatrillizos idénticos, nacidos de un solo óvulo.",
+    "Puede aguantar varios minutos sin respirar y cruzar arroyos caminando por el fondo."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

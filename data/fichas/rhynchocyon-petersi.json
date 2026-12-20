@@ -1,0 +1,17 @@
+{
+  "nombre": "Musaraña elefante de Peters",
+  "cientifico": "Rhynchocyon petersi",
+  "grupo": "mamiferos",
+  "orden": "Macroscelidea",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Pequeño mamífero de hocico largo y flexible, como una trompa diminuta. Pese a su nombre no es una musaraña: es pariente lejano de los elefantes.",
+  "habitat": "Bosques costeros y de montaña del este de África, en Kenia y Tanzania.",
+  "dieta": "Insectos, arañas y otros invertebrados que busca entre la hojarasca.",
+  "medidas": "Alrededor de medio kilo",
+  "curiosidades": [
+    "Mantiene limpios unos senderos por su territorio para huir a toda velocidad.",
+    "Mueve el hocico sin parar para olfatear y rebuscar entre las hojas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

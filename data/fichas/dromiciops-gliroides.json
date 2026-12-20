@@ -1,0 +1,16 @@
+{
+  "nombre": "Monito del monte",
+  "cientifico": "Dromiciops gliroides",
+  "grupo": "mamiferos",
+  "orden": "Microbiotheria",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Pequeño marsupial de ojos grandes, único superviviente de su orden. Pese a vivir en Sudamérica, sus parientes más cercanos son los marsupiales de Australia.",
+  "habitat": "Bosques templados húmedos del sur de Chile y Argentina.",
+  "dieta": "Insectos y frutos.",
+  "curiosidades": [
+    "En invierno hiberna y sobrevive gracias a la grasa que acumula en la cola.",
+    "Dispersa las semillas del quintral, una planta parásita, al comer sus frutos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

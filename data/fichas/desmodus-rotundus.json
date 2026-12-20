@@ -1,0 +1,17 @@
+{
+  "nombre": "Vampiro común",
+  "cientifico": "Desmodus rotundus",
+  "grupo": "mamiferos",
+  "orden": "Chiroptera",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Murciélago que se alimenta de sangre. Hace un pequeño corte con sus dientes afilados y lame la sangre que brota.",
+  "habitat": "Bosques, sabanas y zonas ganaderas desde México hasta Argentina.",
+  "dieta": "Sangre, sobre todo de ganado y otros mamíferos.",
+  "curiosidades": [
+    "Su saliva contiene una sustancia que impide la coagulación de la sangre.",
+    "Comparte comida: regurgita sangre para alimentar a compañeros de colonia que no han conseguido comer."
+  ],
+  "aviso": "Puede transmitir la rabia. No lo manipules y, ante una mordedura, acude al médico.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

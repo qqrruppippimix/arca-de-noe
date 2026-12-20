@@ -1,0 +1,16 @@
+{
+  "nombre": "Cebra común",
+  "cientifico": "Equus quagga",
+  "grupo": "mamiferos",
+  "orden": "Perissodactyla",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Équido africano de rayas blancas y negras que vive en manadas, a menudo junto a ñus y otros herbívoros.",
+  "habitat": "Sabanas y praderas del este y el sur de África.",
+  "dieta": "Sobre todo hierbas.",
+  "curiosidades": [
+    "El dibujo de las rayas es diferente en cada cebra, como una huella dactilar.",
+    "Varios estudios indican que las rayas ayudan a evitar las picaduras de moscas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

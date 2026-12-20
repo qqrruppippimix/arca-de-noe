@@ -1,0 +1,17 @@
+{
+  "nombre": "Chimpancé",
+  "cientifico": "Pan troglodytes",
+  "grupo": "mamiferos",
+  "orden": "Primates",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Gran simio de África, uno de nuestros parientes vivos más cercanos. Vive en comunidades con relaciones sociales muy complejas.",
+  "habitat": "Selvas y bosques del África ecuatorial y occidental.",
+  "dieta": "Sobre todo frutos; también hojas, semillas, insectos y, a veces, carne de monos que caza en grupo.",
+  "medidas": "Machos de unos 40–60 kg",
+  "curiosidades": [
+    "Comparte con los seres humanos la gran mayoría de su ADN.",
+    "Fabrica y usa herramientas: en 1960 Jane Goodall lo observó usando ramitas para pescar termitas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

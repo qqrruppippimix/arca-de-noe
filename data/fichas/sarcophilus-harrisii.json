@@ -1,0 +1,17 @@
+{
+  "nombre": "Demonio de Tasmania",
+  "cientifico": "Sarcophilus harrisii",
+  "grupo": "mamiferos",
+  "orden": "Dasyuromorphia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "El mayor marsupial carnívoro que sigue vivo: robusto, de pelaje negro y con una mordida muy poderosa para su tamaño.",
+  "habitat": "Bosques, matorrales y zonas abiertas de la isla de Tasmania.",
+  "dieta": "Sobre todo carroña, que devora entera, huesos incluidos; también presas vivas.",
+  "medidas": "Unos 6–12 kg",
+  "curiosidades": [
+    "Una forma de cáncer contagioso, que se transmite por mordiscos, ha reducido mucho su población.",
+    "Sus chillidos y gruñidos nocturnos, cuando varios comen juntos, le dieron su nombre."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

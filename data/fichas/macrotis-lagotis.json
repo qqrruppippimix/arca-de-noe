@@ -1,0 +1,16 @@
+{
+  "nombre": "Bilbi",
+  "cientifico": "Macrotis lagotis",
+  "grupo": "mamiferos",
+  "orden": "Peramelemorphia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Marsupial de orejas largas, hocico fino y cola blanca y negra, que excava madrigueras profundas.",
+  "habitat": "Zonas áridas y semiáridas de Australia.",
+  "dieta": "Omnívoro: semillas, bulbos, hongos, insectos y sus larvas.",
+  "curiosidades": [
+    "En Australia hay campañas para sustituir el conejo de Pascua por un bilbi de chocolate, porque los conejos introducidos le quitaron su hábitat.",
+    "Su bolsa se abre hacia atrás, como la del topo marsupial."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

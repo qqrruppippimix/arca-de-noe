@@ -1,0 +1,16 @@
+{
+  "nombre": "Ratón marsupial runcho",
+  "cientifico": "Caenolestes fuliginosus",
+  "grupo": "mamiferos",
+  "orden": "Paucituberculata",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Pequeño marsupial de aspecto de musaraña, de pelaje oscuro y hocico alargado. Su orden solo tiene unas pocas especies vivas, supervivientes de un grupo muy antiguo.",
+  "habitat": "Páramos y bosques nublados de los Andes del norte de Sudamérica.",
+  "dieta": "Insectos, lombrices y otros pequeños invertebrados.",
+  "curiosidades": [
+    "Aunque es un marsupial, las hembras no tienen bolsa.",
+    "Es nocturno y muy difícil de ver."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

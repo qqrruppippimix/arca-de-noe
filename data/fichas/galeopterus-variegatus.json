@@ -1,0 +1,16 @@
+{
+  "nombre": "Colugo malayo",
+  "cientifico": "Galeopterus variegatus",
+  "grupo": "mamiferos",
+  "orden": "Dermoptera",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Lo llaman lémur volador, pero no es un lémur ni vuela: planea de árbol en árbol con una membrana de piel que le llega hasta la punta de los dedos y de la cola.",
+  "habitat": "Selvas del sudeste asiático.",
+  "dieta": "Hojas, brotes, flores y frutos.",
+  "curiosidades": [
+    "Puede planear más de 100 metros de un solo salto.",
+    "Junto con las tupayas, es el grupo más cercano a los primates."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

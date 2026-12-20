@@ -1,0 +1,16 @@
+{
+  "nombre": "Koala",
+  "cientifico": "Phascolarctos cinereus",
+  "grupo": "mamiferos",
+  "orden": "Diprotodontia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Marsupial arborícola que se alimenta casi solo de hojas de eucalipto. No es un oso, aunque a menudo se le llame así.",
+  "habitat": "Bosques de eucaliptos del este y el sureste de Australia.",
+  "dieta": "Hojas de eucalipto, pobres en energía y tóxicas para la mayoría de los animales.",
+  "curiosidades": [
+    "Duerme o descansa la mayor parte del día para ahorrar energía.",
+    "Sus huellas dactilares son tan parecidas a las humanas que es difícil distinguirlas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

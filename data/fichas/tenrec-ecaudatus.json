@@ -1,0 +1,16 @@
+{
+  "nombre": "Tenrec común",
+  "cientifico": "Tenrec ecaudatus",
+  "grupo": "mamiferos",
+  "orden": "Afrosoricida",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Mamífero de Madagascar con aspecto de erizo, con pelo y algunas púas. Pese a su apariencia, está emparentado con los elefantes y los damanes.",
+  "habitat": "Bosques, matorrales y zonas de cultivo de Madagascar; introducido en otras islas del Índico.",
+  "dieta": "Insectos, lombrices, pequeños vertebrados y frutos.",
+  "curiosidades": [
+    "Puede tener camadas enormes, de más de treinta crías, y las hembras tienen muchísimos pezones.",
+    "En la estación seca entra en letargo durante meses."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

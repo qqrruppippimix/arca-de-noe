@@ -1,0 +1,16 @@
+{
+  "nombre": "Conejo europeo",
+  "cientifico": "Oryctolagus cuniculus",
+  "grupo": "mamiferos",
+  "orden": "Lagomorpha",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Originario de la península ibérica y el noroeste de África, es el antepasado del conejo doméstico. No es un roedor: pertenece a otro orden, junto a liebres y picas.",
+  "habitat": "Matorrales, praderas y campos con suelo blando donde excavar madrigueras; introducido en todo el mundo.",
+  "dieta": "Hierbas, brotes, raíces y cortezas.",
+  "curiosidades": [
+    "Introducido en Australia en el siglo XIX, se convirtió en una de las mayores plagas de su historia.",
+    "Es la presa principal de especies como el lince ibérico y el águila imperial."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,16 @@
+{
+  "nombre": "Pangolín terrestre",
+  "cientifico": "Smutsia temminckii",
+  "grupo": "mamiferos",
+  "orden": "Pholidota",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Mamífero cubierto de escamas, como una piña viviente. Cuando se ve amenazado se enrolla en una bola casi impenetrable.",
+  "habitat": "Sabanas y bosques secos del sur y el este de África.",
+  "dieta": "Hormigas y termitas, que atrapa con una lengua larguísima.",
+  "curiosidades": [
+    "Sus escamas son de queratina, el mismo material que nuestras uñas.",
+    "Los pangolines son de los mamíferos más traficados del mundo, por su carne y sus escamas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

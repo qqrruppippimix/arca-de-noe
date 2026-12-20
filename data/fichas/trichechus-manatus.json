@@ -1,0 +1,17 @@
+{
+  "nombre": "Manatí del Caribe",
+  "cientifico": "Trichechus manatus",
+  "grupo": "mamiferos",
+  "orden": "Sirenia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Gran mamífero acuático, lento y tranquilo, que pasa el día pastando plantas marinas. Está emparentado con los elefantes.",
+  "habitat": "Costas, estuarios y ríos del sureste de Estados Unidos, el Caribe y el noreste de Sudamérica.",
+  "dieta": "Pastos marinos y plantas acuáticas.",
+  "medidas": "Suele pesar 400–600 kg",
+  "curiosidades": [
+    "Se cree que algunos relatos de sirenas de los marineros nacieron al ver manatíes.",
+    "Los choques con las hélices de las lanchas son una de sus principales causas de muerte."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

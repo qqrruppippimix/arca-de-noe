@@ -1,0 +1,17 @@
+{
+  "nombre": "Ornitorrinco",
+  "cientifico": "Ornithorhynchus anatinus",
+  "grupo": "mamiferos",
+  "orden": "Monotremata",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Uno de los pocos mamíferos que ponen huevos. Tiene pico de pato, patas palmeadas y cola de castor, y busca su comida bajo el agua con los ojos y los oídos cerrados.",
+  "habitat": "Ríos y lagos del este de Australia y Tasmania.",
+  "dieta": "Larvas de insectos, gusanos, gambas de agua dulce y otros pequeños invertebrados del fondo.",
+  "medidas": "Unos 40–60 cm con la cola",
+  "curiosidades": [
+    "Su pico detecta las pequeñas corrientes eléctricas que producen los músculos de sus presas.",
+    "Los machos tienen en las patas traseras un espolón venenoso, y las hembras no tienen pezones: la leche les sale por la piel del vientre."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

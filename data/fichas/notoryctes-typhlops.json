@@ -1,0 +1,17 @@
+{
+  "nombre": "Topo marsupial",
+  "cientifico": "Notoryctes typhlops",
+  "grupo": "mamiferos",
+  "orden": "Notoryctemorphia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Pequeño marsupial ciego y sin orejas externas, de pelo dorado, que vive bajo la arena del desierto.",
+  "habitat": "Desiertos arenosos del centro y el oeste de Australia.",
+  "dieta": "Larvas de insectos y otros pequeños invertebrados que encuentra bajo la arena.",
+  "medidas": "Unos 12–16 cm",
+  "curiosidades": [
+    "\"Nada\" por la arena sin dejar túneles permanentes: la arena se derrumba tras él.",
+    "Su bolsa se abre hacia atrás, para que no se llene de arena al excavar."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -99,3 +99,21 @@ export const GROUPS = [
     taxa: [{ name: 'Porifera', id: 48824 }],
   },
 ];
+
+// Órdenes de mamíferos vivos, para seguir qué partes del árbol de la vida tienen ya ficha propia.
+export const TREE = [
+  {
+    grupo: 'mamiferos', titulo: 'Órdenes de mamíferos',
+    ordenes: [
+      ['Monotremata', 'Monotremas'], ['Didelphimorphia', 'Zarigüeyas'], ['Paucituberculata', 'Ratones marsupiales'],
+      ['Microbiotheria', 'Monitos del monte'], ['Dasyuromorphia', 'Dasiuromorfos'], ['Notoryctemorphia', 'Topos marsupiales'],
+      ['Peramelemorphia', 'Bandicuts y bilbis'], ['Diprotodontia', 'Canguros, koalas y wombats'], ['Afrosoricida', 'Tenrecs y topos dorados'],
+      ['Macroscelidea', 'Musarañas elefante'], ['Tubulidentata', 'Cerdo hormiguero'], ['Hyracoidea', 'Damanes'],
+      ['Proboscidea', 'Elefantes'], ['Sirenia', 'Manatíes y dugongos'], ['Cingulata', 'Armadillos'],
+      ['Pilosa', 'Osos hormigueros y perezosos'], ['Scandentia', 'Tupayas'], ['Dermoptera', 'Colugos'],
+      ['Primates', 'Primates'], ['Rodentia', 'Roedores'], ['Lagomorpha', 'Conejos, liebres y picas'],
+      ['Eulipotyphla', 'Erizos, topos y musarañas'], ['Chiroptera', 'Murciélagos'], ['Pholidota', 'Pangolines'],
+      ['Carnivora', 'Carnívoros'], ['Perissodactyla', 'Caballos, rinocerontes y tapires'], ['Artiodactyla', 'Ungulados de dedos pares y cetáceos'],
+    ],
+  },
+];

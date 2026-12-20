@@ -5,7 +5,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "lynx-pardinus"
+  "archivo": "lynx-pardinus",
+  "orden": "Carnivora"
  },
  {
   "nombre": "Lobo",
@@ -13,7 +14,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "canis-lupus"
+  "archivo": "canis-lupus",
+  "orden": "Carnivora"
  },
  {
   "nombre": "Oso pardo",
@@ -21,7 +23,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "ursus-arctos"
+  "archivo": "ursus-arctos",
+  "orden": "Carnivora"
  },
  {
   "nombre": "Cabra montés",
@@ -29,7 +32,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "capra-pyrenaica"
+  "archivo": "capra-pyrenaica",
+  "orden": "Artiodactyla"
  },
  {
   "nombre": "Rebeco",
@@ -37,7 +41,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "rupicapra-pyrenaica"
+  "archivo": "rupicapra-pyrenaica",
+  "orden": "Artiodactyla"
  },
  {
   "nombre": "Ciervo común",
@@ -45,7 +50,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "cervus-elaphus"
+  "archivo": "cervus-elaphus",
+  "orden": "Artiodactyla"
  },
  {
   "nombre": "Jabalí",
@@ -53,7 +59,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "sus-scrofa"
+  "archivo": "sus-scrofa",
+  "orden": "Artiodactyla"
  },
  {
   "nombre": "Nutria euroasiática",
@@ -61,7 +68,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "lutra-lutra"
+  "archivo": "lutra-lutra",
+  "orden": "Carnivora"
  },
  {
   "nombre": "Desmán ibérico",
@@ -69,7 +77,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "galemys-pyrenaicus"
+  "archivo": "galemys-pyrenaicus",
+  "orden": "Eulipotyphla"
  },
  {
   "nombre": "Gineta común",
@@ -77,7 +86,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "genetta-genetta"
+  "archivo": "genetta-genetta",
+  "orden": "Carnivora"
  },
  {
   "nombre": "Meloncillo",
@@ -85,7 +95,8 @@
   "grupo": "mamiferos",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "herpestes-ichneumon"
+  "archivo": "herpestes-ichneumon",
+  "orden": "Carnivora"
  },
  {
   "nombre": "Águila imperial ibérica",
@@ -692,5 +703,221 @@
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
   "archivo": "euplectella-aspergillum"
+ },
+ {
+  "nombre": "Ornitorrinco",
+  "cientifico": "Ornithorhynchus anatinus",
+  "grupo": "mamiferos",
+  "orden": "Monotremata",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "ornithorhynchus-anatinus"
+ },
+ {
+  "nombre": "Zarigüeya de Virginia",
+  "cientifico": "Didelphis virginiana",
+  "grupo": "mamiferos",
+  "orden": "Didelphimorphia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "didelphis-virginiana"
+ },
+ {
+  "nombre": "Ratón marsupial runcho",
+  "cientifico": "Caenolestes fuliginosus",
+  "grupo": "mamiferos",
+  "orden": "Paucituberculata",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "caenolestes-fuliginosus"
+ },
+ {
+  "nombre": "Monito del monte",
+  "cientifico": "Dromiciops gliroides",
+  "grupo": "mamiferos",
+  "orden": "Microbiotheria",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "dromiciops-gliroides"
+ },
+ {
+  "nombre": "Demonio de Tasmania",
+  "cientifico": "Sarcophilus harrisii",
+  "grupo": "mamiferos",
+  "orden": "Dasyuromorphia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "sarcophilus-harrisii"
+ },
+ {
+  "nombre": "Topo marsupial",
+  "cientifico": "Notoryctes typhlops",
+  "grupo": "mamiferos",
+  "orden": "Notoryctemorphia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "notoryctes-typhlops"
+ },
+ {
+  "nombre": "Bilbi",
+  "cientifico": "Macrotis lagotis",
+  "grupo": "mamiferos",
+  "orden": "Peramelemorphia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "macrotis-lagotis"
+ },
+ {
+  "nombre": "Koala",
+  "cientifico": "Phascolarctos cinereus",
+  "grupo": "mamiferos",
+  "orden": "Diprotodontia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "phascolarctos-cinereus"
+ },
+ {
+  "nombre": "Tenrec común",
+  "cientifico": "Tenrec ecaudatus",
+  "grupo": "mamiferos",
+  "orden": "Afrosoricida",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "tenrec-ecaudatus"
+ },
+ {
+  "nombre": "Musaraña elefante de Peters",
+  "cientifico": "Rhynchocyon petersi",
+  "grupo": "mamiferos",
+  "orden": "Macroscelidea",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "rhynchocyon-petersi"
+ },
+ {
+  "nombre": "Cerdo hormiguero",
+  "cientifico": "Orycteropus afer",
+  "grupo": "mamiferos",
+  "orden": "Tubulidentata",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "orycteropus-afer"
+ },
+ {
+  "nombre": "Damán roquero",
+  "cientifico": "Procavia capensis",
+  "grupo": "mamiferos",
+  "orden": "Hyracoidea",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "procavia-capensis"
+ },
+ {
+  "nombre": "Elefante africano de sabana",
+  "cientifico": "Loxodonta africana",
+  "grupo": "mamiferos",
+  "orden": "Proboscidea",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "loxodonta-africana"
+ },
+ {
+  "nombre": "Manatí del Caribe",
+  "cientifico": "Trichechus manatus",
+  "grupo": "mamiferos",
+  "orden": "Sirenia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "trichechus-manatus"
+ },
+ {
+  "nombre": "Armadillo de nueve bandas",
+  "cientifico": "Dasypus novemcinctus",
+  "grupo": "mamiferos",
+  "orden": "Cingulata",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "dasypus-novemcinctus"
+ },
+ {
+  "nombre": "Oso hormiguero gigante",
+  "cientifico": "Myrmecophaga tridactyla",
+  "grupo": "mamiferos",
+  "orden": "Pilosa",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "myrmecophaga-tridactyla"
+ },
+ {
+  "nombre": "Tupaya común",
+  "cientifico": "Tupaia glis",
+  "grupo": "mamiferos",
+  "orden": "Scandentia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "tupaia-glis"
+ },
+ {
+  "nombre": "Colugo malayo",
+  "cientifico": "Galeopterus variegatus",
+  "grupo": "mamiferos",
+  "orden": "Dermoptera",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "galeopterus-variegatus"
+ },
+ {
+  "nombre": "Chimpancé",
+  "cientifico": "Pan troglodytes",
+  "grupo": "mamiferos",
+  "orden": "Primates",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pan-troglodytes"
+ },
+ {
+  "nombre": "Capibara",
+  "cientifico": "Hydrochoerus hydrochaeris",
+  "grupo": "mamiferos",
+  "orden": "Rodentia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "hydrochoerus-hydrochaeris"
+ },
+ {
+  "nombre": "Conejo europeo",
+  "cientifico": "Oryctolagus cuniculus",
+  "grupo": "mamiferos",
+  "orden": "Lagomorpha",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "oryctolagus-cuniculus"
+ },
+ {
+  "nombre": "Vampiro común",
+  "cientifico": "Desmodus rotundus",
+  "grupo": "mamiferos",
+  "orden": "Chiroptera",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "desmodus-rotundus"
+ },
+ {
+  "nombre": "Pangolín terrestre",
+  "cientifico": "Smutsia temminckii",
+  "grupo": "mamiferos",
+  "orden": "Pholidota",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "smutsia-temminckii"
+ },
+ {
+  "nombre": "Cebra común",
+  "cientifico": "Equus quagga",
+  "grupo": "mamiferos",
+  "orden": "Perissodactyla",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "equus-quagga"
  }
 ]

@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS } from './config.js';
+import { CONFIG, GROUPS, SECTIONS, TREE } from './config.js';
 import * as api from './api.js';
 import { cacheClear } from './cache.js';
 import {
@@ -27,6 +27,7 @@ if (CONFIG.demo) {
 // #/creditos              créditos y fuentes
 // #/progreso              fichas propias ya trabajadas
 // #/nombre/Lynx pardinus  abre la ficha de una especie por su nombre científico
+// #/catalogo              catálogo total de animales, de la A a la Z (#/catalogo/M empieza en la M)
 let FICHAS = new Map();
 const fichasReady = api.getFichasIndex().then(l => { FICHAS = new Map(l.map(x => [x.cientifico.toLowerCase(), x])); l.forEach(x => (x.sinonimos || []).forEach(y => FICHAS.set(y.toLowerCase(), x))); });
 
@@ -48,6 +49,7 @@ async function route() {
       case 'buscar': return await searchView(parts.slice(1).join('/'), t);
       case 'creditos': return creditsView();
       case 'progreso': return progressView();
+      case 'catalogo': return await catalogView(parts[1], t);
       case 'nombre': return await byNameView(parts.slice(1).join('/'), t);
       default: return await homeView(t);
     }
@@ -537,7 +539,8 @@ function creditsView() {
       <li><b><a href="https://www.iucnredlist.org" target="_blank" rel="noopener">Lista Roja de la UICN</a></b>: categorías de conservación, consultadas a través de GBIF e iNaturalist.</li>
       <li><b><a href="https://es.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a></b>: textos descriptivos, con licencia CC BY-SA.</li>
       <li><b><a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a></b>: datos físicos (masa, longitud, esperanza de vida), con licencia CC0.</li>
-      <li><b><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></b>: fotos de reserva cuando iNaturalist no tiene ninguna con licencia abierta.</li>
+      <li><b><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></b>: fotos de reserva cuando iNaturalist no tiene ninguna con licencia abierta, y fotos del catálogo A–Z (cada foto enlaza a su página con el autor y la licencia).</li>
+      <li><b><a href="https://www.catalogueoflife.org" target="_blank" rel="noopener">Catalogue of Life</a></b> (licencia CC BY 4.0): la lista completa de especies de animales del catálogo A–Z.</li>
       <li><b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></b>: mapa base.</li>
     </ul>
     <h2>Licencias de las fotografías</h2>
@@ -568,7 +571,13 @@ async function byNameView(name, t) {
   main.innerHTML = loadingView();
   const tx = await api.findSpecies(name);
   if (!alive(t)) return;
-  if (!tx) return notFoundView();
+  if (!tx) {
+    main.innerHTML = `<section class="wrap thead"><nav class="crumbs"><a href="#/">Inicio</a><a href="#/catalogo">Catálogo</a><span>${esc(name)}</span></nav>
+      <h1><i>${esc(name)}</i></h1>
+      <p class="lead dark">Esta especie está en el Catálogo de la Vida, pero iNaturalist todavía no tiene una ficha para ella, así que aún no podemos mostrar fotos ni mapa.</p>
+      <p><a class="more" href="https://www.catalogueoflife.org/data/search?q=${encodeURIComponent(name)}" target="_blank" rel="noopener">Verla en el Catalogue of Life</a></p></section>`;
+    return;
+  }
   location.replace(`#/especie/${tx.id}`);
 }
 
@@ -589,6 +598,14 @@ function progressView() {
         <span class="bar-track"><span class="bar-fill" style="width:${Math.max(items.length ? 2 : 0, Math.min(100, (items.length / Math.max(1, list.length)) * 100)).toFixed(1)}%"></span></span>
         <b>${num(items.length)}</b></div>`).join('')}
     </div>
+    ${TREE.map(tr => {
+      const done = tr.ordenes.filter(([o]) => list.some(x => x.orden === o)).length;
+      return `<h2 class="lote">${esc(tr.titulo)}: ${done} de ${tr.ordenes.length} con ficha</h2>
+      <ul class="tree">${tr.ordenes.map(([o, es]) => {
+        const f = list.find(x => x.orden === o);
+        return `<li class="${f ? 'ok' : ''}"><b>${esc(es)}</b> <i>${esc(o)}</i>${f ? ` · <a href="#/nombre/${encodeURIComponent(f.cientifico)}">${esc(f.nombre)}</a>` : ' · pendiente'}</li>`;
+      }).join('')}</ul>`;
+    }).join('')}
     ${lotes.map(l => `
       <h2 class="lote">${esc(l)}</h2>
       ${byGroup.map(({ g, items }) => {
@@ -597,6 +614,134 @@ function progressView() {
           `<li><a href="#/nombre/${encodeURIComponent(x.cientifico)}">${esc(x.nombre)}</a> <i>${esc(x.cientifico)}</i></li>`).join('')}</ul>` : '';
       }).join('')}`).join('')}
   </section>`;
+}
+
+// ======================= CATÁLOGO TOTAL A–Z =======================
+// Recorre todas las especies de animales del Catalogue of Life en orden alfabético.
+// El estado se guarda en memoria para volver al mismo punto al regresar de una ficha.
+const CAT = { start: null, gi: 0, so: 0, items: [], done: false, y: 0, loading: false };
+addEventListener('scroll', () => { if (location.hash.startsWith('#/catalogo')) CAT.y = scrollY; }, { passive: true });
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+async function genusAt(i) {
+  const page = await api.clbGenusPage(Math.floor(i / api.GENUS_PAGE));
+  return page[i % api.GENUS_PAGE] || null;
+}
+
+// Primer género cuyo nombre empieza por la letra (o va después): búsqueda binaria por páginas.
+async function genusIndexFor(letter) {
+  await api.clbGenusPage(0);
+  const total = api.clbGenusTotal();
+  const pages = Math.ceil(total / api.GENUS_PAGE);
+  let lo = 0, hi = pages - 1;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    const first = (await api.clbGenusPage(mid))[0];
+    if (first && first.name.toUpperCase() < letter) lo = mid; else hi = mid - 1;
+  }
+  const page = await api.clbGenusPage(lo);
+  const k = page.findIndex(g => g.name.toUpperCase() >= letter);
+  return k < 0 ? (lo + 1) * api.GENUS_PAGE : lo * api.GENUS_PAGE + k;
+}
+
+async function catalogView(letter, t) {
+  letter = (letter || '').toUpperCase();
+  if (letter && !LETTERS.includes(letter)) letter = '';
+  document.title = 'Catálogo de todos los animales · Arca de Noé';
+  const wanted = letter || '·';
+  const restoring = CAT.start === wanted && CAT.items.length;
+  if (!restoring) Object.assign(CAT, { start: wanted, gi: 0, so: 0, items: [], done: false, y: 0 });
+
+  main.innerHTML = `
+  <section class="wrap thead">
+    <nav class="crumbs"><a href="#/">Inicio</a><span>Catálogo A–Z</span></nav>
+    <h1>Todos los animales, de la A a la Z</h1>
+    <p class="lead dark"><b id="catTotal">Más de 1,5 millones</b> de especies de animales descritas, una detrás de otra por su nombre científico. Desliza sin parar o salta a una letra. Toca cualquier especie para abrir su ficha.</p>
+  </section>
+  <nav class="letters" aria-label="Saltar a una letra"><div class="wrap scroll">
+    ${LETTERS.map(l => `<a href="#/catalogo/${l}" class="${l === letter ? 'on' : ''}">${l}</a>`).join('')}
+  </div></nav>
+  <section class="wrap">
+    ${letter ? `<p class="note">Empezando en la letra ${letter}. <a href="#/catalogo">Volver al principio</a></p>` : ''}
+    <div class="catgrid" id="catgrid"></div>
+    <p class="note" id="catEnd">Cargando especies…</p>
+  </section>`;
+
+  api.clbAnimalSpeciesTotal().then(n => { if (n && alive(t)) $('#catTotal').textContent = num(n); }).catch(() => {});
+  const grid = $('#catgrid');
+  if (restoring) {
+    grid.innerHTML = CAT.items.map(catCard).join('');
+    requestAnimationFrame(() => scrollTo(0, CAT.y));
+  } else if (letter) {
+    $('#catEnd').textContent = `Buscando dónde empieza la ${letter}…`;
+    CAT.gi = await genusIndexFor(letter);
+    if (!alive(t)) return;
+  }
+
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) catLoad(t).catch(err => { if (alive(t)) $('#catEnd').textContent = 'No se pudo cargar más: ' + err.message; });
+  }, { rootMargin: '1500px 0px' });
+  io.observe($('#catEnd'));
+  await catLoad(t);
+}
+
+async function catLoad(t) {
+  if (CAT.loading || CAT.done || !alive(t)) return;
+  CAT.loading = true;
+  try {
+    const fresh = [];
+    while (fresh.length < 60 && !CAT.done) {
+      // Pide a la vez las especies de los próximos 10 géneros.
+      const gens = [];
+      for (let k = 0; k < 10; k++) {
+        const g = await genusAt(CAT.gi + k);
+        if (!g) break;
+        gens.push(g);
+      }
+      if (!gens.length) { CAT.done = true; break; }
+      const lists = await Promise.all(gens.map((g, k) => api.clbSpeciesOf(g.id, k === 0 ? CAT.so : 0).catch(() => ({ total: 0, items: [] }))));
+      if (!alive(t)) return;
+      for (let k = 0; k < gens.length; k++) {
+        const { total, items } = lists[k];
+        const from = k === 0 ? CAT.so : 0;
+        fresh.push(...items);
+        if (from + items.length < total) { CAT.so = from + items.length; break; } // género enorme: seguir dentro de él
+        CAT.gi += 1; CAT.so = 0;
+      }
+    }
+    if (!alive(t)) return;
+    CAT.items.push(...fresh);
+    $('#catgrid').insertAdjacentHTML('beforeend', fresh.map(catCard).join(''));
+    $('#catEnd').textContent = CAT.done ? 'Fin del catálogo.' : `${num(CAT.items.length)} especies cargadas · sigue bajando`;
+    // Fotos y nombres en español, en grupos de 60.
+    for (let i = 0; i < fresh.length; i += 60) {
+      const chunk = fresh.slice(i, i + 60);
+      api.wikidataBatch(chunk.map(x => x.name)).then(info => {
+        for (const x of chunk) if (info[x.name]) Object.assign(x, { wd: info[x.name] });
+        if (!alive(t)) return;
+        for (const x of chunk) {
+          const el = document.getElementById('c-' + api.fichaSlug(x.name));
+          if (el && x.wd) el.outerHTML = catCard(x);
+        }
+      }).catch(() => {});
+    }
+  } finally { CAT.loading = false; }
+  // Si la pantalla no se ha llenado, sigue cargando.
+  if (alive(t) && !CAT.done && document.body.scrollHeight < innerHeight * 2.5) catLoad(t);
+}
+
+function catCard(x) {
+  const wd = x.wd || {};
+  const arca = FICHAS.has(x.name.toLowerCase());
+  const es = arca ? FICHAS.get(x.name.toLowerCase()).nombre : wd.es;
+  return `<a class="ccard${arca ? ' has-arca' : ''}" id="c-${api.fichaSlug(x.name)}" href="#/nombre/${encodeURIComponent(x.name)}">
+    <figure class="ph">${wd.img
+      ? `<img loading="lazy" src="${esc(wd.img)}" alt="${esc(es || x.name)}">`
+      : `<span class="initial">${esc(x.name[0])}</span>`}</figure>
+    <span class="cn">${esc(es ? cap(es) : '')}</span>
+    <i class="sn">${esc(x.name)}</i>
+    <small>${esc([x.klass, x.family].filter(Boolean).join(' · '))}</small>
+  </a>`;
 }
 
 // ======================= PIEZAS COMUNES =======================

@@ -1,0 +1,17 @@
+{
+  "nombre": "Oso hormiguero gigante",
+  "cientifico": "Myrmecophaga tridactyla",
+  "grupo": "mamiferos",
+  "orden": "Pilosa",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Mamífero de hocico larguísimo, sin dientes, y una gran cola peluda. Abre hormigueros y termiteros con sus fuertes garras.",
+  "habitat": "Sabanas, praderas y bosques de Centroamérica y Sudamérica.",
+  "dieta": "Hormigas y termitas: puede comerse decenas de miles al día.",
+  "medidas": "Unos 1,8–2,1 m con la cola",
+  "curiosidades": [
+    "Su lengua mide unos 60 cm y la mete y saca más de cien veces por minuto.",
+    "Camina apoyando los nudillos para no desgastar sus garras."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

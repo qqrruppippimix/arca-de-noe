@@ -1,0 +1,16 @@
+{
+  "nombre": "Zarigüeya de Virginia",
+  "cientifico": "Didelphis virginiana",
+  "grupo": "mamiferos",
+  "orden": "Didelphimorphia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "El único marsupial que vive al norte de México. Tiene la cara blanca, cola larga sin pelo y un pulgar oponible en las patas traseras.",
+  "habitat": "Bosques, campos y zonas urbanas de Norteamérica y Centroamérica.",
+  "dieta": "Omnívora: frutos, insectos, pequeños animales, huevos, carroña y basura.",
+  "curiosidades": [
+    "Cuando se siente en peligro puede quedarse inmóvil y hacerse la muerta durante minutos.",
+    "Las crías nacen del tamaño de una abeja y terminan de desarrollarse en la bolsa de la madre."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

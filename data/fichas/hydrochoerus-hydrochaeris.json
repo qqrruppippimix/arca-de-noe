@@ -1,0 +1,17 @@
+{
+  "nombre": "Capibara",
+  "cientifico": "Hydrochoerus hydrochaeris",
+  "grupo": "mamiferos",
+  "orden": "Rodentia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "El roedor más grande del mundo. Semiacuático y muy sociable, vive en grupos cerca del agua.",
+  "habitat": "Orillas de ríos, lagunas y humedales de Sudamérica.",
+  "dieta": "Hierbas y plantas acuáticas.",
+  "medidas": "Unos 35–65 kg",
+  "curiosidades": [
+    "Tiene membranas entre los dedos y puede permanecer varios minutos bajo el agua.",
+    "Muchos otros animales, como aves y monos, se le suben encima con total tranquilidad."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

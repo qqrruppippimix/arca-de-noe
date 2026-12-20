@@ -1,0 +1,17 @@
+{
+  "nombre": "Damán roquero",
+  "cientifico": "Procavia capensis",
+  "grupo": "mamiferos",
+  "orden": "Hyracoidea",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Parece un roedor grande, pero su pariente vivo más cercano es el elefante. Vive en colonias entre las rocas.",
+  "habitat": "Roquedos y zonas montañosas de África y Oriente Próximo.",
+  "dieta": "Hierbas, hojas, frutos y cortezas.",
+  "medidas": "Unos 2–5 kg",
+  "curiosidades": [
+    "Pasa mucho tiempo tomando el sol en grupo, porque regula mal su temperatura corporal.",
+    "Las almohadillas de sus patas se mantienen húmedas y le permiten adherirse a las rocas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

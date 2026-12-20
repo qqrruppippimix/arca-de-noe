@@ -1,0 +1,17 @@
+{
+  "nombre": "Cerdo hormiguero",
+  "cientifico": "Orycteropus afer",
+  "grupo": "mamiferos",
+  "orden": "Tubulidentata",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "El único superviviente de su orden: orejas largas, hocico de cerdo y garras enormes para excavar. Sale de noche a buscar hormigueros y termiteros.",
+  "habitat": "Sabanas, praderas y bosques abiertos del África subsahariana.",
+  "dieta": "Hormigas y termitas, que atrapa con una lengua larga y pegajosa.",
+  "medidas": "Unos 40–80 kg",
+  "curiosidades": [
+    "Excava a gran velocidad, y sus madrigueras abandonadas sirven de refugio a muchos otros animales.",
+    "Sus dientes no tienen esmalte y crecen durante toda su vida."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

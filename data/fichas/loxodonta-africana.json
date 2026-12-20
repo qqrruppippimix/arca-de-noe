@@ -1,0 +1,17 @@
+{
+  "nombre": "Elefante africano de sabana",
+  "cientifico": "Loxodonta africana",
+  "grupo": "mamiferos",
+  "orden": "Proboscidea",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "El mayor animal terrestre del planeta. Vive en manadas familiares dirigidas por una hembra mayor, la matriarca, que recuerda dónde encontrar agua y comida.",
+  "habitat": "Sabanas, bosques y zonas semidesérticas del África subsahariana.",
+  "dieta": "Hierbas, hojas, cortezas, raíces y frutos: necesita comer durante buena parte del día.",
+  "medidas": "Los machos pueden superar las 6 toneladas",
+  "curiosidades": [
+    "Se comunica con sonidos tan graves que los humanos no los oímos y que viajan kilómetros.",
+    "Su trompa, que une nariz y labio superior, tiene decenas de miles de músculos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

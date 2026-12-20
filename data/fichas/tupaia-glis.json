@@ -1,0 +1,16 @@
+{
+  "nombre": "Tupaya común",
+  "cientifico": "Tupaia glis",
+  "grupo": "mamiferos",
+  "orden": "Scandentia",
+  "lote": "Mamíferos del mundo · un representante por orden",
+  "descripcion": "Pequeño mamífero ágil, de cola larga, parecido a una ardilla. Su orden es uno de los parientes más cercanos de los primates.",
+  "habitat": "Bosques tropicales de la península malaya y las islas cercanas.",
+  "dieta": "Insectos, frutos, semillas y pequeños animales.",
+  "curiosidades": [
+    "Las madres dejan a las crías en un nido aparte y solo las visitan para amamantarlas cada dos días.",
+    "Es activa de día, a diferencia de muchos pequeños mamíferos."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}
