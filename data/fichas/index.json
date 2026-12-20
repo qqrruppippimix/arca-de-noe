@@ -243,17 +243,6 @@
   "archivo": "thunnus-thynnus"
  },
  {
-  "nombre": "Mariposa isabelina",
-  "cientifico": "Actias isabellae",
-  "sinonimos": [
-   "Graellsia isabellae"
-  ],
-  "grupo": "insectos",
-  "lote": "Invertebrados esenciales",
-  "estado": "borrador",
-  "archivo": "actias-isabellae"
- },
- {
   "nombre": "Abeja melífera",
   "cientifico": "Apis mellifera",
   "grupo": "insectos",
