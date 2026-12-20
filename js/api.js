@@ -286,7 +286,8 @@ export function getFichasIndex() {
 
 export async function getFicha(name) {
   const list = await getFichasIndex();
-  const item = list.find(x => x.cientifico.toLowerCase() === name.toLowerCase());
+  const n = name.toLowerCase();
+  const item = list.find(x => x.cientifico.toLowerCase() === n || (x.sinonimos || []).some(y => y.toLowerCase() === n));
   if (!item) return null;
   const r = await fetch(`data/fichas/${item.archivo}.json`, { cache: 'no-cache' });
   return r.ok ? r.json() : null;

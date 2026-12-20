@@ -1,6 +1,9 @@
 {
   "nombre": "Fartet",
-  "cientifico": "Aphanius iberus",
+  "cientifico": "Apricaphanius iberus",
+  "sinonimos": [
+    "Aphanius iberus"
+  ],
   "grupo": "peces",
   "lote": "Fauna ibérica emblemática",
   "descripcion": "Pequeño pez endémico de la costa mediterránea española. Los machos tienen bandas verticales azuladas y las hembras, puntos oscuros.",

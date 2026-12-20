@@ -225,11 +225,14 @@
  },
  {
   "nombre": "Fartet",
-  "cientifico": "Aphanius iberus",
+  "cientifico": "Apricaphanius iberus",
+  "sinonimos": [
+   "Aphanius iberus"
+  ],
   "grupo": "peces",
   "lote": "Fauna ibérica emblemática",
   "estado": "borrador",
-  "archivo": "aphanius-iberus"
+  "archivo": "apricaphanius-iberus"
  },
  {
   "nombre": "Atún rojo",

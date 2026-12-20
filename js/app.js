@@ -28,7 +28,7 @@ if (CONFIG.demo) {
 // #/progreso              fichas propias ya trabajadas
 // #/nombre/Lynx pardinus  abre la ficha de una especie por su nombre científico
 let FICHAS = new Map();
-const fichasReady = api.getFichasIndex().then(l => { FICHAS = new Map(l.map(x => [x.cientifico.toLowerCase(), x])); });
+const fichasReady = api.getFichasIndex().then(l => { FICHAS = new Map(l.map(x => [x.cientifico.toLowerCase(), x])); l.forEach(x => (x.sinonimos || []).forEach(y => FICHAS.set(y.toLowerCase(), x))); });
 
 async function route() {
   const t = ++token;
@@ -567,7 +567,7 @@ async function byNameView(name, t) {
 
 function progressView() {
   document.title = 'Progreso del Arca · Arca de Noé';
-  const list = [...FICHAS.values()];
+  const list = [...new Set(FICHAS.values())];
   const byGroup = GROUPS.map(g => ({ g, items: list.filter(x => x.grupo === g.slug) }));
   const lotes = [...new Set(list.map(x => x.lote))];
   main.innerHTML = `
