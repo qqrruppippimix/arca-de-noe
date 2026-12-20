@@ -320,6 +320,11 @@ let genusTotal = null;
 export async function clbGenusPage(p) {
   const start = p * GENUS_PAGE;
   const base = `${CLB}?TAXON_ID=N&rank=genus&status=accepted&sortBy=NAME`;
+  if (genusTotal == null && start + GENUS_PAGE > CLB_MAX) {
+    // Para pedir desde el final hace falta saber cuántos géneros hay en total.
+    const t = await getJSON(`${base}&limit=1&offset=0`, { ttl: 7 * DAY, spacing: CLB_SPACING });
+    genusTotal = t?.total ?? null;
+  }
   if (genusTotal == null || start + GENUS_PAGE <= CLB_MAX) {
     const d = await getJSON(`${base}&limit=${GENUS_PAGE}&offset=${start}`, { ttl: 30 * DAY, spacing: CLB_SPACING });
     genusTotal = d?.total ?? genusTotal;
