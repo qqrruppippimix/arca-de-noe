@@ -58,6 +58,7 @@ async function homeView(t) {
       <h1>Todos los animales del planeta, especie a especie</h1>
       <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. Empezamos por los vertebrados: más de 70.000 especies.</p>
     </div>
+    <p class="hero-credit">Foto: <a href="https://unsplash.com/@hendrikprinsza?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Hendrik Prinsloo</a> / <a href="https://unsplash.com/?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
   </section>
   <section class="wrap groups">
     ${GROUPS.map(g => `
