@@ -35,3 +35,14 @@ veil.addEventListener('click', shut);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-open-drawer]')) open(); });
 drawer.addEventListener('click', e => { if (e.target.closest('.drawer-nav a')) shut(); });
+
+// Cabecera transparente en la portada
+const top = document.querySelector('.top');
+const setH = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px');
+new ResizeObserver(setH).observe(top);
+const isHome = () => !location.hash || location.hash === '#' || location.hash === '#/';
+const onScroll = () => top.classList.toggle('scrolled', scrollY > 30);
+const onRoute = () => { top.classList.toggle('clear', isHome()); onScroll(); setH(); };
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('hashchange', onRoute);
+onRoute();
