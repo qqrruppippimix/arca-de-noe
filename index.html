@@ -17,6 +17,9 @@
 <body>
   <header class="top">
     <div class="wrap top-in">
+      <button class="menu-btn" id="menu-btn" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Abrir información del proyecto">
+        <span></span><span></span><span></span>
+      </button>
       <a class="logo" href="#/" aria-label="Arca de Noé, inicio">
         <img src="img/emblema.webp" width="72" height="56" alt="">
         <span>Arca de Noé</span>
@@ -29,6 +32,42 @@
       </form>
     </div>
   </header>
+
+  <div class="drawer-veil" id="drawer-veil" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Sobre el proyecto" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <img src="img/logo.webp" width="56" height="54" alt="">
+      <div><b>Proyecto Arca de Noé</b><small>Divulgación sin ánimo de lucro</small></div>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#/">Inicio</a>
+      <a href="#/catalogo">Catálogo A–Z</a>
+      <a href="#/progreso">Progreso de las fichas</a>
+      <a href="#/creditos">Créditos y fuentes</a>
+    </nav>
+    <section>
+      <h3>¿Qué es?</h3>
+      <p>Un arca digital con todos los animales del planeta: una ficha por especie con fotos, mapa de distribución, estado de conservación y datos físicos.</p>
+    </section>
+    <section>
+      <h3>Cómo avanza</h3>
+      <ol class="drawer-steps">
+        <li class="on">Los cinco grupos de vertebrados</li>
+        <li>Un representante de cada orden</li>
+        <li>Familias, géneros y especies</li>
+        <li>Invertebrados</li>
+      </ol>
+    </section>
+    <section>
+      <h3>De dónde salen los datos</h3>
+      <p>Se consultan en vivo en fuentes científicas abiertas: iNaturalist, GBIF, la Lista Roja de la UICN, Wikipedia y Wikidata. Cada foto indica su autor y su licencia.</p>
+    </section>
+    <section>
+      <h3>Por qué</h3>
+      <p>La Tierra es mucho más que los humanos. Conocer a las especies con las que compartimos el planeta es el primer paso para cuidarlas.</p>
+    </section>
+  </aside>
 
   <main id="main"></main>
 
@@ -46,5 +85,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/menu.js"></script>
 </body>
 </html>
