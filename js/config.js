@@ -10,6 +10,13 @@ export const CONFIG = {
   allowNC: true,         // proyecto solo de divulgación: se admiten también fotos CC BY-NC y CC BY-NC-SA. Si algún día se monetiza, poner false
 };
 
+// Foto de la portada. Pon 'jirafas' para volver a la anterior.
+export const HERO = 'amanecer';
+export const HEROES = {
+  amanecer: { credit: '' },
+  jirafas: { credit: 'Foto: <a href="https://unsplash.com/@hendrikprinsza?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Hendrik Prinsloo</a> / <a href="https://unsplash.com/?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>' },
+};
+
 // Grupos de la portada. "id" es una pista para ir más rápido; si no coincide,
 // el taxón se busca por su nombre científico en iNaturalist.
 // "approx" es una cifra orientativa para la portada; dentro de cada grupo se muestra el recuento real.

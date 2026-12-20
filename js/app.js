@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX } from './config.js';
+import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js';
 import * as api from './api.js';
 import { cacheClear } from './cache.js';
 import {
@@ -63,12 +63,12 @@ async function route() {
 async function homeView(t) {
   document.title = 'Arca de Noé · Todos los animales del planeta';
   main.innerHTML = `
-  <section class="hero">
+  <section class="hero hero--${HERO}">
     <div class="wrap">
       <h1>Todos los animales del planeta, especie a especie</h1>
       <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas, organizadas como un gran catálogo.</p>
     </div>
-    <p class="hero-credit">Foto: <a href="https://unsplash.com/@hendrikprinsza?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Hendrik Prinsloo</a> / <a href="https://unsplash.com/?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
+    ${HEROES[HERO]?.credit ? `<p class="hero-credit">${HEROES[HERO].credit}</p>` : ''}
   </section>
   ${SECTIONS.map((sec, i) => `
   <section class="wrap groups-block ${i ? 'inv' : ''}">
