@@ -1,0 +1,16 @@
+{
+  "nombre": "Cochinilla de la humedad",
+  "cientifico": "Armadillidium vulgare",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Aunque vive en tierra firme, es un crustáceo, pariente de gambas y cangrejos. Se enrolla en una bola perfecta cuando se siente en peligro.",
+  "habitat": "Jardines, huertos y bosques, bajo piedras, troncos y hojarasca húmeda.",
+  "dieta": "Hojas muertas, madera en descomposición y otros restos vegetales.",
+  "medidas": "Hasta unos 18 mm",
+  "curiosidades": [
+    "Respira con unos órganos que necesitan humedad, por eso busca siempre lugares húmedos y oscuros.",
+    "La hembra lleva los huevos y las crías en una bolsa bajo el cuerpo, como un pequeño marsupio."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

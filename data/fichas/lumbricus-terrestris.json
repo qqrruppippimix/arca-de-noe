@@ -1,0 +1,16 @@
+{
+  "nombre": "Lombriz de tierra",
+  "cientifico": "Lumbricus terrestris",
+  "grupo": "anelidos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Gusano de cuerpo formado por anillos, que cava galerías profundas en el suelo. Es fundamental para la fertilidad de la tierra.",
+  "habitat": "Suelos húmedos de prados, huertos y bosques. Originaria de Europa, hoy está extendida por muchas partes del mundo.",
+  "dieta": "Hojas muertas y materia orgánica que arrastra al interior de su galería.",
+  "medidas": "Hasta unos 25–30 cm",
+  "curiosidades": [
+    "No tiene pulmones: respira a través de la piel, que debe mantenerse húmeda.",
+    "Charles Darwin le dedicó su último libro, publicado en 1881."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

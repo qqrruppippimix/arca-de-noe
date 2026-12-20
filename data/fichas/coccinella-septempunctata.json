@@ -1,0 +1,16 @@
+{
+  "nombre": "Mariquita de siete puntos",
+  "cientifico": "Coccinella septempunctata",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Pequeño escarabajo rojo con siete puntos negros, uno de los insectos más reconocibles. Es una gran aliada de huertos y jardines.",
+  "habitat": "Prados, jardines, huertos y bordes de caminos de casi toda Europa, Asia y el norte de África.",
+  "dieta": "Pulgones, tanto en su fase de larva como de adulta.",
+  "medidas": "5–8 mm",
+  "curiosidades": [
+    "Una sola larva puede comerse cientos de pulgones antes de convertirse en adulto.",
+    "Cuando se siente amenazada suelta por las patas un líquido amarillo de sabor desagradable."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

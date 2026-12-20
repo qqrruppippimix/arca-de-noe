@@ -1,0 +1,19 @@
+{
+  "nombre": "Mariposa isabelina",
+  "cientifico": "Actias isabellae",
+  "sinonimos": [
+    "Graellsia isabellae"
+  ],
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Una de las mariposas nocturnas más bellas de Europa: alas verdes casi translúcidas con nervios pardos y, en los machos, largas colas en las alas traseras. Vive sobre todo en España.",
+  "habitat": "Pinares de montaña de la península ibérica y de algunas zonas de los Alpes franceses.",
+  "dieta": "Las orugas comen acículas de pino. Los adultos no se alimentan: no tienen la boca desarrollada.",
+  "medidas": "Envergadura de 6–10 cm",
+  "curiosidades": [
+    "Fue descrita en 1849 por el naturalista español Mariano de la Paz Graells, que la dedicó a la reina Isabel II.",
+    "Vuela en primavera y el adulto solo vive unos días, el tiempo justo para reproducirse."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Escolopendra",
+  "cientifico": "Scolopendra cingulata",
+  "grupo": "miriapodos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Gran ciempiés del Mediterráneo, de cuerpo aplanado con bandas oscuras y un par de patas en cada segmento. Delante tiene un par de garras venenosas con las que caza.",
+  "habitat": "Zonas secas y pedregosas del sur de Europa y el norte de África; de día se esconde bajo piedras.",
+  "dieta": "Insectos, arañas, otros artrópodos y, a veces, pequeños vertebrados.",
+  "medidas": "Suele medir 10–15 cm",
+  "curiosidades": [
+    "Pese al nombre de ciempiés, tiene 21 pares de patas.",
+    "Es nocturna y muy rápida."
+  ],
+  "aviso": "Su mordedura es muy dolorosa. Si te muerde, lava la zona y consulta al médico si el dolor o la hinchazón aumentan.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

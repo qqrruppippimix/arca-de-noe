@@ -1,0 +1,17 @@
+{
+  "nombre": "Escorpión amarillo",
+  "cientifico": "Buthus occitanus",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Escorpión de color amarillo pálido, común en zonas secas de la península. Es nocturno y de día se esconde bajo piedras.",
+  "habitat": "Terrenos secos y pedregosos, con matorral, del sur de Europa y el norte de África.",
+  "dieta": "Insectos, arañas y otros pequeños artrópodos.",
+  "medidas": "Unos 6–8 cm",
+  "curiosidades": [
+    "Brilla con un color verde azulado bajo la luz ultravioleta, como todos los escorpiones.",
+    "Las hembras llevan a las crías sobre el lomo hasta su primera muda."
+  ],
+  "aviso": "Su picadura es muy dolorosa. En niños, personas mayores o alérgicas puede ser grave: ante una picadura, acude a un centro médico.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

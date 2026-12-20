@@ -1,0 +1,15 @@
+{
+  "nombre": "Pepino de mar",
+  "cientifico": "Holothuria tubulosa",
+  "grupo": "equinodermos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Equinodermo alargado y blando, pariente de estrellas y erizos, que se arrastra lentamente por el fondo.",
+  "habitat": "Fondos de arena, fango y praderas de posidonia del Mediterráneo y el Atlántico cercano.",
+  "dieta": "Traga arena y sedimento y aprovecha la materia orgánica que contienen.",
+  "curiosidades": [
+    "Al alimentarse remueve y limpia el sedimento del fondo marino.",
+    "Respira a través del ano, mediante unos órganos internos llamados árboles respiratorios."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,16 @@
+{
+  "nombre": "Estrella de mar común",
+  "cientifico": "Asterias rubens",
+  "grupo": "equinodermos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Estrella de cinco brazos, normalmente de color anaranjado. Se mueve gracias a cientos de pequeños pies tubulares bajo los brazos.",
+  "habitat": "Costas rocosas y fondos del Atlántico nororiental.",
+  "dieta": "Mejillones, almejas y otros bivalvos, caracoles y gusanos.",
+  "medidas": "Suele medir 10–30 cm",
+  "curiosidades": [
+    "Para comerse un mejillón separa sus valvas con los brazos y saca su propio estómago fuera del cuerpo para digerirlo.",
+    "Puede regenerar un brazo perdido."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

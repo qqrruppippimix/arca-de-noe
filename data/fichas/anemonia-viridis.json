@@ -1,0 +1,15 @@
+{
+  "nombre": "Ortiguilla de mar",
+  "cientifico": "Anemonia viridis",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Anémona de tentáculos largos de color verde con las puntas violetas, que nunca termina de recoger del todo. Es muy común en las rocas poco profundas.",
+  "habitat": "Rocas de poca profundidad del Mediterráneo y el Atlántico oriental.",
+  "dieta": "Pequeños peces y crustáceos; además, aprovecha el alimento que producen las algas microscópicas que viven en sus tejidos.",
+  "curiosidades": [
+    "Su color verde se debe a esas algas, que viven dentro de ella.",
+    "En Cádiz se comen rebozadas y fritas: son las famosas ortiguillas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

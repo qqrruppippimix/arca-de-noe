@@ -1,0 +1,15 @@
+{
+  "nombre": "Esponja de baño",
+  "cientifico": "Spongia officinalis",
+  "grupo": "esponjas",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Animal sin órganos ni tejidos verdaderos que vive fijo al fondo y filtra continuamente el agua a través de sus poros.",
+  "habitat": "Fondos rocosos del Mediterráneo.",
+  "dieta": "Bacterias y partículas diminutas que filtra del agua.",
+  "curiosidades": [
+    "Su esqueleto blando y flexible se ha usado como esponja de baño desde la Antigüedad.",
+    "Una esponja puede filtrar cada día muchas veces su propio volumen de agua."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,16 @@
+{
+  "nombre": "Garrapata común",
+  "cientifico": "Ixodes ricinus",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Ácaro que se alimenta de sangre. Espera subida en la vegetación con las patas delanteras extendidas para agarrarse a cualquier animal o persona que pase.",
+  "habitat": "Bosques húmedos, prados con hierba alta y matorrales, sobre todo en la mitad norte de la península.",
+  "dieta": "Sangre de mamíferos, aves y reptiles. Necesita una toma de sangre en cada fase de su vida: larva, ninfa y adulto.",
+  "curiosidades": [
+    "Puede pasar meses sin comer mientras espera a su próximo huésped.",
+    "Antes de alimentarse es diminuta; llena de sangre puede multiplicar varias veces su tamaño."
+  ],
+  "aviso": "Puede transmitir la enfermedad de Lyme. Si te pica, quítala con unas pinzas finas, sujetándola lo más cerca posible de la piel, y tira despacio y en línea recta. Si después aparece una mancha roja que se extiende, o fiebre, consulta al médico.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

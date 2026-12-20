@@ -13,29 +13,34 @@ export const CONFIG = {
 // Grupos de la portada. "id" es una pista para ir más rápido; si no coincide,
 // el taxón se busca por su nombre científico en iNaturalist.
 // "approx" es una cifra orientativa para la portada; dentro de cada grupo se muestra el recuento real.
+export const SECTIONS = [
+  { slug: 'vertebrados', name: 'Vertebrados', blurb: 'Animales con columna vertebral: unas 70.000 especies.' },
+  { slug: 'invertebrados', name: 'Invertebrados', blurb: 'Animales sin columna vertebral: más del 95 % de las especies conocidas.' },
+];
+
 export const GROUPS = [
   {
-    slug: 'mamiferos', name: 'Mamíferos', approx: 6500,
+    section: 'vertebrados', slug: 'mamiferos', name: 'Mamíferos', approx: 6500,
     blurb: 'Pelo, leche materna y sangre caliente: del murciélago abejorro a la ballena azul.',
     taxa: [{ name: 'Mammalia', id: 40151 }],
   },
   {
-    slug: 'aves', name: 'Aves', approx: 11000,
+    section: 'vertebrados', slug: 'aves', name: 'Aves', approx: 11000,
     blurb: 'Plumas, pico y huevos con cáscara: los dinosaurios que siguen volando.',
     taxa: [{ name: 'Aves', id: 3 }],
   },
   {
-    slug: 'reptiles', name: 'Reptiles', approx: 12000,
+    section: 'vertebrados', slug: 'reptiles', name: 'Reptiles', approx: 12000,
     blurb: 'Escamas y huevos que no necesitan agua: lagartos, serpientes, tortugas y cocodrilos.',
     taxa: [{ name: 'Reptilia', id: 26036 }],
   },
   {
-    slug: 'anfibios', name: 'Anfibios', approx: 8800,
+    section: 'vertebrados', slug: 'anfibios', name: 'Anfibios', approx: 8800,
     blurb: 'Entre dos mundos, el agua y la tierra: ranas, salamandras y cecilias.',
     taxa: [{ name: 'Amphibia', id: 20978 }],
   },
   {
-    slug: 'peces', name: 'Peces', approx: 36000,
+    section: 'vertebrados', slug: 'peces', name: 'Peces', approx: 36000,
     blurb: 'El grupo más numeroso: peces óseos, tiburones, rayas, quimeras, lampreas y mixinos.',
     taxa: [
       { name: 'Actinopterygii', id: 47178 },
@@ -46,5 +51,51 @@ export const GROUPS = [
       { name: 'Petromyzonti' },
       { name: 'Myxini' },
     ],
+  },
+  // ---------- Invertebrados ----------
+  {
+    section: 'invertebrados', slug: 'insectos', name: 'Insectos', approx: 1000000,
+    blurb: 'Seis patas y el cuerpo en tres partes: el grupo de animales más numeroso del planeta.',
+    taxa: [{ name: 'Insecta', id: 47158 }],
+  },
+  {
+    section: 'invertebrados', slug: 'aracnidos', name: 'Arácnidos', approx: 110000,
+    blurb: 'Ocho patas: arañas, escorpiones, ácaros, garrapatas y opiliones.',
+    taxa: [{ name: 'Arachnida', id: 47119 }],
+  },
+  {
+    section: 'invertebrados', slug: 'crustaceos', name: 'Crustáceos', approx: 70000,
+    blurb: 'Caparazón y antenas dobles: cangrejos, gambas, langostas, percebes y cochinillas.',
+    taxa: [{ name: 'Crustacea' }],
+  },
+  {
+    section: 'invertebrados', slug: 'miriapodos', name: 'Miriápodos', approx: 16000,
+    blurb: 'Cuerpos largos con muchísimas patas: ciempiés y milpiés.',
+    taxa: [{ name: 'Myriapoda' }],
+  },
+  {
+    section: 'invertebrados', slug: 'moluscos', name: 'Moluscos', approx: 85000,
+    blurb: 'Cuerpo blando, casi siempre con concha: caracoles, almejas, pulpos y calamares.',
+    taxa: [{ name: 'Mollusca', id: 47115 }],
+  },
+  {
+    section: 'invertebrados', slug: 'cnidarios', name: 'Cnidarios', approx: 11000,
+    blurb: 'Células urticantes para cazar: medusas, anémonas y corales.',
+    taxa: [{ name: 'Cnidaria' }],
+  },
+  {
+    section: 'invertebrados', slug: 'equinodermos', name: 'Equinodermos', approx: 7000,
+    blurb: 'Simetría en cinco partes y pies tubulares: estrellas, erizos y pepinos de mar.',
+    taxa: [{ name: 'Echinodermata' }],
+  },
+  {
+    section: 'invertebrados', slug: 'anelidos', name: 'Anélidos', approx: 22000,
+    blurb: 'Gusanos de cuerpo dividido en anillos: lombrices, sanguijuelas y gusanos marinos.',
+    taxa: [{ name: 'Annelida' }],
+  },
+  {
+    section: 'invertebrados', slug: 'esponjas', name: 'Esponjas', approx: 9000,
+    blurb: 'Los animales más sencillos: sin órganos, filtran el agua para alimentarse.',
+    taxa: [{ name: 'Porifera' }],
   },
 ];

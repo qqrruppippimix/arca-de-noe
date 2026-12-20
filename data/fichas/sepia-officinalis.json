@@ -1,0 +1,16 @@
+{
+  "nombre": "Sepia común",
+  "cientifico": "Sepia officinalis",
+  "grupo": "moluscos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Pariente de pulpos y calamares, con ocho brazos y dos tentáculos largos. Por dentro tiene una concha ligera y porosa, el hueso de sepia, que le sirve para flotar.",
+  "habitat": "Fondos de arena y praderas marinas del Atlántico oriental y el Mediterráneo.",
+  "dieta": "Gambas, cangrejos y pequeños peces que caza disparando sus tentáculos.",
+  "medidas": "Manto de hasta unos 45 cm",
+  "curiosidades": [
+    "Sus pupilas tienen forma de W.",
+    "Su tinta dio nombre al color sepia, que se usaba antiguamente para escribir y dibujar."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

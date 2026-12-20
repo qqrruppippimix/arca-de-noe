@@ -1,0 +1,16 @@
+{
+  "nombre": "Pulpo común",
+  "cientifico": "Octopus vulgaris",
+  "grupo": "moluscos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Molusco sin concha, con ocho brazos llenos de ventosas y una gran inteligencia: resuelve problemas, abre recipientes y reconoce lugares. Cambia de color y de textura en un instante para camuflarse.",
+  "habitat": "Fondos rocosos del Mediterráneo y el Atlántico, donde se refugia en grietas y huecos.",
+  "dieta": "Cangrejos, almejas, mejillones y otros moluscos, y pequeños peces.",
+  "medidas": "Normalmente hasta 1 m con los brazos",
+  "curiosidades": [
+    "Tiene tres corazones y la sangre azul.",
+    "La hembra cuida los huevos sin apenas comer durante semanas y muere poco después de que nazcan las crías."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Medusa luminiscente",
+  "cientifico": "Pelagia noctiluca",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Medusa de color rosado o violeta, muy común en el Mediterráneo. Su nombre se debe a que emite luz cuando se la toca o el agua se agita.",
+  "habitat": "Mar abierto del Mediterráneo y del Atlántico; a veces llega a las playas en grandes cantidades.",
+  "dieta": "Plancton, larvas de peces y otras pequeñas medusas.",
+  "medidas": "Campana de hasta unos 10 cm",
+  "curiosidades": [
+    "Su luz se produce por una reacción química, igual que la de las luciérnagas.",
+    "También tiene células urticantes en la campana, no solo en los tentáculos."
+  ],
+  "aviso": "Su picadura es dolorosa. Si te pica, lava con agua de mar, no con agua dulce, no frotes la zona y acude al socorrista o al médico si la reacción es fuerte.",
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

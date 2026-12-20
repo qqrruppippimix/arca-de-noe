@@ -126,6 +126,10 @@ export async function countSpecies(id) {
 }
 
 let vertebrataPromise;
+// El buscador abarca todo el reino animal (Animalia, id 1 en iNaturalist).
+export function animaliaId() {
+  return Promise.resolve(1);
+}
 export function vertebrataId() {
   // Para limitar el buscador a vertebrados. Si no se encuentra, busca en todo Animalia (id 1).
   vertebrataPromise ||= resolveTaxon('Vertebrata').then(t => t?.id ?? 1).catch(() => 1);
@@ -133,12 +137,12 @@ export function vertebrataId() {
 }
 
 export async function autocomplete(q) {
-  const taxon_id = await vertebrataId();
+  const taxon_id = await animaliaId();
   return inat('/taxa/autocomplete', { q, taxon_id, per_page: 8, is_active: true });
 }
 
 export async function searchTaxa(q, page = 1) {
-  const taxon_id = await vertebrataId();
+  const taxon_id = await animaliaId();
   return inat('/taxa', { q, taxon_id, is_active: true, per_page: CONFIG.pageSize, page });
 }
 

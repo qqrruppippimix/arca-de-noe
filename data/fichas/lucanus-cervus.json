@@ -1,0 +1,16 @@
+{
+  "nombre": "Ciervo volante",
+  "cientifico": "Lucanus cervus",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "El mayor escarabajo de Europa. Los machos tienen unas mandíbulas enormes que recuerdan a la cornamenta de un ciervo y que usan para pelear entre ellos.",
+  "habitat": "Bosques maduros y viejos de robles, encinas y castaños, sobre todo en la mitad norte de la península.",
+  "dieta": "Las larvas se alimentan durante varios años de madera muerta en descomposición; los adultos apenas comen, solo savia y jugos de frutos maduros.",
+  "medidas": "Machos de hasta unos 8 cm, mandíbulas incluidas",
+  "curiosidades": [
+    "Casi toda su vida transcurre como larva bajo tierra o dentro de la madera; el adulto vive solo unas semanas en verano.",
+    "Depende de los árboles viejos y de la madera muerta, por eso retirar los tocones del bosque le perjudica."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

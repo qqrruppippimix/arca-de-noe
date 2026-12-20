@@ -1,0 +1,15 @@
+{
+  "nombre": "Coral rojo",
+  "cientifico": "Corallium rubrum",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Coral del Mediterráneo con un esqueleto rojo intenso del que salen pequeños pólipos blancos con ocho tentáculos. Crece en colonias ramificadas.",
+  "habitat": "Cuevas, grietas y paredes rocosas en sombra del Mediterráneo.",
+  "dieta": "Plancton y partículas orgánicas que atrapan sus pólipos.",
+  "curiosidades": [
+    "Crece muy despacio, apenas unos milímetros al año.",
+    "Se ha usado en joyería desde la Antigüedad, y su explotación ha hecho muy escasas las colonias grandes."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

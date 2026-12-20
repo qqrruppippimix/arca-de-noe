@@ -1,0 +1,16 @@
+{
+  "nombre": "Bogavante europeo",
+  "cientifico": "Homarus gammarus",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Gran crustáceo marino de color azul oscuro, con dos pinzas muy potentes. Vive escondido en grietas de fondos rocosos y sale de noche a buscar comida.",
+  "habitat": "Fondos rocosos del Atlántico nororiental, el Mediterráneo y el mar Negro.",
+  "dieta": "Cangrejos, moluscos, gusanos, erizos y pequeños peces.",
+  "medidas": "Suele medir 25–50 cm",
+  "curiosidades": [
+    "Sus dos pinzas son distintas: una, más gruesa, sirve para triturar y la otra, más fina, para cortar.",
+    "Se vuelve rojo al cocinarse porque el calor libera un pigmento rojo que en vida está unido a proteínas que le dan el tono azulado."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

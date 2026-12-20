@@ -1,0 +1,16 @@
+{
+  "nombre": "Milpiés de patas blancas",
+  "cientifico": "Tachypodoiulus niger",
+  "grupo": "miriapodos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Milpiés negro y brillante, con las patas blancas. Como todos los milpiés, tiene dos pares de patas en casi cada segmento del cuerpo.",
+  "habitat": "Bosques, setos y jardines de Europa occidental, entre la hojarasca y bajo los troncos.",
+  "dieta": "Restos vegetales en descomposición, algas y musgos.",
+  "medidas": "Hasta unos 5 cm",
+  "curiosidades": [
+    "Cuando se siente amenazado se enrosca en espiral para proteger las patas.",
+    "De noche trepa por troncos y paredes, algo poco habitual en los milpiés."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

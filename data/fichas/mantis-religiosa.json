@@ -1,0 +1,16 @@
+{
+  "nombre": "Mantis religiosa",
+  "cientifico": "Mantis religiosa",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Insecto cazador con las patas delanteras en forma de garra, que sujeta plegadas como si rezara. Puede girar la cabeza para mirar a su alrededor, algo raro entre los insectos.",
+  "habitat": "Prados, matorrales y zonas con hierba alta de Europa, Asia y África.",
+  "dieta": "Insectos que atrapa al acecho: saltamontes, moscas, mariposas y otros.",
+  "medidas": "4–8 cm; las hembras son más grandes",
+  "curiosidades": [
+    "A veces la hembra se come al macho durante o después del apareamiento, aunque no ocurre siempre.",
+    "Pone los huevos dentro de una espuma que se endurece y forma una cápsula protectora llamada ooteca."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

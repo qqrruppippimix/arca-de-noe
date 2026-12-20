@@ -1,0 +1,15 @@
+{
+  "nombre": "Erizo de mar común",
+  "cientifico": "Paracentrotus lividus",
+  "grupo": "equinodermos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Erizo de púas violetas, pardas o verdosas, muy común en las rocas de poca profundidad. Se mueve despacio gracias a cientos de pies tubulares.",
+  "habitat": "Rocas y praderas marinas poco profundas del Mediterráneo y el Atlántico oriental.",
+  "dieta": "Algas y hojas de posidonia que raspa con su boca.",
+  "curiosidades": [
+    "Su boca tiene cinco dientes y forma una estructura llamada linterna de Aristóteles.",
+    "Sus gónadas, de color anaranjado, se consideran un manjar en muchas zonas costeras."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

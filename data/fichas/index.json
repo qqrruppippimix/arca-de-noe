@@ -241,5 +241,256 @@
   "lote": "Fauna ibérica emblemática",
   "estado": "borrador",
   "archivo": "thunnus-thynnus"
+ },
+ {
+  "nombre": "Abeja melífera",
+  "cientifico": "Apis mellifera",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "apis-mellifera"
+ },
+ {
+  "nombre": "Ciervo volante",
+  "cientifico": "Lucanus cervus",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "lucanus-cervus"
+ },
+ {
+  "nombre": "Mariposa isabelina",
+  "cientifico": "Actias isabellae",
+  "sinonimos": [
+   "Graellsia isabellae"
+  ],
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "actias-isabellae"
+ },
+ {
+  "nombre": "Mariquita de siete puntos",
+  "cientifico": "Coccinella septempunctata",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "coccinella-septempunctata"
+ },
+ {
+  "nombre": "Mantis religiosa",
+  "cientifico": "Mantis religiosa",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "mantis-religiosa"
+ },
+ {
+  "nombre": "Mariposa monarca",
+  "cientifico": "Danaus plexippus",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "danaus-plexippus"
+ },
+ {
+  "nombre": "Tarántula europea",
+  "cientifico": "Lycosa tarantula",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "lycosa-tarantula"
+ },
+ {
+  "nombre": "Araña tigre",
+  "cientifico": "Argiope bruennichi",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "argiope-bruennichi"
+ },
+ {
+  "nombre": "Escorpión amarillo",
+  "cientifico": "Buthus occitanus",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "buthus-occitanus"
+ },
+ {
+  "nombre": "Garrapata común",
+  "cientifico": "Ixodes ricinus",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "ixodes-ricinus"
+ },
+ {
+  "nombre": "Bogavante europeo",
+  "cientifico": "Homarus gammarus",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "homarus-gammarus"
+ },
+ {
+  "nombre": "Kril antártico",
+  "cientifico": "Euphausia superba",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "euphausia-superba"
+ },
+ {
+  "nombre": "Cangrejo ermitaño común",
+  "cientifico": "Pagurus bernhardus",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "pagurus-bernhardus"
+ },
+ {
+  "nombre": "Cochinilla de la humedad",
+  "cientifico": "Armadillidium vulgare",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "armadillidium-vulgare"
+ },
+ {
+  "nombre": "Escolopendra",
+  "cientifico": "Scolopendra cingulata",
+  "grupo": "miriapodos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "scolopendra-cingulata"
+ },
+ {
+  "nombre": "Milpiés de patas blancas",
+  "cientifico": "Tachypodoiulus niger",
+  "grupo": "miriapodos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "tachypodoiulus-niger"
+ },
+ {
+  "nombre": "Pulpo común",
+  "cientifico": "Octopus vulgaris",
+  "grupo": "moluscos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "octopus-vulgaris"
+ },
+ {
+  "nombre": "Sepia común",
+  "cientifico": "Sepia officinalis",
+  "grupo": "moluscos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "sepia-officinalis"
+ },
+ {
+  "nombre": "Calamar gigante",
+  "cientifico": "Architeuthis dux",
+  "grupo": "moluscos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "architeuthis-dux"
+ },
+ {
+  "nombre": "Nacra",
+  "cientifico": "Pinna nobilis",
+  "grupo": "moluscos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "pinna-nobilis"
+ },
+ {
+  "nombre": "Caracol común",
+  "cientifico": "Cornu aspersum",
+  "grupo": "moluscos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "cornu-aspersum"
+ },
+ {
+  "nombre": "Carabela portuguesa",
+  "cientifico": "Physalia physalis",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "physalia-physalis"
+ },
+ {
+  "nombre": "Medusa luminiscente",
+  "cientifico": "Pelagia noctiluca",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "pelagia-noctiluca"
+ },
+ {
+  "nombre": "Ortiguilla de mar",
+  "cientifico": "Anemonia viridis",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "anemonia-viridis"
+ },
+ {
+  "nombre": "Coral rojo",
+  "cientifico": "Corallium rubrum",
+  "grupo": "cnidarios",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "corallium-rubrum"
+ },
+ {
+  "nombre": "Erizo de mar común",
+  "cientifico": "Paracentrotus lividus",
+  "grupo": "equinodermos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "paracentrotus-lividus"
+ },
+ {
+  "nombre": "Estrella de mar común",
+  "cientifico": "Asterias rubens",
+  "grupo": "equinodermos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "asterias-rubens"
+ },
+ {
+  "nombre": "Pepino de mar",
+  "cientifico": "Holothuria tubulosa",
+  "grupo": "equinodermos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "holothuria-tubulosa"
+ },
+ {
+  "nombre": "Lombriz de tierra",
+  "cientifico": "Lumbricus terrestris",
+  "grupo": "anelidos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "lumbricus-terrestris"
+ },
+ {
+  "nombre": "Sanguijuela medicinal",
+  "cientifico": "Hirudo medicinalis",
+  "grupo": "anelidos",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "hirudo-medicinalis"
+ },
+ {
+  "nombre": "Esponja de baño",
+  "cientifico": "Spongia officinalis",
+  "grupo": "esponjas",
+  "lote": "Invertebrados esenciales",
+  "estado": "borrador",
+  "archivo": "spongia-officinalis"
  }
 ]

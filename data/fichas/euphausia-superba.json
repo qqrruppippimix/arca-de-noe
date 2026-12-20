@@ -1,0 +1,16 @@
+{
+  "nombre": "Kril antártico",
+  "cientifico": "Euphausia superba",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Pequeño crustáceo parecido a una gamba que forma enjambres tan densos que pueden teñir el mar. Es la base de la cadena alimentaria del océano Austral.",
+  "habitat": "Aguas frías del océano que rodea la Antártida.",
+  "dieta": "Fitoplancton y algas microscópicas que crecen bajo el hielo.",
+  "medidas": "Hasta unos 6 cm",
+  "curiosidades": [
+    "Ballenas, pingüinos, focas y muchas aves marinas dependen directa o indirectamente de él.",
+    "Tiene órganos luminosos que producen luz propia."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

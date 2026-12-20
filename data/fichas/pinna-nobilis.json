@@ -1,0 +1,16 @@
+{
+  "nombre": "Nacra",
+  "cientifico": "Pinna nobilis",
+  "grupo": "moluscos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "El mayor bivalvo del Mediterráneo, con una concha en forma de abanico que se clava vertical en el fondo. Solo vive en este mar.",
+  "habitat": "Praderas de posidonia y fondos de arena del Mediterráneo.",
+  "dieta": "Filtra del agua plancton y partículas orgánicas.",
+  "medidas": "Hasta unos 120 cm",
+  "curiosidades": [
+    "Se sujeta al fondo con unos filamentos que en la Antigüedad se tejían para hacer la llamada seda marina.",
+    "Desde 2016 un parásito ha causado una mortandad masiva en casi todo el Mediterráneo."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

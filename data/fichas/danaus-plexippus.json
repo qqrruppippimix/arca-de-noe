@@ -1,0 +1,16 @@
+{
+  "nombre": "Mariposa monarca",
+  "cientifico": "Danaus plexippus",
+  "grupo": "insectos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Gran mariposa naranja con nervios negros, famosa por su migración en Norteamérica: millones de ejemplares viajan miles de kilómetros hasta los bosques de montaña de México.",
+  "habitat": "América, con poblaciones establecidas en otras zonas, también en el sur de España y en Canarias.",
+  "dieta": "Las orugas comen plantas del género Asclepias; los adultos, néctar de flores.",
+  "medidas": "Envergadura de unos 9–10 cm",
+  "curiosidades": [
+    "Ningún ejemplar hace el viaje de ida y vuelta completo: la migración se reparte entre varias generaciones.",
+    "Las orugas acumulan las sustancias tóxicas de su planta, y eso las hace desagradables para sus depredadores."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -197,3 +197,13 @@ img { display: block; max-width: 100%; }
 .plist { columns: 2 260px; padding-left: 1.2em; }
 .plist li { margin: 4px 0; break-inside: avoid; }
 .plist i { color: var(--soft); }
+
+/* ---- Bloque de invertebrados en la portada ---- */
+.groups-block.inv { padding-top: 48px; }
+.sec-title { font-size: clamp(28px, 4vw, 40px); margin-bottom: 4px; }
+.sec-blurb { color: var(--soft); margin: 0 0 18px; font-size: 18px; }
+.groups.small { margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.groups.small .group { box-shadow: none; border: 1px solid var(--line); }
+.groups.small .group .ph { aspect-ratio: 4 / 3; }
+.groups.small .gtxt h2 { font-size: 21px; }
+.groups.small .gtxt p { font-size: 15px; }

@@ -1,0 +1,16 @@
+{
+  "nombre": "Sanguijuela medicinal",
+  "cientifico": "Hirudo medicinalis",
+  "grupo": "anelidos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Gusano de agua dulce que se alimenta de sangre. Se usó durante siglos en medicina para hacer sangrías.",
+  "habitat": "Charcas, lagunas y arroyos tranquilos con vegetación de Europa.",
+  "dieta": "Sangre de mamíferos, anfibios y peces.",
+  "medidas": "Hasta unos 10–15 cm estirada",
+  "curiosidades": [
+    "Su saliva contiene hirudina, una sustancia que impide que la sangre se coagule.",
+    "Hoy se sigue usando en algunos hospitales para ayudar a recuperar la circulación tras ciertas cirugías reconstructivas."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

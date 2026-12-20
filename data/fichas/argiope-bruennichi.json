@@ -1,0 +1,16 @@
+{
+  "nombre": "Araña tigre",
+  "cientifico": "Argiope bruennichi",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Araña de abdomen con rayas amarillas, negras y blancas, como las de una avispa. Teje grandes telas circulares en la hierba con un dibujo en zigzag en el centro.",
+  "habitat": "Prados, campos y bordes de caminos con hierba alta de Europa y Asia.",
+  "dieta": "Saltamontes, moscas, abejas y otros insectos que caen en su tela.",
+  "medidas": "Hembras de unos 1,5 cm",
+  "curiosidades": [
+    "Los machos son mucho más pequeños que las hembras.",
+    "Guarda los huevos en un capullo de seda con forma de jarrón que cuelga entre la hierba."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

@@ -1,0 +1,16 @@
+{
+  "nombre": "Tarántula europea",
+  "cientifico": "Lycosa tarantula",
+  "grupo": "aracnidos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Gran araña lobo del Mediterráneo, de abdomen pardo con bandas y la parte inferior negra y naranja. No teje telas para cazar: vive en una madriguera vertical que excava en el suelo.",
+  "habitat": "Terrenos secos y abiertos del sur de Europa, con suelo blando donde excavar.",
+  "dieta": "Insectos y otros artrópodos que pasan junto a la entrada de su madriguera.",
+  "medidas": "Cuerpo de hasta unos 3 cm",
+  "curiosidades": [
+    "La hembra lleva a sus crías encima del abdomen durante sus primeros días.",
+    "Su picadura es dolorosa pero no es peligrosa. Su nombre viene de la ciudad italiana de Tarento, donde nació la leyenda de que había que bailar la tarantela para curar su mordedura."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

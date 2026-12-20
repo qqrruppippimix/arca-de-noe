@@ -1,0 +1,15 @@
+{
+  "nombre": "Cangrejo ermitaño común",
+  "cientifico": "Pagurus bernhardus",
+  "grupo": "crustaceos",
+  "lote": "Invertebrados esenciales",
+  "descripcion": "Crustáceo de abdomen blando que se protege dentro de conchas vacías de caracoles marinos y las cambia por otras más grandes a medida que crece.",
+  "habitat": "Costas rocosas y fondos arenosos del Atlántico nororiental.",
+  "dieta": "Omnívoro y carroñero: restos de animales, pequeños invertebrados y algas.",
+  "curiosidades": [
+    "A veces lleva anémonas sobre su concha: le protegen con sus tentáculos urticantes y, a cambio, aprovechan los restos de su comida.",
+    "Cuando aparece una concha mejor, puede haber peleas entre ermitaños por quedarse con ella."
+  ],
+  "revisado": "2026-12-20",
+  "estado": "borrador"
+}

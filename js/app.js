@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS } from './config.js';
+import { CONFIG, GROUPS, SECTIONS } from './config.js';
 import * as api from './api.js';
 import { cacheClear } from './cache.js';
 import {
@@ -64,12 +64,15 @@ async function homeView(t) {
   <section class="hero">
     <div class="wrap">
       <h1>Todos los animales del planeta, especie a especie</h1>
-      <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. Empezamos por los vertebrados: más de 70.000 especies.</p>
+      <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas, organizadas como un gran catálogo.</p>
     </div>
     <p class="hero-credit">Foto: <a href="https://unsplash.com/@hendrikprinsza?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Hendrik Prinsloo</a> / <a href="https://unsplash.com/?utm_source=arca_de_noe&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
   </section>
-  <section class="wrap groups">
-    ${GROUPS.map(g => `
+  ${SECTIONS.map((sec, i) => `
+  <section class="wrap groups-block ${i ? 'inv' : ''}">
+    ${i ? `<h2 class="sec-title">${esc(sec.name)}</h2><p class="sec-blurb">${esc(sec.blurb)}</p>` : ''}
+    <div class="groups ${i ? 'small' : ''}">
+    ${GROUPS.filter(g => g.section === sec.slug).map(g => `
       <a class="group" href="#/grupo/${g.slug}" id="g-${g.slug}">
         <figure class="ph"><span class="sk"></span></figure>
         <div class="gtxt">
@@ -78,23 +81,27 @@ async function homeView(t) {
           <span class="count">≈ ${num(g.approx)} especies</span>
         </div>
       </a>`).join('')}
-  </section>
+    </div>
+  </section>`).join('')}
   <section class="wrap roadmap">
     <h2>La ruta del Arca</h2>
     <ol class="steps">
       <li class="on"><b>Vertebrados</b><span>Mamíferos, aves, reptiles, anfibios y peces</span></li>
-      <li><b>Artrópodos</b><span>Insectos, arácnidos, crustáceos y miriápodos</span></li>
-      <li><b>Moluscos</b><span>Caracoles, almejas, pulpos y calamares</span></li>
-      <li><b>Resto de invertebrados</b><span>Cnidarios, gusanos, equinodermos, esponjas…</span></li>
+      <li class="on"><b>Artrópodos</b><span>Insectos, arácnidos, crustáceos y miriápodos</span></li>
+      <li class="on"><b>Moluscos</b><span>Caracoles, almejas, pulpos y calamares</span></li>
+      <li class="on"><b>Resto de invertebrados</b><span>Cnidarios, equinodermos, anélidos, esponjas…</span></li>
     </ol>
     <p class="progress-link"><a href="#/progreso"><b>${num(new Set(FICHAS.values()).size)}</b> especies ya tienen ficha propia del Arca · ver el progreso</a></p>
   </section>`;
 
+  // Foto de cada grupo: primero por id (una sola petición); si el id no coincide, por nombre.
   const first = GROUPS.map(g => g.taxa[0]);
-  const taxa = await api.getTaxa(first.map(x => x.id)).catch(() => []);
+  const taxa = await api.getTaxa(first.filter(x => x.id).map(x => x.id)).catch(() => []);
   if (!alive(t)) return;
-  GROUPS.forEach((g, i) => {
-    const tx = taxa.find(x => x.id === first[i].id);
+  GROUPS.forEach(async (g, i) => {
+    let tx = taxa.find(x => x.id === first[i].id && x.name === first[i].name);
+    if (!tx) tx = await api.resolveTaxon(first[i].name).catch(() => null);
+    if (!alive(t)) return;
     setPhoto($(`#g-${g.slug} .ph`), bestPhoto(tx), g.name);
   });
 }
