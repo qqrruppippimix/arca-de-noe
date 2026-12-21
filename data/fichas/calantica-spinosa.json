@@ -1,0 +1,17 @@
+{
+  "nombre": "Percebe espinoso",
+  "cientifico": "Calantica spinosa",
+  "grupo": "crustaceos",
+  "orden": "Calanticomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Percebe pequeño de pedúnculo corto y placas con espinas. Representa a los calanticomorfos.",
+  "habitat": "Rocas de la zona de mareas de Nueva Zelanda.",
+  "dieta": "Plancton que atrapa con sus patas plumosas.",
+  "medidas": "Unos 2–3 cm",
+  "curiosidades": [
+    "Sus placas están cubiertas de pequeñas espinas.",
+    "Como todos los percebes, vive pegado a la roca toda su vida adulta."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

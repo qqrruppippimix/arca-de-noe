@@ -1,0 +1,17 @@
+{
+  "nombre": "Lofogástrido rojo",
+  "cientifico": "Gnathophausia zoea",
+  "grupo": "crustaceos",
+  "orden": "Lophogastrida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo de profundidad de color rojo intenso, parecido a una gamba robusta. Representa a los lofogástridos.",
+  "habitat": "Aguas profundas del océano, frente a California y en otros mares.",
+  "dieta": "Pequeños animales del plancton y restos que caen de la superficie.",
+  "medidas": "Varios centímetros de largo",
+  "curiosidades": [
+    "El color rojo lo vuelve invisible en las profundidades, donde la luz roja no llega.",
+    "Algunos de su grupo lanzan una nube luminosa para despistar a sus depredadores."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

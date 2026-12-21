@@ -1,0 +1,17 @@
+{
+  "nombre": "Bellota asimétrica",
+  "cientifico": "Verruca stroemia",
+  "grupo": "crustaceos",
+  "orden": "Verrucomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Bellota de mar pequeña y torcida, con la concha asimétrica. Representa a los verrucomorfos.",
+  "habitat": "Rocas y conchas del Atlántico nororiental y el Mediterráneo, por debajo de la marea baja.",
+  "dieta": "Plancton que filtra con sus patas plumosas.",
+  "medidas": "Menos de 1 cm",
+  "curiosidades": [
+    "Su 'tapa' se abre hacia un lado, como una bisagra, en lugar de por el centro.",
+    "Suele crecer sobre piedras, conchas y otros animales del fondo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

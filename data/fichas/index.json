@@ -2605,5 +2605,113 @@
   "lote": "Crustáceos del mundo · un representante por orden",
   "estado": "borrador",
   "archivo": "iphinoe-canariensis"
+ },
+ {
+  "nombre": "Lofogástrido rojo",
+  "cientifico": "Gnathophausia zoea",
+  "grupo": "crustaceos",
+  "orden": "Lophogastrida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "gnathophausia-zoea"
+ },
+ {
+  "nombre": "Camarón de montaña de Tasmania",
+  "cientifico": "Anaspides tasmaniae",
+  "grupo": "crustaceos",
+  "orden": "Anaspidacea",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "anaspides-tasmaniae"
+ },
+ {
+  "nombre": "Nebalia",
+  "cientifico": "Nebalia bipes",
+  "grupo": "crustaceos",
+  "orden": "Leptostraca",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "nebalia-bipes"
+ },
+ {
+  "nombre": "Percebe espinoso",
+  "cientifico": "Calantica spinosa",
+  "grupo": "crustaceos",
+  "orden": "Calanticomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "calantica-spinosa"
+ },
+ {
+  "nombre": "Bellota asimétrica",
+  "cientifico": "Verruca stroemia",
+  "grupo": "crustaceos",
+  "orden": "Verrucomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "verruca-stroemia"
+ },
+ {
+  "nombre": "Percebe peludo",
+  "cientifico": "Ibla quadrivalvis",
+  "grupo": "crustaceos",
+  "orden": "Iblomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "ibla-quadrivalvis"
+ },
+ {
+  "nombre": "Monstrila",
+  "cientifico": "Monstrilla grandis",
+  "grupo": "crustaceos",
+  "orden": "Monstrilloida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "monstrilla-grandis"
+ },
+ {
+  "nombre": "Luciérnaga de mar",
+  "cientifico": "Vargula hilgendorfii",
+  "grupo": "crustaceos",
+  "orden": "Myodocopida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "vargula-hilgendorfii"
+ },
+ {
+  "nombre": "Camarón almeja liso",
+  "cientifico": "Lynceus brachyurus",
+  "grupo": "crustaceos",
+  "orden": "Laevicaudata",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "lynceus-brachyurus"
+ },
+ {
+  "nombre": "Camarón almeja tropical",
+  "cientifico": "Cyclestheria hislopi",
+  "grupo": "crustaceos",
+  "orden": "Cyclestherida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cyclestheria-hislopi"
+ },
+ {
+  "nombre": "Leptodora",
+  "cientifico": "Leptodora kindtii",
+  "grupo": "crustaceos",
+  "orden": "Haplopoda",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "leptodora-kindtii"
+ },
+ {
+  "nombre": "Remípedo de Tulum",
+  "cientifico": "Xibalbanus tulumensis",
+  "grupo": "crustaceos",
+  "orden": "Nectiopoda",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "xibalbanus-tulumensis"
  }
 ]

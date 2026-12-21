@@ -1,0 +1,17 @@
+{
+  "nombre": "Nebalia",
+  "cientifico": "Nebalia bipes",
+  "grupo": "crustaceos",
+  "orden": "Leptostraca",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo pequeño con un caparazón de dos valvas que le cubre el cuerpo y unos ojos rojos con pedúnculo. Representa a los leptostráceos.",
+  "habitat": "Bajo piedras y entre algas en descomposición de las costas del Atlántico norte.",
+  "dieta": "Restos orgánicos y partículas que filtra del agua.",
+  "medidas": "Alrededor de 1 cm de largo",
+  "curiosidades": [
+    "Se considera uno de los crustáceos más primitivos de su gran grupo, el de cangrejos y gambas.",
+    "Aguanta en aguas muy pobres en oxígeno, entre algas podridas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

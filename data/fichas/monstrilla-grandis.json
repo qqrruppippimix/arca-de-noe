@@ -1,0 +1,17 @@
+{
+  "nombre": "Monstrila",
+  "cientifico": "Monstrilla grandis",
+  "grupo": "crustaceos",
+  "orden": "Monstrilloida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Copépodo diminuto y alargado que de adulto ni siquiera tiene boca. Representa a los monstriloides.",
+  "habitat": "Aguas costeras del Atlántico nororiental.",
+  "dieta": "De adulto no come; de larva vive como parásito dentro de gusanos marinos y moluscos.",
+  "medidas": "Unos pocos milímetros",
+  "curiosidades": [
+    "Sus larvas se desarrollan dentro de otros animales y salen ya convertidas en adultos.",
+    "Los adultos viven poco tiempo: solo nadan para reproducirse."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

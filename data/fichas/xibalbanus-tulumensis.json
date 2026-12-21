@@ -1,0 +1,17 @@
+{
+  "nombre": "Remípedo de Tulum",
+  "cientifico": "Xibalbanus tulumensis",
+  "grupo": "crustaceos",
+  "orden": "Nectiopoda",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo ciego y blanco, con muchísimas patas iguales, que nada boca arriba. Representa a los remípedos.",
+  "habitat": "Cuevas inundadas y cenotes de la península de Yucatán, en México.",
+  "dieta": "Otros crustáceos de las cuevas, a los que inyecta veneno.",
+  "medidas": "Unos 3–4 cm de largo",
+  "curiosidades": [
+    "Fue el primer crustáceo del que se demostró que es venenoso.",
+    "Su nombre viene de Xibalbá, el inframundo de la mitología maya."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

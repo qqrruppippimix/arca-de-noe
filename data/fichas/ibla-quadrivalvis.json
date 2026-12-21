@@ -1,0 +1,17 @@
+{
+  "nombre": "Percebe peludo",
+  "cientifico": "Ibla quadrivalvis",
+  "grupo": "crustaceos",
+  "orden": "Iblomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Percebe pequeño con el pedúnculo cubierto de pelillos. Representa a los iblomorfos.",
+  "habitat": "Rocas de la costa del sur de Australia.",
+  "dieta": "Plancton que filtra del agua.",
+  "medidas": "Unos 2–3 cm",
+  "curiosidades": [
+    "En este grupo Darwin descubrió 'machos enanos' que viven dentro de las hembras.",
+    "Su pedúnculo peludo lo distingue de otros percebes."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

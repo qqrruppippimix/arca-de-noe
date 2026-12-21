@@ -1,0 +1,17 @@
+{
+  "nombre": "Camarón de montaña de Tasmania",
+  "cientifico": "Anaspides tasmaniae",
+  "grupo": "crustaceos",
+  "orden": "Anaspidacea",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo alargado y sin caparazón, de aspecto muy primitivo. Representa a los anaspidáceos.",
+  "habitat": "Arroyos, lagos y charcas frías de las montañas de Tasmania.",
+  "dieta": "Algas, restos vegetales y pequeños animales.",
+  "medidas": "Unos 5 cm de largo",
+  "curiosidades": [
+    "Se parece mucho a crustáceos fósiles de hace más de 200 millones de años.",
+    "Su grupo solo vive en Australia, Tasmania, Nueva Zelanda y Sudamérica."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Luciérnaga de mar",
+  "cientifico": "Vargula hilgendorfii",
+  "grupo": "crustaceos",
+  "orden": "Myodocopida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo diminuto, encerrado en una concha de dos valvas, que brilla con luz azul. Representa a los miodocópidos.",
+  "habitat": "Fondos arenosos poco profundos de las costas de Japón.",
+  "dieta": "Restos de animales muertos y pequeños organismos.",
+  "medidas": "Unos 3 mm",
+  "curiosidades": [
+    "Suelta una nube de luz azul cuando se le molesta.",
+    "Durante la Segunda Guerra Mundial, el ejército japonés usó su luz, muy tenue, para leer mapas de noche."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

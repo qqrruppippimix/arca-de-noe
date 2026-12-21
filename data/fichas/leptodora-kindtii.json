@@ -1,0 +1,17 @@
+{
+  "nombre": "Leptodora",
+  "cientifico": "Leptodora kindtii",
+  "grupo": "crustaceos",
+  "orden": "Haplopoda",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "La mayor pulga de agua, alargada y casi totalmente transparente. Representa a los haplópodos.",
+  "habitat": "Lagos de Europa, Asia y Norteamérica.",
+  "dieta": "Otras pulgas de agua y pequeños crustáceos del plancton.",
+  "medidas": "Hasta cerca de 2 cm",
+  "curiosidades": [
+    "Es tan transparente que en el agua es casi invisible.",
+    "A diferencia de la mayoría de pulgas de agua, es una cazadora."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

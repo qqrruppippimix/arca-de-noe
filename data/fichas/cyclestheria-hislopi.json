@@ -1,0 +1,17 @@
+{
+  "nombre": "Camarón almeja tropical",
+  "cientifico": "Cyclestheria hislopi",
+  "grupo": "crustaceos",
+  "orden": "Cyclestherida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo pequeño con concha de dos valvas, único representante de su orden.",
+  "habitat": "Lagos, charcas y arrozales tropicales de Asia, África, América y Australia.",
+  "dieta": "Algas microscópicas y restos orgánicos.",
+  "medidas": "Unos pocos milímetros",
+  "curiosidades": [
+    "A diferencia de sus parientes, las crías se desarrollan dentro de la madre y salen ya formadas.",
+    "Es la única especie de todo su orden."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

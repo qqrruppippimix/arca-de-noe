@@ -1,0 +1,17 @@
+{
+  "nombre": "Camarón almeja liso",
+  "cientifico": "Lynceus brachyurus",
+  "grupo": "crustaceos",
+  "orden": "Laevicaudata",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo diminuto y casi esférico, encerrado en una concha lisa de dos valvas. Representa a los levicaudados.",
+  "habitat": "Charcas temporales de Europa y Norteamérica.",
+  "dieta": "Algas microscópicas y restos que filtra del agua.",
+  "medidas": "Unos 3–5 mm",
+  "curiosidades": [
+    "Cerrado en su concha parece una semilla redonda.",
+    "Sus huevos esperan en el barro seco a que la charca se vuelva a llenar."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
