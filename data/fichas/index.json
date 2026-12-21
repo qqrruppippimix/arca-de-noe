@@ -1658,5 +1658,284 @@
   "lote": "Peces del mundo · un representante por orden",
   "estado": "borrador",
   "archivo": "exocoetus-volitans"
+ },
+ {
+  "nombre": "Bichir del Senegal",
+  "cientifico": "Polypterus senegalus",
+  "grupo": "peces",
+  "orden": "Polypteriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "polypterus-senegalus"
+ },
+ {
+  "nombre": "Catán",
+  "cientifico": "Atractosteus spatula",
+  "grupo": "peces",
+  "orden": "Lepisosteiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "atractosteus-spatula"
+ },
+ {
+  "nombre": "Amia",
+  "cientifico": "Amia calva",
+  "grupo": "peces",
+  "orden": "Amiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "amia-calva"
+ },
+ {
+  "nombre": "Tarpón",
+  "cientifico": "Megalops atlanticus",
+  "grupo": "peces",
+  "orden": "Elopiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "megalops-atlanticus"
+ },
+ {
+  "nombre": "Macabí",
+  "cientifico": "Albula vulpes",
+  "grupo": "peces",
+  "orden": "Albuliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "albula-vulpes"
+ },
+ {
+  "nombre": "Anguila espinosa",
+  "cientifico": "Notacanthus chemnitzii",
+  "grupo": "peces",
+  "orden": "Notacanthiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "notacanthus-chemnitzii"
+ },
+ {
+  "nombre": "Ojo de luna",
+  "cientifico": "Hiodon tergisus",
+  "grupo": "peces",
+  "orden": "Hiodontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "hiodon-tergisus"
+ },
+ {
+  "nombre": "Sabalote",
+  "cientifico": "Chanos chanos",
+  "grupo": "peces",
+  "orden": "Gonorynchiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "chanos-chanos"
+ },
+ {
+  "nombre": "Anguila eléctrica",
+  "cientifico": "Electrophorus electricus",
+  "grupo": "peces",
+  "orden": "Gymnotiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "electrophorus-electricus"
+ },
+ {
+  "nombre": "Galáxido salamandra",
+  "cientifico": "Lepidogalaxias salamandroides",
+  "grupo": "peces",
+  "orden": "Lepidogalaxiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "lepidogalaxias-salamandroides"
+ },
+ {
+  "nombre": "Pez de cabeza transparente",
+  "cientifico": "Macropinna microstoma",
+  "grupo": "peces",
+  "orden": "Argentiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "macropinna-microstoma"
+ },
+ {
+  "nombre": "Cabeza lisa de Baird",
+  "cientifico": "Alepocephalus bairdii",
+  "grupo": "peces",
+  "orden": "Alepocephaliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "alepocephalus-bairdii"
+ },
+ {
+  "nombre": "Puye",
+  "cientifico": "Galaxias maculatus",
+  "grupo": "peces",
+  "orden": "Galaxiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "galaxias-maculatus"
+ },
+ {
+  "nombre": "Eperlano europeo",
+  "cientifico": "Osmerus eperlanus",
+  "grupo": "peces",
+  "orden": "Osmeriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "osmerus-eperlanus"
+ },
+ {
+  "nombre": "Pez víbora de Sloane",
+  "cientifico": "Chauliodus sloani",
+  "grupo": "peces",
+  "orden": "Stomiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "chauliodus-sloani"
+ },
+ {
+  "nombre": "Pez trípode",
+  "cientifico": "Bathypterois grallator",
+  "grupo": "peces",
+  "orden": "Aulopiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "bathypterois-grallator"
+ },
+ {
+  "nombre": "Pez linterna punteado",
+  "cientifico": "Myctophum punctatum",
+  "grupo": "peces",
+  "orden": "Myctophiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "myctophum-punctatum"
+ },
+ {
+  "nombre": "Nariz gelatinosa japonés",
+  "cientifico": "Ateleopus japonicus",
+  "grupo": "peces",
+  "orden": "Ateleopodiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "ateleopus-japonicus"
+ },
+ {
+  "nombre": "Pez remo",
+  "cientifico": "Regalecus glesne",
+  "grupo": "peces",
+  "orden": "Lampriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "regalecus-glesne"
+ },
+ {
+  "nombre": "Pez de las cavernas del norte",
+  "cientifico": "Amblyopsis spelaea",
+  "grupo": "peces",
+  "orden": "Percopsiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "amblyopsis-spelaea"
+ },
+ {
+  "nombre": "Pez de San Pedro",
+  "cientifico": "Zeus faber",
+  "grupo": "peces",
+  "orden": "Zeiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "zeus-faber"
+ },
+ {
+  "nombre": "Barbudo",
+  "cientifico": "Polymixia nobilis",
+  "grupo": "peces",
+  "orden": "Polymixiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "polymixia-nobilis"
+ },
+ {
+  "nombre": "Reloj anaranjado",
+  "cientifico": "Hoplostethus atlanticus",
+  "grupo": "peces",
+  "orden": "Trachichthyiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "hoplostethus-atlanticus"
+ },
+ {
+  "nombre": "Alfonsino",
+  "cientifico": "Beryx decadactylus",
+  "grupo": "peces",
+  "orden": "Beryciformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "beryx-decadactylus"
+ },
+ {
+  "nombre": "Lorcha",
+  "cientifico": "Ophidion barbatum",
+  "grupo": "peces",
+  "orden": "Ophidiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "ophidion-barbatum"
+ },
+ {
+  "nombre": "Pez sapo cantor",
+  "cientifico": "Porichthys notatus",
+  "grupo": "peces",
+  "orden": "Batrachoidiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "porichthys-notatus"
+ },
+ {
+  "nombre": "Anguila de pantano asiática",
+  "cientifico": "Monopterus albus",
+  "grupo": "peces",
+  "orden": "Synbranchiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "monopterus-albus"
+ },
+ {
+  "nombre": "Pez luchador de Siam",
+  "cientifico": "Betta splendens",
+  "grupo": "peces",
+  "orden": "Anabantiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "betta-splendens"
+ },
+ {
+  "nombre": "Pejerrey",
+  "cientifico": "Atherina boyeri",
+  "grupo": "peces",
+  "orden": "Atheriniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "atherina-boyeri"
+ },
+ {
+  "nombre": "Múgil",
+  "cientifico": "Mugil cephalus",
+  "grupo": "peces",
+  "orden": "Mugiliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "mugil-cephalus"
+ },
+ {
+  "nombre": "Cherna",
+  "cientifico": "Polyprion americanus",
+  "grupo": "peces",
+  "orden": "Acropomatiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "polyprion-americanus"
  }
 ]

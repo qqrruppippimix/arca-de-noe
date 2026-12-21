@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez de las cavernas del norte",
+  "cientifico": "Amblyopsis spelaea",
+  "grupo": "peces",
+  "orden": "Percopsiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño, ciego y sin color, que vive en la oscuridad total de las cuevas. Representa a los percopsiformes.",
+  "habitat": "Ríos subterráneos de Kentucky e Indiana, en Estados Unidos.",
+  "dieta": "Pequeños crustáceos y otros invertebrados de las cuevas.",
+  "medidas": "Unos 9 cm de largo",
+  "curiosidades": [
+    "No tiene ojos funcionales: detecta a sus presas por las vibraciones del agua.",
+    "Vive muy despacio, con un metabolismo lento adaptado a la escasez de comida."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

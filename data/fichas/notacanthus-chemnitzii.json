@@ -1,0 +1,17 @@
+{
+  "nombre": "Anguila espinosa",
+  "cientifico": "Notacanthus chemnitzii",
+  "grupo": "peces",
+  "orden": "Notacanthiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de profundidad alargado, con una hilera de espinas en el lomo y el hocico redondeado. Representa a los notacantiformes.",
+  "habitat": "Fondos profundos de casi todos los océanos, entre unos 200 y 2.000 m.",
+  "dieta": "Sobre todo anémonas de mar, que arranca del fondo.",
+  "medidas": "Hasta unos 1,2 m de largo",
+  "curiosidades": [
+    "Nada con la cabeza hacia abajo para pastar en el fondo.",
+    "Sus larvas pueden ser enormes y transparentes, como cintas de cristal."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

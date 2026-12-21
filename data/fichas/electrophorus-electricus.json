@@ -1,0 +1,17 @@
+{
+  "nombre": "Anguila eléctrica",
+  "cientifico": "Electrophorus electricus",
+  "grupo": "peces",
+  "orden": "Gymnotiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez alargado y oscuro capaz de producir fuertes descargas eléctricas. Pese a su nombre, no es una anguila. Representa a los gimnotiformes, los peces cuchillo.",
+  "habitat": "Ríos y pantanos de la Amazonia y las Guayanas.",
+  "dieta": "Peces, anfibios y pequeños mamíferos que aturde con descargas.",
+  "medidas": "Hasta unos 2 m de largo",
+  "curiosidades": [
+    "Puede producir descargas de varios cientos de voltios.",
+    "Respira sobre todo aire: debe subir a la superficie con frecuencia."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

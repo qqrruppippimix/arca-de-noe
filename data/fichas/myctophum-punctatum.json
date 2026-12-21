@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez linterna punteado",
+  "cientifico": "Myctophum punctatum",
+  "grupo": "peces",
+  "orden": "Myctophiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño de ojos grandes y el cuerpo salpicado de puntos luminosos. Representa a los mictofiformes, los peces linterna.",
+  "habitat": "Atlántico norte y Mediterráneo, en aguas profundas.",
+  "dieta": "Pequeños crustáceos del plancton.",
+  "medidas": "Unos 11 cm de largo",
+  "curiosidades": [
+    "Los peces linterna son de los vertebrados más abundantes del planeta.",
+    "Cada noche sube cientos de metros para comer cerca de la superficie y baja antes del amanecer."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

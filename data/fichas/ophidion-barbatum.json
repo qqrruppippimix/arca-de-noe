@@ -1,0 +1,17 @@
+{
+  "nombre": "Lorcha",
+  "cientifico": "Ophidion barbatum",
+  "grupo": "peces",
+  "orden": "Ophidiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez alargado como una anguila, con unas barbillas bajo la boca que en realidad son aletas. Representa a los ofidiformes, las brótulas.",
+  "habitat": "Fondos arenosos del Atlántico oriental y el Mediterráneo.",
+  "dieta": "Pequeños crustáceos y gusanos.",
+  "medidas": "Hasta unos 25 cm de largo",
+  "curiosidades": [
+    "De día se entierra en la arena y sale de noche a buscar comida.",
+    "A su orden pertenece el pez capturado a mayor profundidad, a más de 8.000 m."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

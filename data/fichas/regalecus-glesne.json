@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez remo",
+  "cientifico": "Regalecus glesne",
+  "grupo": "peces",
+  "orden": "Lampriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "El pez óseo más largo del mundo, plateado y aplanado como una cinta, con una cresta roja en la cabeza. Representa a los lampriformes.",
+  "habitat": "Aguas profundas de los océanos templados y tropicales de todo el mundo.",
+  "dieta": "Kril, pequeños crustáceos y calamares.",
+  "medidas": "Hasta unos 8 m de largo",
+  "curiosidades": [
+    "Probablemente está detrás de muchas leyendas de serpientes marinas.",
+    "Nada en vertical, ondulando la larga aleta del lomo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

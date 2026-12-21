@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez trípode",
+  "cientifico": "Bathypterois grallator",
+  "grupo": "peces",
+  "orden": "Aulopiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de los fondos abisales que se apoya sobre tres largas aletas como si fueran zancos. Representa a los aulopiformes, los peces lagarto.",
+  "habitat": "Llanuras abisales del Atlántico, el Pacífico y el Índico, a unos 900–4.700 m de profundidad.",
+  "dieta": "Pequeños crustáceos que arrastra la corriente.",
+  "medidas": "Unos 35 cm de cuerpo, sobre patas de hasta 1 m",
+  "curiosidades": [
+    "Se queda quieto mirando contra la corriente, con las aletas pectorales abiertas como antenas para notar las presas.",
+    "Cada ejemplar tiene órganos de ambos sexos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Nariz gelatinosa japonés",
+  "cientifico": "Ateleopus japonicus",
+  "grupo": "peces",
+  "orden": "Ateleopodiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de profundidad blando y alargado, con la cabeza abultada y gelatinosa. Representa a los ateleopodiformes.",
+  "habitat": "Fondos profundos del Pacífico noroccidental, frente a Japón, Taiwán y China.",
+  "dieta": "Pequeños invertebrados del fondo.",
+  "medidas": "Puede acercarse al metro de largo",
+  "curiosidades": [
+    "Sus aletas pélvicas se reducen a un solo filamento bajo la garganta.",
+    "Es uno de los grupos de peces menos estudiados."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

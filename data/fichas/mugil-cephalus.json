@@ -1,0 +1,17 @@
+{
+  "nombre": "Múgil",
+  "cientifico": "Mugil cephalus",
+  "grupo": "peces",
+  "orden": "Mugiliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plateado y robusto de cabeza ancha y aplanada. Representa a los mugiliformes, las lisas y mújoles.",
+  "habitat": "Costas, estuarios y ríos de aguas templadas y tropicales de todo el mundo.",
+  "dieta": "Algas, detritos y pequeños organismos que filtra del fango.",
+  "medidas": "Normalmente unos 50 cm; hasta cerca de 1 m",
+  "curiosidades": [
+    "Con sus huevas secas y saladas se hace la botarga, un manjar mediterráneo.",
+    "Suele saltar fuera del agua, a veces varias veces seguidas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

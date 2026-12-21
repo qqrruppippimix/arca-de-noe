@@ -1,0 +1,17 @@
+{
+  "nombre": "Bichir del Senegal",
+  "cientifico": "Polypterus senegalus",
+  "grupo": "peces",
+  "orden": "Polypteriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez alargado de escamas gruesas y una hilera de pequeñas aletas en el lomo, como velas. Representa a los polipteriformes, los bichires.",
+  "habitat": "Ríos, pantanos y llanuras inundables de África occidental y la cuenca del Nilo.",
+  "dieta": "Insectos, gusanos, crustáceos y peces pequeños.",
+  "medidas": "Normalmente 30–50 cm de largo",
+  "curiosidades": [
+    "Tiene pulmones y sube a la superficie a tragar aire.",
+    "Sus larvas tienen branquias externas, como las de las salamandras, y puede arrastrarse por tierra con las aletas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

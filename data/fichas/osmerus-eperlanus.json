@@ -1,0 +1,17 @@
+{
+  "nombre": "Eperlano europeo",
+  "cientifico": "Osmerus eperlanus",
+  "grupo": "peces",
+  "orden": "Osmeriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño, plateado y semitransparente, de boca grande. Representa a los osmeriformes, los eperlanos.",
+  "habitat": "Costas, estuarios y lagos del norte de Europa.",
+  "dieta": "Pequeños crustáceos y peces jóvenes.",
+  "medidas": "Unos 20–30 cm de largo",
+  "curiosidades": [
+    "Recién pescado huele a pepino.",
+    "Sube a los ríos en primavera para frezar."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

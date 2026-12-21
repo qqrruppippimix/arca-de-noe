@@ -1,0 +1,17 @@
+{
+  "nombre": "Tarpón",
+  "cientifico": "Megalops atlanticus",
+  "grupo": "peces",
+  "orden": "Elopiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plateado enorme, de escamas grandes como la palma de la mano. Representa a los elopiformes.",
+  "habitat": "Costas, estuarios y manglares del Atlántico tropical, a ambos lados del océano.",
+  "dieta": "Peces, cangrejos y gambas.",
+  "medidas": "Hasta unos 2,5 m de largo",
+  "curiosidades": [
+    "Sube a la superficie a tragar aire, lo que le permite vivir en aguas pobres en oxígeno.",
+    "Da saltos espectaculares fuera del agua cuando se siente atrapado."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

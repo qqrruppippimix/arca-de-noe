@@ -1,0 +1,17 @@
+{
+  "nombre": "Cabeza lisa de Baird",
+  "cientifico": "Alepocephalus bairdii",
+  "grupo": "peces",
+  "orden": "Alepocephaliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de profundidad de color negro azulado, con la cabeza sin escamas. Representa a los alepocefaliformes, los cabezas lisas.",
+  "habitat": "Taludes profundos del Atlántico norte, entre unos 350 y 1.700 m.",
+  "dieta": "Medusas, salpas y otros animales gelatinosos del plancton.",
+  "medidas": "Hasta alrededor de 1 m de largo",
+  "curiosidades": [
+    "El nombre de su grupo significa 'cabeza sin escamas'.",
+    "Se pesca en aguas profundas del Atlántico norte, sobre todo para harina de pescado."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

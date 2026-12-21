@@ -1,0 +1,17 @@
+{
+  "nombre": "Pejerrey",
+  "cientifico": "Atherina boyeri",
+  "grupo": "peces",
+  "orden": "Atheriniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño y translúcido con una franja plateada a lo largo del costado. Representa a los ateriniformes.",
+  "habitat": "Lagunas costeras, estuarios y costas del Mediterráneo, el mar Negro y el Atlántico cercano.",
+  "dieta": "Plancton y pequeños crustáceos.",
+  "medidas": "Unos 10 cm de largo",
+  "curiosidades": [
+    "Tolera tanto el agua salada como la dulce.",
+    "Vive en lagunas como la Albufera de Valencia o el Mar Menor."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

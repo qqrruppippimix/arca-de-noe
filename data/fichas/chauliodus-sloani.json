@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez víbora de Sloane",
+  "cientifico": "Chauliodus sloani",
+  "grupo": "peces",
+  "orden": "Stomiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de profundidad negro y alargado, con colmillos tan largos que no le caben en la boca. Representa a los estomiformes: peces dragón y peces hacha.",
+  "habitat": "Aguas profundas de los océanos tropicales y templados.",
+  "dieta": "Peces linterna y crustáceos que atrae con luces de su cuerpo.",
+  "medidas": "Hasta unos 35 cm de largo",
+  "curiosidades": [
+    "Tiene filas de luces en el vientre para camuflarse con la poca luz que llega de arriba.",
+    "Por la noche sube cientos de metros para cazar y vuelve a bajar al amanecer."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

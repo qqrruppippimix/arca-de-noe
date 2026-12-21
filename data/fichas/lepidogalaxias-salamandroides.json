@@ -1,0 +1,17 @@
+{
+  "nombre": "Galáxido salamandra",
+  "cientifico": "Lepidogalaxias salamandroides",
+  "grupo": "peces",
+  "orden": "Lepidogalaxiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez diminuto y alargado de agua dulce, la única especie de su orden.",
+  "habitat": "Charcas y arroyos temporales del suroeste de Australia.",
+  "dieta": "Pequeños insectos y crustáceos.",
+  "medidas": "Unos 7 cm de largo",
+  "curiosidades": [
+    "Cuando las charcas se secan, sobrevive enterrado en la arena húmeda hasta que vuelven las lluvias.",
+    "Puede girar la cabeza hacia los lados, algo casi único entre los peces."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

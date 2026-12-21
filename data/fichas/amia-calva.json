@@ -1,0 +1,17 @@
+{
+  "nombre": "Amia",
+  "cientifico": "Amia calva",
+  "grupo": "peces",
+  "orden": "Amiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de agua dulce alargado, con una aleta dorsal muy larga y una mancha oscura en la cola. Es de los últimos supervivientes de un linaje de la época de los dinosaurios.",
+  "habitat": "Lagos, pantanos y ríos lentos del este de Norteamérica.",
+  "dieta": "Peces, cangrejos de río, ranas e insectos.",
+  "medidas": "Hasta unos 70 cm de largo",
+  "curiosidades": [
+    "Puede respirar aire y aguantar en charcas casi sin oxígeno.",
+    "El macho construye el nido y defiende a los alevines durante semanas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

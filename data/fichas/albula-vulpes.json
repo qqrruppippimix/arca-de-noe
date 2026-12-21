@@ -1,0 +1,17 @@
+{
+  "nombre": "Macabí",
+  "cientifico": "Albula vulpes",
+  "grupo": "peces",
+  "orden": "Albuliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plateado y huidizo de hocico cónico, que se alimenta en aguas muy someras. Representa a los albuliformes.",
+  "habitat": "Bajíos arenosos y manglares del Atlántico occidental tropical.",
+  "dieta": "Cangrejos, gambas, gusanos y almejas que saca de la arena.",
+  "medidas": "Hasta unos 90 cm de largo",
+  "curiosidades": [
+    "Le llaman 'el fantasma gris' porque se camufla casi por completo sobre la arena.",
+    "Sus larvas son transparentes y aplanadas, como las de las anguilas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

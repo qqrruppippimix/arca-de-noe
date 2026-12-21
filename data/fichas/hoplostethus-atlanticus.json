@@ -1,0 +1,17 @@
+{
+  "nombre": "Reloj anaranjado",
+  "cientifico": "Hoplostethus atlanticus",
+  "grupo": "peces",
+  "orden": "Trachichthyiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de profundidad de color rojo anaranjado y cabeza grande. Representa a los traquictiformes.",
+  "habitat": "Montes submarinos y taludes profundos de casi todo el mundo, entre unos 180 y 1.800 m.",
+  "dieta": "Gambas, calamares y peces pequeños.",
+  "medidas": "Hasta unos 75 cm de largo",
+  "curiosidades": [
+    "Puede vivir más de 150 años y no se reproduce hasta los 30 o más.",
+    "Por crecer tan despacio, la pesca agotó muchas de sus poblaciones."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

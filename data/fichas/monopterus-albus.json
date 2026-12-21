@@ -1,0 +1,17 @@
+{
+  "nombre": "Anguila de pantano asiática",
+  "cientifico": "Monopterus albus",
+  "grupo": "peces",
+  "orden": "Synbranchiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez alargado sin aletas pectorales ni pélvicas, que parece una serpiente. Representa a los sinbranquiformes.",
+  "habitat": "Arrozales, pantanos y canales del este y el sudeste de Asia; introducido en Estados Unidos.",
+  "dieta": "Peces, gusanos, crustáceos y ranas.",
+  "medidas": "Hasta alrededor de 1 m de largo",
+  "curiosidades": [
+    "Respira aire por la boca y aguanta en el barro cuando las charcas se secan.",
+    "Nace hembra y más tarde se convierte en macho."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

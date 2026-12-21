@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez de cabeza transparente",
+  "cientifico": "Macropinna microstoma",
+  "grupo": "peces",
+  "orden": "Argentiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de profundidad con la cabeza cubierta por una cúpula transparente y dos ojos verdes en forma de tubo. Representa a los argentiniformes.",
+  "habitat": "Aguas profundas del Pacífico norte, a unos 600–800 m.",
+  "dieta": "Pequeños animales del plancton; también roba comida a los sifonóforos.",
+  "medidas": "Unos 15 cm de largo",
+  "curiosidades": [
+    "Sus ojos tubulares pueden girar dentro de la cabeza para mirar hacia arriba o hacia delante.",
+    "Las dos 'manchas' que parecen ojos en su cara son en realidad los orificios nasales."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

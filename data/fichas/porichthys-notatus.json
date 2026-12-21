@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez sapo cantor",
+  "cientifico": "Porichthys notatus",
+  "grupo": "peces",
+  "orden": "Batrachoidiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de cabeza ancha y vientre lleno de puntos luminosos. Representa a los batracoidiformes, los peces sapo.",
+  "habitat": "Costas del Pacífico de Norteamérica, desde Alaska hasta México.",
+  "dieta": "Crustáceos y peces pequeños.",
+  "medidas": "Hasta unos 38 cm de largo",
+  "curiosidades": [
+    "Los machos 'zumban' de noche durante horas para atraer a las hembras.",
+    "En California, vecinos de casas flotantes se quejaban de un zumbido misterioso: eran estos peces."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

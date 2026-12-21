@@ -1,0 +1,17 @@
+{
+  "nombre": "Ojo de luna",
+  "cientifico": "Hiodon tergisus",
+  "grupo": "peces",
+  "orden": "Hiodontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plateado de agua dulce con ojos muy grandes y dorados. Representa a los hiodontiformes.",
+  "habitat": "Grandes ríos y lagos del centro y el este de Norteamérica.",
+  "dieta": "Insectos, crustáceos, caracoles y peces pequeños.",
+  "medidas": "Unos 30–40 cm de largo",
+  "curiosidades": [
+    "Sus ojos tienen una capa reflectante que le permite ver en aguas turbias y con poca luz.",
+    "Tiene dientes hasta en la lengua."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Alfonsino",
+  "cientifico": "Beryx decadactylus",
+  "grupo": "peces",
+  "orden": "Beryciformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de profundidad rojo intenso con ojos enormes. Representa a los beryciformes.",
+  "habitat": "Aguas profundas del Atlántico, el Índico y el Pacífico, entre unos 100 y 1.000 m.",
+  "dieta": "Peces, crustáceos y calamares.",
+  "medidas": "Hasta alrededor de 1 m de largo",
+  "curiosidades": [
+    "Sus grandes ojos le permiten ver con la poca luz de las profundidades.",
+    "Se pesca en Canarias y Azores, donde se aprecia su carne."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

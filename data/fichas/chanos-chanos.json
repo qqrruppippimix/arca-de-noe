@@ -1,0 +1,17 @@
+{
+  "nombre": "Sabalote",
+  "cientifico": "Chanos chanos",
+  "grupo": "peces",
+  "orden": "Gonorynchiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plateado y esbelto, de cola en horquilla, que se cría por millones en granjas acuáticas de Asia. Representa a los gonorinquiformes.",
+  "habitat": "Costas, lagunas y estuarios tropicales del Índico y el Pacífico.",
+  "dieta": "Algas, cianobacterias y pequeños invertebrados.",
+  "medidas": "Hasta unos 1,8 m de largo",
+  "curiosidades": [
+    "En Filipinas, donde lo llaman bangus, es uno de los alimentos más populares.",
+    "Su cría en estanques es una de las más antiguas de Asia."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

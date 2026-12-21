@@ -1,0 +1,17 @@
+{
+  "nombre": "Cherna",
+  "cientifico": "Polyprion americanus",
+  "grupo": "peces",
+  "orden": "Acropomatiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez grande y macizo de color gris pardo, con la cabeza robusta. En iNaturalist representa a los acropomatiformes.",
+  "habitat": "Fondos rocosos profundos del Atlántico, el Mediterráneo y el Índico.",
+  "dieta": "Peces, calamares y crustáceos.",
+  "medidas": "Hasta unos 2 m de largo y 100 kg",
+  "curiosidades": [
+    "Los jóvenes se refugian bajo troncos y restos que flotan en el mar.",
+    "En inglés la llaman 'pez de los naufragios' porque frecuenta los barcos hundidos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

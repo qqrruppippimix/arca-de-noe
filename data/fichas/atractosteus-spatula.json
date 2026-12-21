@@ -1,0 +1,17 @@
+{
+  "nombre": "Catán",
+  "cientifico": "Atractosteus spatula",
+  "grupo": "peces",
+  "orden": "Lepisosteiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez enorme de hocico ancho lleno de dientes y escamas duras como placas. Representa a los lepisosteiformes, los catanes o peces aguja de río.",
+  "habitat": "Ríos, lagos y estuarios del sur de Estados Unidos y el este de México.",
+  "dieta": "Peces, cangrejos, tortugas y aves acuáticas.",
+  "medidas": "Hasta unos 3 m de largo",
+  "curiosidades": [
+    "Los pueblos nativos de América usaban sus escamas como puntas de flecha.",
+    "Puede respirar aire con la vejiga natatoria en aguas pobres en oxígeno."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

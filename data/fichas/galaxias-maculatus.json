@@ -1,0 +1,17 @@
+{
+  "nombre": "Puye",
+  "cientifico": "Galaxias maculatus",
+  "grupo": "peces",
+  "orden": "Galaxiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño y translúcido de agua dulce, con motas doradas. Representa a los galaxiformes.",
+  "habitat": "Ríos y estuarios del hemisferio sur: Chile, Argentina, Australia y Nueva Zelanda.",
+  "dieta": "Insectos, larvas y pequeños crustáceos.",
+  "medidas": "Unos 10 cm de largo",
+  "curiosidades": [
+    "Es uno de los peces de agua dulce con distribución natural más amplia del mundo.",
+    "Pone los huevos entre la vegetación de la orilla durante las mareas más altas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

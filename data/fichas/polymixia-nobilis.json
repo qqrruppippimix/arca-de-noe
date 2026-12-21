@@ -1,0 +1,17 @@
+{
+  "nombre": "Barbudo",
+  "cientifico": "Polymixia nobilis",
+  "grupo": "peces",
+  "orden": "Polymixiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de profundidad plateado, con dos largas barbillas bajo la mandíbula. Representa a los polimixiformes, un orden con un solo género.",
+  "habitat": "Fondos del Atlántico tropical y subtropical, entre unos 100 y 770 m.",
+  "dieta": "Peces pequeños y crustáceos que detecta con las barbillas.",
+  "medidas": "Hasta unos 45 cm de largo",
+  "curiosidades": [
+    "Su linaje cambió muy poco desde hace decenas de millones de años.",
+    "Las barbillas le sirven para tantear el fondo en busca de comida."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez luchador de Siam",
+  "cientifico": "Betta splendens",
+  "grupo": "peces",
+  "orden": "Anabantiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño de aletas largas y colores vivos, uno de los más conocidos de acuario. Representa a los anabantiformes.",
+  "habitat": "Arrozales, charcas y canales de Tailandia, Camboya y países vecinos.",
+  "dieta": "Larvas de mosquito y otros insectos pequeños.",
+  "medidas": "Unos 6–7 cm de largo",
+  "curiosidades": [
+    "Respira aire de la superficie gracias a un órgano llamado laberinto.",
+    "El macho construye un nido de burbujas y cuida de los huevos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
