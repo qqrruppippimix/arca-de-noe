@@ -251,7 +251,11 @@ body.drawer-open { overflow: hidden; }
 .prose li { margin: 8px 0; }
 
 /* ---- Pie ---- */
-.foot { background: var(--sea); color: #dbe9e8; margin-top: 40px; }
+.foot { position: relative; isolation: isolate; overflow: hidden; background: var(--sea); color: #e6efee; margin-top: 40px; }
+/* Imagen de fondo difuminada, vista a través del azul semitransparente */
+.foot::before { content: ''; position: absolute; inset: -30px; z-index: -2; background: url('../img/footer-fondo.webp') center 60% / cover no-repeat; filter: blur(6px) saturate(1.1); }
+.foot::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(14 59 67 / .68); }
+.foot-in p, .foot-in a { text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding-block: 24px; font-size: 15px; }
 .foot-in p { flex: 1 1 280px; }
 .foot-logo { height: 96px; width: auto; flex: none; }
