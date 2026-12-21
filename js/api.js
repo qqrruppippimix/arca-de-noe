@@ -2,11 +2,11 @@
 // Si mañana cambia una fuente, solo se toca este archivo.
 //
 // Fuentes: iNaturalist (taxonomía, nombres, fotos), GBIF (UICN, mapa, nombre con autor),
-// Wikipedia (descripción), Wikidata (datos físicos), Wikimedia Commons (fotos de reserva).
+// Wikipedia (descripción), Wikidata (datos físicos), Wikimedia Commons y GBIF (fotos de reserva).
 
-import { CONFIG } from './config.js?v=20261221n';
+import { CONFIG } from './config.js?v=20261221o';
 import { cacheGet, cacheSet } from './cache.js';
-import { sleep } from './util.js';
+import { sleep, licenseLabel, licenseUrl } from './util.js';
 
 const INAT = 'https://api.inaturalist.org/v1';
 const GBIF = 'https://api.gbif.org/v1';
@@ -178,6 +178,45 @@ export async function gbifCount(key) {
 export const gbifTileUrl = key =>
   `https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?taxonKey=${key}&bin=hex&hexPerTile=40&style=classic.poly`;
 
+// Fotos de los registros de GBIF (museos, colecciones científicas y ciencia ciudadana).
+// Se aceptan las mismas licencias que en el resto de la web; nunca las "sin obras derivadas" (ND).
+function licenseCode(url) {
+  const u = String(url || '').toLowerCase();
+  if (u.includes('publicdomain/zero') || /\bcc0\b/.test(u)) return 'cc0';
+  if (u.includes('publicdomain/mark')) return 'pd';
+  const m = u.match(/licenses\/(by(?:-nc)?(?:-sa)?(?:-nd)?)\//) || u.match(/\bcc[-_ ](by(?:[-_ ]nc)?(?:[-_ ]sa)?(?:[-_ ]nd)?)\b/);
+  return m ? `cc-${m[1].replace(/[ _]/g, '-')}` : null;
+}
+
+export async function gbifPhotos(key, max = 8) {
+  const d = await getJSON(`${GBIF}/occurrence/search?taxonKey=${key}&mediaType=StillImage&limit=40`, { ttl: 30 * DAY });
+  const ok = ['cc0', 'pd', 'cc-by', 'cc-by-sa', ...(CONFIG.allowNC ? ['cc-by-nc', 'cc-by-nc-sa'] : [])];
+  const out = [];
+  const seen = new Set();
+  for (const r of d?.results || []) {
+    for (const m of r.media || []) {
+      if (out.length >= max) return out;
+      if (m.type !== 'StillImage' || !m.identifier || seen.has(m.identifier)) continue;
+      if (m.format && !/^image\//i.test(m.format)) continue;
+      const code = licenseCode(m.license || r.license);
+      if (!ok.includes(code)) continue;
+      seen.add(m.identifier);
+      const big = m.identifier;
+      const src = big.includes('inaturalist') ? big.replace('/original.', '/medium.') : big;
+      out.push({
+        src,
+        large: big,
+        credit: m.creator || m.rightsHolder || r.recordedBy || r.publisher || 'Autor desconocido',
+        license: licenseLabel(code),
+        licenseUrl: licenseUrl(code),
+        link: m.references || `https://www.gbif.org/occurrence/${r.key}`,
+        origin: `GBIF · ${r.datasetName || m.publisher || r.publisher || 'registro'}`,
+      });
+    }
+  }
+  return out;
+}
+
 // ---------- Wikipedia ----------
 async function wikiSummary(lang, title) {
   const d = await getJSON(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`);
@@ -206,6 +245,12 @@ export async function getCommonsPhoto(imageUrl) {
   if (!imageUrl || !imageUrl.includes('/wikipedia/commons/')) return null;
   const parts = new URL(imageUrl).pathname.split('/');
   const file = decodeURIComponent(parts.includes('thumb') ? parts[parts.length - 2] : parts[parts.length - 1]);
+  return commonsFilePhoto(file);
+}
+
+// Foto de un archivo de Commons (por su nombre), solo si su licencia es abierta.
+export async function commonsFilePhoto(file) {
+  if (!file) return null;
   const params = new URLSearchParams({
     action: 'query', format: 'json', origin: '*', prop: 'imageinfo',
     iiprop: 'url|extmetadata', iiurlwidth: '1200', titles: `File:${file}`,
@@ -228,6 +273,15 @@ export async function getCommonsPhoto(imageUrl) {
     link: info.descriptionurl,
     origin: 'Wikimedia Commons',
   };
+}
+
+// Foto principal de la especie en Wikidata (propiedad P18, archivo de Commons).
+export async function wikidataPhoto(sciName) {
+  const d = await wikidataBatch([sciName]);
+  const page = d[sciName]?.imgPage;
+  if (!page) return null;
+  const file = decodeURIComponent(page.split('/File:')[1] || '').replace(/_/g, ' ');
+  return commonsFilePhoto(file);
 }
 
 function htmlToText(html) {

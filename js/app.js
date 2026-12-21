@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261221n';
+import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261221o';
 
 // Iconos de los títulos de sección de la portada (dibujo de línea, toman el color del texto)
 const SEC_ICONS = {
@@ -558,7 +558,7 @@ function creditsView() {
     <h2>De dónde sale cada dato</h2>
     <ul>
       <li><b><a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a></b>: clasificación, nombres comunes en español y fotografías. Cada foto muestra su autor y su licencia.</li>
-      <li><b><a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a></b> (Global Biodiversity Information Facility): registros de presencia para el mapa, nombre científico con su autor y categoría de la Lista Roja.</li>
+      <li><b><a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a></b> (Global Biodiversity Information Facility): registros de presencia para el mapa, nombre científico con su autor, categoría de la Lista Roja y, para las especies que iNaturalist aún no tiene, la clasificación y fotos de museos y colecciones científicas.</li>
       <li><b><a href="https://www.iucnredlist.org" target="_blank" rel="noopener">Lista Roja de la UICN</a></b>: categorías de conservación, consultadas a través de GBIF e iNaturalist.</li>
       <li><b><a href="https://es.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a></b>: textos descriptivos, con licencia CC BY-SA.</li>
       <li><b><a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a></b>: datos físicos (masa, longitud, esperanza de vida), con licencia CC0.</li>
@@ -594,14 +594,138 @@ async function byNameView(name, t) {
   main.innerHTML = loadingView();
   const tx = await api.findSpecies(name);
   if (!alive(t)) return;
-  if (!tx) {
+  if (tx) { location.replace(`#/especie/${tx.id}`); return; }
+  return await gbifSpeciesView(name, t);
+}
+
+// Ficha de reserva para especies que iNaturalist todavía no tiene: los datos salen
+// de GBIF (taxonomía, UICN, mapa y fotos de colecciones), Wikidata/Commons y Wikipedia.
+async function gbifSpeciesView(name, t) {
+  const m = await api.gbifMatch(name).catch(() => null);
+  if (!alive(t)) return;
+  const usable = m && m.matchType !== 'HIGHERRANK' && ['SPECIES', 'SUBSPECIES'].includes(m.rank);
+  const colLink = `<p><a class="more" href="https://www.catalogueoflife.org/data/search?q=${encodeURIComponent(name)}" target="_blank" rel="noopener">Verla en el Catalogue of Life</a></p>`;
+  if (!usable) {
     main.innerHTML = `<section class="wrap thead"><nav class="crumbs"><a href="#/">Inicio</a><a href="#/catalogo">Catálogo</a><span>${esc(name)}</span></nav>
       <h1><i>${esc(name)}</i></h1>
-      <p class="lead dark">Esta especie está en el Catálogo de la Vida, pero iNaturalist todavía no tiene una ficha para ella, así que aún no podemos mostrar fotos ni mapa.</p>
-      <p><a class="more" href="https://www.catalogueoflife.org/data/search?q=${encodeURIComponent(name)}" target="_blank" rel="noopener">Verla en el Catalogue of Life</a></p></section>`;
+      <p class="lead dark">Esta especie está en el Catálogo de la Vida, pero todavía no tiene ficha ni en iNaturalist ni en GBIF, así que aún no podemos mostrar fotos ni mapa.</p>
+      ${colLink}</section>`;
     return;
   }
-  location.replace(`#/especie/${tx.id}`);
+  const sci = m.canonicalName || name;
+  const author = m.scientificName && m.canonicalName ? m.scientificName.replace(m.canonicalName, '').trim() : '';
+  const key = m.acceptedUsageKey || m.usageKey;
+  const ficha = await api.getFicha(sci).catch(() => null);
+  if (!alive(t)) return;
+  document.title = `${ficha?.nombre || sci} · Arca de Noé`;
+  const ranks = [['kingdom', 'Reino'], ['phylum', 'Filo'], ['class', 'Clase'], ['order', 'Orden'], ['family', 'Familia'], ['genus', 'Género']];
+  const tax = ranks.filter(([r]) => m[r]).map(([r, es]) =>
+    `<li><span>${es}</span>${r === 'genus' ? `<i>${esc(m[r])}</i>` : esc(m[r])}</li>`).join('')
+    + `<li><span>Especie</span><b><i>${esc(sci)}</i></b></li>`;
+  const icon = m.phylum === 'Chordata' ? SEC_ICONS.vertebrados : SEC_ICONS.invertebrados;
+
+  main.innerHTML = `
+  <article class="sp">
+    <section class="wrap sphead">
+      <nav class="crumbs"><a href="#/">Inicio</a><a href="#/catalogo">Catálogo</a><span>${esc(sci)}</span></nav>
+      ${ficha ? '<span class="arca-tag">Ficha del Arca</span>' : ''}
+      <h1>${esc(ficha?.nombre || sci)}</h1>
+      <p class="sci big"><i>${esc(sci)}</i> <span>${esc(author)}</span></p>
+      <p class="note">iNaturalist todavía no tiene esta especie, así que su ficha se ha montado con GBIF, Wikidata y Wikipedia.</p>
+    </section>
+    <section class="wrap spgrid">
+      <div class="gallery" id="gal"><figure class="main ph"><span class="sk"></span></figure></div>
+      <aside class="facts">
+        <h2>Estado de conservación</h2>
+        <div id="iucn"><span class="sk-line"></span></div>
+        <h2>Taxonomía</h2>
+        <ol class="tax">${tax}</ol>
+        <h2>Datos físicos</h2>
+        <dl class="phys" id="phys"><span class="sk-line"></span></dl>
+      </aside>
+    </section>
+    ${ficha ? arcaBlock(ficha) : ''}
+    <section class="wrap block">
+      <h2>${ficha ? 'Más información en Wikipedia' : 'Descripción'}</h2>
+      <div id="desc" class="desc"><span class="sk-line"></span><span class="sk-line"></span><span class="sk-line short"></span></div>
+    </section>
+    <section class="wrap block">
+      <h2>Dónde vive</h2>
+      <p id="mapnote" class="note">Cargando registros de GBIF…</p>
+      <div id="map" class="map"></div>
+    </section>
+    <section class="wrap block">
+      <h2>Fuentes de esta ficha</h2>
+      <ul class="src" id="src"></ul>
+    </section>
+  </article>`;
+
+  const addSource = (label, url) => {
+    if (!alive(t)) return;
+    $('#src').insertAdjacentHTML('beforeend', `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`);
+  };
+  const fail = (sel, msg) => () => { if (alive(t) && $(sel)) $(sel).innerHTML = `<p class="empty">${msg}</p>`; };
+  addSource('GBIF: taxonomía, registros de presencia, fotos de colecciones y categoría UICN', api.gbifUrl(key));
+  addSource('Catalogue of Life: nombre aceptado', `https://www.catalogueoflife.org/data/search?q=${encodeURIComponent(sci)}`);
+
+  // UICN y mapa
+  (async () => {
+    const [cat, count] = await Promise.all([api.gbifIUCN(key).catch(() => null), api.gbifCount(key).catch(() => null)]);
+    if (!alive(t)) return;
+    iucnBox(iucnFromCode(cat?.code), 'Lista Roja de la UICN, vía GBIF');
+    if (!count) {
+      $('#mapnote').textContent = 'GBIF todavía no tiene registros de dónde se ha visto esta especie, así que no hay mapa.';
+      $('#map').remove();
+      return;
+    }
+    drawMap(key, count);
+  })().catch(() => { fail('#iucn', 'No se pudo consultar la UICN.')(); fail('#map', 'No se pudo cargar el mapa.')(); });
+
+  // Descripción y fotos: Wikidata/Commons primero, luego las de GBIF y, si no hay, la de Wikipedia.
+  const summary = api.getBestSummary(sci, ficha?.nombre).catch(() => null);
+  (async () => {
+    const s = await summary;
+    if (!alive(t)) return;
+    const box = $('#desc');
+    if (!s) {
+      box.innerHTML = '<p class="empty">Todavía no hay artículo de Wikipedia sobre esta especie.</p>';
+      return;
+    }
+    box.innerHTML = `
+      ${s.lang !== 'es' ? '<p class="flag">No hay artículo en español: este texto viene de la Wikipedia en inglés.</p>' : ''}
+      <p>${esc(s.extract)}</p>
+      <p><a href="${esc(s.url)}" target="_blank" rel="noopener">Seguir leyendo en Wikipedia</a></p>`;
+    addSource(`Wikipedia (${s.lang}): descripción`, s.url);
+  })().catch(fail('#desc', 'No se pudo cargar la descripción.'));
+
+  (async () => {
+    const [wd, gb] = await Promise.all([
+      api.wikidataPhoto(sci).catch(() => null),
+      api.gbifPhotos(key).catch(() => []),
+    ]);
+    if (!alive(t)) return;
+    let list = [...(wd ? [wd] : []), ...gb];
+    if (!list.length) {
+      const s = await summary;
+      const c = s?.image ? await api.getCommonsPhoto(s.image).catch(() => null) : null;
+      if (!alive(t)) return;
+      if (c) list = [c];
+    }
+    if (list.some(p => p.origin === 'Wikimedia Commons')) addSource('Wikimedia Commons: fotografía', list.find(p => p.origin === 'Wikimedia Commons').link);
+    if (list.length) { gallery(list); return; }
+    $('#gal').innerHTML = `<figure class="main ph silhouette"><span class="nophoto">${icon}<span>Todavía no hay ninguna foto con licencia abierta de esta especie en iNaturalist, GBIF ni Wikimedia Commons.</span></span></figure>`;
+  })().catch(() => { if (alive(t)) gallery([]); });
+
+  // Datos físicos (Wikidata)
+  (async () => {
+    const ph = await api.getPhysical(sci);
+    if (!alive(t)) return;
+    const rows = Object.entries(api.PHYS_PROPS).map(([p, label]) =>
+      `<dt>${label}</dt><dd>${ph.values[p] ? esc(rangeText(ph.values[p])) : '<span class="nd">sin datos</span>'}</dd>`);
+    if (ficha?.medidas) rows.unshift(`<dt>Medidas</dt><dd>${esc(ficha.medidas)}</dd>`);
+    $('#phys').innerHTML = rows.join('');
+    if (ph.qid) addSource('Wikidata: datos físicos y foto', `https://www.wikidata.org/wiki/${ph.qid}`);
+  })().catch(fail('#phys', 'No se pudieron cargar los datos físicos.'));
 }
 
 function progressView() {

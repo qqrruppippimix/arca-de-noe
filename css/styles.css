@@ -336,3 +336,7 @@ body.drawer-open { overflow: hidden; }
 .tree li::before { content: '○'; position: absolute; left: 4px; color: var(--soft); }
 .tree li.ok::before { content: '●'; color: var(--coral); }
 .tree i { color: var(--soft); font-size: 15px; }
+
+/* Ficha sin foto: silueta del grupo */
+.silhouette .nophoto { gap: 12px; align-content: center; }
+.silhouette .nophoto svg { width: 96px; height: 96px; opacity: .45; margin: 0 auto; }
