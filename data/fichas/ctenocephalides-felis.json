@@ -1,0 +1,17 @@
+{
+  "nombre": "Pulga del gato",
+  "cientifico": "Ctenocephalides felis",
+  "grupo": "insectos",
+  "orden": "Siphonaptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto diminuto, aplanado de lado y sin alas, gran saltador. Representa a los sifonápteros, las pulgas.",
+  "habitat": "Gatos, perros y sus casas en todo el mundo.",
+  "dieta": "Los adultos chupan sangre; las larvas comen restos orgánicos y excrementos de las pulgas adultas.",
+  "medidas": "Unos 2 mm de largo",
+  "curiosidades": [
+    "Es también la pulga más común en los perros.",
+    "Puede saltar unas cien veces su longitud gracias a una proteína elástica de las patas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

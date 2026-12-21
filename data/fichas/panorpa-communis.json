@@ -1,0 +1,17 @@
+{
+  "nombre": "Mosca escorpión",
+  "cientifico": "Panorpa communis",
+  "grupo": "insectos",
+  "orden": "Mecoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto de alas manchadas y cara alargada en forma de pico. El macho curva la punta del abdomen como la cola de un escorpión. Representa a los mecópteros.",
+  "habitat": "Setos, bordes de bosque y vegetación densa de Europa.",
+  "dieta": "Insectos muertos, fruta madura y néctar; a veces roba presas de las telarañas.",
+  "medidas": "Unos 1,5–2 cm de largo",
+  "curiosidades": [
+    "La 'cola de escorpión' del macho es inofensiva: no tiene aguijón.",
+    "El macho ofrece a la hembra una gota de saliva como regalo de cortejo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -195,6 +195,20 @@ export const TREE = [
       ['Acropomatiformes', 'Farolitos y afines'], ['Lophiiformes', 'Rapes y peces pescador'], ['Tetraodontiformes', 'Peces globo y peces luna'],
     ],
   },
+  {
+    grupo: 'insectos', titulo: 'Órdenes de insectos',
+    ordenes: [
+      ['Archaeognatha', 'Saltarines de las rocas'], ['Zygentoma', 'Pececillos de plata'], ['Ephemeroptera', 'Efímeras'],
+      ['Odonata', 'Libélulas y caballitos del diablo'], ['Plecoptera', 'Plecópteros'], ['Embioptera', 'Embiópteros'],
+      ['Zoraptera', 'Zorápteros'], ['Dermaptera', 'Tijeretas'], ['Orthoptera', 'Saltamontes, grillos y langostas'],
+      ['Phasmida', 'Insectos palo e insectos hoja'], ['Notoptera', 'Grilloblátidos'], ['Mantodea', 'Mantis'],
+      ['Blattodea', 'Cucarachas y termitas'], ['Psocodea', 'Piojos y psócidos'], ['Thysanoptera', 'Trips'],
+      ['Hemiptera', 'Chinches, pulgones y cigarras'], ['Hymenoptera', 'Abejas, avispas y hormigas'], ['Raphidioptera', 'Moscas serpiente'],
+      ['Megaloptera', 'Megalópteros'], ['Neuroptera', 'Crisopas y hormigas león'], ['Coleoptera', 'Escarabajos'],
+      ['Strepsiptera', 'Estrepsípteros'], ['Trichoptera', 'Frigáneas'], ['Lepidoptera', 'Mariposas y polillas'],
+      ['Diptera', 'Moscas y mosquitos'], ['Siphonaptera', 'Pulgas'], ['Mecoptera', 'Moscas escorpión'],
+    ],
+  },
 ];
 
 // Posición del primer género de cada letra en el Catalogue of Life (169.289 géneros de animales,

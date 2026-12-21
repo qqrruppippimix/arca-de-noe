@@ -1,0 +1,17 @@
+{
+  "nombre": "Zoráptero de Hubbard",
+  "cientifico": "Usazoros hubbardi",
+  "grupo": "insectos",
+  "orden": "Zoraptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto diminuto que vive en colonias bajo la corteza de troncos podridos. Representa a los zorápteros, uno de los órdenes de insectos más pequeños.",
+  "habitat": "Troncos en descomposición del sureste de Estados Unidos.",
+  "dieta": "Hongos y pequeños invertebrados.",
+  "medidas": "Unos 2–3 mm de largo",
+  "curiosidades": [
+    "La mayoría nace sin alas; solo aparecen individuos alados cuando la colonia necesita mudarse.",
+    "Su orden apenas reúne unas pocas decenas de especies en todo el mundo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Xenos de las avispas",
+  "cientifico": "Xenos vesparum",
+  "grupo": "insectos",
+  "orden": "Strepsiptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto parásito diminuto que vive dentro de las avispas papeleras. Representa a los estrepsípteros.",
+  "habitat": "Sur de Europa, dentro de avispas del género Polistes.",
+  "dieta": "Los líquidos internos de la avispa que lo aloja.",
+  "medidas": "Unos milímetros",
+  "curiosidades": [
+    "La hembra nunca sale de la avispa: solo asoma la cabeza entre sus anillos.",
+    "La avispa parasitada abandona su colonia y cambia de comportamiento."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

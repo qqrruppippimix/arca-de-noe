@@ -1,0 +1,17 @@
+{
+  "nombre": "Piojo humano",
+  "cientifico": "Pediculus humanus",
+  "grupo": "insectos",
+  "orden": "Psocodea",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto diminuto y sin alas que vive solo sobre las personas. Representa a los psocodeos: piojos y psócidos.",
+  "habitat": "Cabello y ropa de las personas, en todo el mundo.",
+  "dieta": "Sangre humana.",
+  "medidas": "Unos 2–3 mm de largo",
+  "curiosidades": [
+    "Hay dos formas: el piojo de la cabeza y el de la ropa.",
+    "Estudiando el piojo de la ropa se ha calculado cuándo empezaron los humanos a vestirse."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

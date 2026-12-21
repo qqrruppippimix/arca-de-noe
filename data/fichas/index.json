@@ -278,7 +278,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "apis-mellifera"
+  "archivo": "apis-mellifera",
+  "orden": "Hymenoptera"
  },
  {
   "nombre": "Ciervo volante",
@@ -286,7 +287,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "lucanus-cervus"
+  "archivo": "lucanus-cervus",
+  "orden": "Coleoptera"
  },
  {
   "nombre": "Mariposa isabelina",
@@ -297,7 +299,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "graellsia-isabellae"
+  "archivo": "graellsia-isabellae",
+  "orden": "Lepidoptera"
  },
  {
   "nombre": "Mariquita de siete puntos",
@@ -305,7 +308,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "coccinella-septempunctata"
+  "archivo": "coccinella-septempunctata",
+  "orden": "Coleoptera"
  },
  {
   "nombre": "Mantis religiosa",
@@ -313,7 +317,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "mantis-religiosa"
+  "archivo": "mantis-religiosa",
+  "orden": "Mantodea"
  },
  {
   "nombre": "Mariposa monarca",
@@ -321,7 +326,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "danaus-plexippus"
+  "archivo": "danaus-plexippus",
+  "orden": "Lepidoptera"
  },
  {
   "nombre": "Tarántula europea",
@@ -529,7 +535,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "morpho-menelaus"
+  "archivo": "morpho-menelaus",
+  "orden": "Lepidoptera"
  },
  {
   "nombre": "Langosta del desierto",
@@ -537,7 +544,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "schistocerca-gregaria"
+  "archivo": "schistocerca-gregaria",
+  "orden": "Orthoptera"
  },
  {
   "nombre": "Hormiga cortadora de hojas",
@@ -545,7 +553,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "atta-cephalotes"
+  "archivo": "atta-cephalotes",
+  "orden": "Hymenoptera"
  },
  {
   "nombre": "Escarabajo hércules",
@@ -553,7 +562,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "dynastes-hercules"
+  "archivo": "dynastes-hercules",
+  "orden": "Coleoptera"
  },
  {
   "nombre": "Termita constructora africana",
@@ -561,7 +571,8 @@
   "grupo": "insectos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "macrotermes-bellicosus"
+  "archivo": "macrotermes-bellicosus",
+  "orden": "Blattodea"
  },
  {
   "nombre": "Tarántula Goliat",
@@ -1937,5 +1948,194 @@
   "lote": "Peces del mundo · un representante por orden",
   "estado": "borrador",
   "archivo": "polyprion-americanus"
+ },
+ {
+  "nombre": "Cigarra común",
+  "cientifico": "Cicada orni",
+  "grupo": "insectos",
+  "orden": "Hemiptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cicada-orni"
+ },
+ {
+  "nombre": "Sírfido de banda doble",
+  "cientifico": "Episyrphus balteatus",
+  "grupo": "insectos",
+  "orden": "Diptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "episyrphus-balteatus"
+ },
+ {
+  "nombre": "Emperador",
+  "cientifico": "Anax imperator",
+  "grupo": "insectos",
+  "orden": "Odonata",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "anax-imperator"
+ },
+ {
+  "nombre": "Hormiga león",
+  "cientifico": "Euroleon nostras",
+  "grupo": "insectos",
+  "orden": "Neuroptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "euroleon-nostras"
+ },
+ {
+  "nombre": "Frigánea grande",
+  "cientifico": "Phryganea grandis",
+  "grupo": "insectos",
+  "orden": "Trichoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "phryganea-grandis"
+ },
+ {
+  "nombre": "Efímera",
+  "cientifico": "Ephemera danica",
+  "grupo": "insectos",
+  "orden": "Ephemeroptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "ephemera-danica"
+ },
+ {
+  "nombre": "Insecto palo espinoso",
+  "cientifico": "Extatosoma tiaratum",
+  "grupo": "insectos",
+  "orden": "Phasmida",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "extatosoma-tiaratum"
+ },
+ {
+  "nombre": "Tijereta de playa",
+  "cientifico": "Labidura riparia",
+  "grupo": "insectos",
+  "orden": "Dermaptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "labidura-riparia"
+ },
+ {
+  "nombre": "Piojo humano",
+  "cientifico": "Pediculus humanus",
+  "grupo": "insectos",
+  "orden": "Psocodea",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pediculus-humanus"
+ },
+ {
+  "nombre": "Perla",
+  "cientifico": "Perla marginata",
+  "grupo": "insectos",
+  "orden": "Plecoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "perla-marginata"
+ },
+ {
+  "nombre": "Megalóptero cornudo",
+  "cientifico": "Corydalus cornutus",
+  "grupo": "insectos",
+  "orden": "Megaloptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "corydalus-cornutus"
+ },
+ {
+  "nombre": "Mosca escorpión",
+  "cientifico": "Panorpa communis",
+  "grupo": "insectos",
+  "orden": "Mecoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "panorpa-communis"
+ },
+ {
+  "nombre": "Pececillo de plata",
+  "cientifico": "Lepisma saccharinum",
+  "grupo": "insectos",
+  "orden": "Zygentoma",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "lepisma-saccharinum"
+ },
+ {
+  "nombre": "Trips occidental de las flores",
+  "cientifico": "Frankliniella occidentalis",
+  "grupo": "insectos",
+  "orden": "Thysanoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "frankliniella-occidentalis"
+ },
+ {
+  "nombre": "Saltarín de las rocas",
+  "cientifico": "Petrobius maritimus",
+  "grupo": "insectos",
+  "orden": "Archaeognatha",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "petrobius-maritimus"
+ },
+ {
+  "nombre": "Mosca serpiente",
+  "cientifico": "Xanthostigma xanthostigma",
+  "grupo": "insectos",
+  "orden": "Raphidioptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "xanthostigma-xanthostigma"
+ },
+ {
+  "nombre": "Embióptero mediterráneo",
+  "cientifico": "Haploembia solieri",
+  "grupo": "insectos",
+  "orden": "Embioptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "haploembia-solieri"
+ },
+ {
+  "nombre": "Pulga del gato",
+  "cientifico": "Ctenocephalides felis",
+  "grupo": "insectos",
+  "orden": "Siphonaptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "ctenocephalides-felis"
+ },
+ {
+  "nombre": "Xenos de las avispas",
+  "cientifico": "Xenos vesparum",
+  "grupo": "insectos",
+  "orden": "Strepsiptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "xenos-vesparum"
+ },
+ {
+  "nombre": "Grilloblátido",
+  "cientifico": "Grylloblatta campodeiformis",
+  "grupo": "insectos",
+  "orden": "Notoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "grylloblatta-campodeiformis"
+ },
+ {
+  "nombre": "Zoráptero de Hubbard",
+  "cientifico": "Usazoros hubbardi",
+  "grupo": "insectos",
+  "orden": "Zoraptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "usazoros-hubbardi"
  }
 ]

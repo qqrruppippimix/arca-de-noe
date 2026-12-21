@@ -1,0 +1,17 @@
+{
+  "nombre": "Embióptero mediterráneo",
+  "cientifico": "Haploembia solieri",
+  "grupo": "insectos",
+  "orden": "Embioptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto pequeño, alargado y oscuro que vive en túneles de seda. Representa a los embiópteros.",
+  "habitat": "Bajo piedras y en grietas de zonas secas del Mediterráneo.",
+  "dieta": "Hojas secas, líquenes y musgo.",
+  "medidas": "Alrededor de 1 cm de largo",
+  "curiosidades": [
+    "Teje seda con glándulas de las patas delanteras, algo único entre los insectos.",
+    "Pasa casi toda la vida dentro de sus galerías de seda."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

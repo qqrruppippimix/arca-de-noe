@@ -1,0 +1,17 @@
+{
+  "nombre": "Hormiga león",
+  "cientifico": "Euroleon nostras",
+  "grupo": "insectos",
+  "orden": "Neuroptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "De adulto parece una libélula de alas delicadas; de larva es un cazador escondido en la arena. Representa a los neurópteros: crisopas y hormigas león.",
+  "habitat": "Suelos arenosos y secos, a menudo al abrigo de rocas o tejados, en Europa.",
+  "dieta": "Las larvas atrapan hormigas y otros insectos; los adultos comen polen y pequeños insectos.",
+  "medidas": "Unos 3 cm de envergadura",
+  "curiosidades": [
+    "La larva cava un embudo en la arena y lanza granos a las hormigas para que resbalen hasta el fondo.",
+    "Su larva no tiene ano: guarda los desechos hasta que se convierte en adulto."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

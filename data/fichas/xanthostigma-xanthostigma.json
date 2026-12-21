@@ -1,0 +1,17 @@
+{
+  "nombre": "Mosca serpiente",
+  "cientifico": "Xanthostigma xanthostigma",
+  "grupo": "insectos",
+  "orden": "Raphidioptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto de alas transparentes con un 'cuello' largo que le da aspecto de serpiente. Representa a los rafidiópteros.",
+  "habitat": "Bosques de Europa, en árboles y arbustos.",
+  "dieta": "Pulgones y otros insectos pequeños; sus larvas cazan bajo la corteza.",
+  "medidas": "Alrededor de 1,5 cm de largo",
+  "curiosidades": [
+    "Levanta la cabeza sobre el largo tórax como una serpiente a punto de atacar.",
+    "Sus larvas necesitan pasar un invierno frío para completar su desarrollo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

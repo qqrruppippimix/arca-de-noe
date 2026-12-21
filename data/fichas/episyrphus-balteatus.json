@@ -1,0 +1,17 @@
+{
+  "nombre": "Sírfido de banda doble",
+  "cientifico": "Episyrphus balteatus",
+  "grupo": "insectos",
+  "orden": "Diptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Mosca pequeña con el abdomen a rayas naranjas y negras que imita a una avispa. Representa a los dípteros: moscas y mosquitos, que tienen un solo par de alas.",
+  "habitat": "Jardines, prados y bosques de Europa, Asia y el norte de África.",
+  "dieta": "Los adultos comen néctar y polen; las larvas devoran pulgones.",
+  "medidas": "Alrededor de 1 cm de largo",
+  "curiosidades": [
+    "Cada larva puede comerse cientos de pulgones, así que es una gran aliada de los huertos.",
+    "Cada otoño millones de ellos cruzan los Pirineos en migración."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

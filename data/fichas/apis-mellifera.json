@@ -2,6 +2,7 @@
   "nombre": "Abeja melífera",
   "cientifico": "Apis mellifera",
   "grupo": "insectos",
+  "orden": "Hymenoptera",
   "lote": "Invertebrados esenciales",
   "descripcion": "Insecto social que vive en colonias de miles de individuos: una reina que pone los huevos, obreras que hacen casi todo el trabajo y zánganos que solo sirven para la reproducción. Es una de las grandes polinizadoras de cultivos y plantas silvestres.",
   "habitat": "Prácticamente todo el mundo, en colmenas y también en colonias silvestres dentro de huecos de árboles y rocas.",

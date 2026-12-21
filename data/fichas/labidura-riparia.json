@@ -1,0 +1,17 @@
+{
+  "nombre": "Tijereta de playa",
+  "cientifico": "Labidura riparia",
+  "grupo": "insectos",
+  "orden": "Dermaptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "La mayor tijereta de Europa, de color pardo claro, con unas grandes pinzas en la punta del abdomen. Representa a los dermápteros, las tijeretas.",
+  "habitat": "Playas, riberas arenosas y suelos sueltos de casi todo el mundo.",
+  "dieta": "Insectos, larvas y otros pequeños animales que caza de noche.",
+  "medidas": "Unos 2,5–3 cm de largo",
+  "curiosidades": [
+    "Pese a la leyenda, las tijeretas no se meten en los oídos de las personas.",
+    "La madre cuida de sus huevos y de las crías recién nacidas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

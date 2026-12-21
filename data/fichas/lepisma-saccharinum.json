@@ -1,0 +1,17 @@
+{
+  "nombre": "Pececillo de plata",
+  "cientifico": "Lepisma saccharinum",
+  "grupo": "insectos",
+  "orden": "Zygentoma",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto pequeño, plateado y sin alas, con tres filamentos en la cola. Representa a los cigentomos, insectos primitivos que nunca tuvieron alas.",
+  "habitat": "Casas, bibliotecas y lugares húmedos y oscuros de todo el mundo.",
+  "dieta": "Almidón, papel, pegamento y restos de comida.",
+  "medidas": "Alrededor de 1 cm de largo",
+  "curiosidades": [
+    "Puede vivir varios años y aguantar meses sin comer.",
+    "Sigue mudando la piel durante toda su vida, incluso de adulto."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

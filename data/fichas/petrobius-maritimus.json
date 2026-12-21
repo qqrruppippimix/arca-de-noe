@@ -1,0 +1,17 @@
+{
+  "nombre": "Saltarín de las rocas",
+  "cientifico": "Petrobius maritimus",
+  "grupo": "insectos",
+  "orden": "Archaeognatha",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto pequeño y alargado con escamas grises y largas antenas, que salta con un golpe de cola. Representa a los arqueognatos, de los insectos más primitivos.",
+  "habitat": "Rocas y acantilados de las costas atlánticas de Europa.",
+  "dieta": "Algas, líquenes y restos vegetales.",
+  "medidas": "Alrededor de 1–1,3 cm de largo",
+  "curiosidades": [
+    "Su linaje es anterior a la aparición de las alas en los insectos.",
+    "Salta varios centímetros doblando de golpe el abdomen."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

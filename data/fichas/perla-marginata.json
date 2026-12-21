@@ -1,0 +1,17 @@
+{
+  "nombre": "Perla",
+  "cientifico": "Perla marginata",
+  "grupo": "insectos",
+  "orden": "Plecoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto alargado de alas plegadas sobre el cuerpo, que vive junto a ríos de montaña. Representa a los plecópteros.",
+  "habitat": "Arroyos y ríos de montaña de aguas frías y limpias en Europa.",
+  "dieta": "Las ninfas cazan larvas de otros insectos; los adultos comen poco o nada.",
+  "medidas": "Unos 2–3 cm de largo",
+  "curiosidades": [
+    "Sus ninfas solo viven en aguas muy limpias, por eso sirven para medir la salud de los ríos.",
+    "Los adultos vuelan mal y suelen quedarse en las piedras de la orilla."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

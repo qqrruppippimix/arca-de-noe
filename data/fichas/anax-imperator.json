@@ -1,0 +1,17 @@
+{
+  "nombre": "Emperador",
+  "cientifico": "Anax imperator",
+  "grupo": "insectos",
+  "orden": "Odonata",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Una de las libélulas más grandes de Europa, con el tórax verde y el abdomen azul. Representa a los odonatos: libélulas y caballitos del diablo.",
+  "habitat": "Charcas, lagunas y ríos lentos de Europa, África y Asia.",
+  "dieta": "Insectos voladores que caza al vuelo; sus larvas acuáticas comen renacuajos y peces pequeños.",
+  "medidas": "Unos 7–8 cm de largo y 10 cm de envergadura",
+  "curiosidades": [
+    "Sus larvas atrapan las presas disparando una 'máscara' plegable con pinzas.",
+    "Puede comer en pleno vuelo sin posarse."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

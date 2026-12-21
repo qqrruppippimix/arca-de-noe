@@ -1,0 +1,17 @@
+{
+  "nombre": "Grilloblátido",
+  "cientifico": "Grylloblatta campodeiformis",
+  "grupo": "insectos",
+  "orden": "Notoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto pálido y sin alas que vive en la nieve y el hielo de alta montaña. Representa a los notópteros.",
+  "habitat": "Montañas del noroeste de Norteamérica, cerca de glaciares y neveros.",
+  "dieta": "Insectos muertos que caen sobre la nieve y restos vegetales.",
+  "medidas": "Unos 2–3 cm de largo",
+  "curiosidades": [
+    "Está activo a temperaturas cercanas a 0 °C.",
+    "El calor de una mano humana puede bastar para matarlo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

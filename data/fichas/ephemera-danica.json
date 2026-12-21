@@ -1,0 +1,17 @@
+{
+  "nombre": "Efímera",
+  "cientifico": "Ephemera danica",
+  "grupo": "insectos",
+  "orden": "Ephemeroptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto delicado de alas transparentes y tres largos filamentos en la cola. Representa a los efemerópteros, famosos por su vida adulta brevísima.",
+  "habitat": "Ríos y lagos de aguas limpias de Europa.",
+  "dieta": "Las ninfas comen restos vegetales del fondo; los adultos no comen nada.",
+  "medidas": "Unos 2 cm de cuerpo, más los filamentos",
+  "curiosidades": [
+    "Pasa uno o dos años como ninfa en el fondo del río, pero de adulto vive solo un día o dos.",
+    "Es el único insecto que muda de piel ya con alas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

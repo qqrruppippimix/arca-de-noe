@@ -1,0 +1,17 @@
+{
+  "nombre": "Megalóptero cornudo",
+  "cientifico": "Corydalus cornutus",
+  "grupo": "insectos",
+  "orden": "Megaloptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto enorme de alas grandes; los machos tienen unas mandíbulas larguísimas como cuernos. Representa a los megalópteros.",
+  "habitat": "Ríos y arroyos de corriente rápida del este de Norteamérica.",
+  "dieta": "Las larvas, acuáticas, cazan insectos y pequeños peces; los adultos apenas comen.",
+  "medidas": "Hasta unos 13 cm de envergadura",
+  "curiosidades": [
+    "Las mandíbulas del macho pueden medir la mitad de su cuerpo, pero las usa para cortejar, no para morder.",
+    "Sus larvas se usan como cebo para pescar."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

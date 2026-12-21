@@ -1,0 +1,17 @@
+{
+  "nombre": "Cigarra común",
+  "cientifico": "Cicada orni",
+  "grupo": "insectos",
+  "orden": "Hemiptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto robusto de alas transparentes con manchas oscuras, famoso por su canto en verano. Representa a los hemípteros: chinches, pulgones y cigarras, todos con un pico para chupar savia o jugos.",
+  "habitat": "Pinares, olivares y matorrales de la región mediterránea.",
+  "dieta": "Savia de árboles y arbustos, que chupa con su pico.",
+  "medidas": "Unos 2,5–3 cm de largo",
+  "curiosidades": [
+    "Solo cantan los machos, haciendo vibrar unas membranas del abdomen.",
+    "Sus larvas pasan varios años bajo tierra chupando savia de las raíces antes de salir."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

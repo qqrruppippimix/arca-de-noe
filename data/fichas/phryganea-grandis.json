@@ -1,0 +1,17 @@
+{
+  "nombre": "Frigánea grande",
+  "cientifico": "Phryganea grandis",
+  "grupo": "insectos",
+  "orden": "Trichoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto parecido a una polilla, con las alas cubiertas de pelillos. Representa a los tricópteros, cuyas larvas viven en el agua dentro de un estuche.",
+  "habitat": "Lagos, charcas y ríos lentos de Europa y el norte de Asia.",
+  "dieta": "Las larvas comen plantas acuáticas y pequeños animales; los adultos apenas se alimentan.",
+  "medidas": "Hasta unos 6 cm de envergadura",
+  "curiosidades": [
+    "Su larva se construye un tubo protector pegando trocitos de hoja en espiral con seda.",
+    "Es uno de los tricópteros más grandes de Europa."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

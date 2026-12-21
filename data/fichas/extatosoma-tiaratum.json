@@ -1,0 +1,17 @@
+{
+  "nombre": "Insecto palo espinoso",
+  "cientifico": "Extatosoma tiaratum",
+  "grupo": "insectos",
+  "orden": "Phasmida",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto grande cubierto de espinas que imita a un puñado de hojas secas. Representa a los fásmidos: insectos palo e insectos hoja.",
+  "habitat": "Bosques de eucaliptos del este de Australia y Nueva Guinea.",
+  "dieta": "Hojas de eucalipto y de otros árboles.",
+  "medidas": "Las hembras alcanzan unos 20 cm",
+  "curiosidades": [
+    "Las hembras pueden tener crías sin necesidad de machos.",
+    "Sus huevos imitan semillas y las hormigas se los llevan a su nido, donde están a salvo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

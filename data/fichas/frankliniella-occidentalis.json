@@ -1,0 +1,17 @@
+{
+  "nombre": "Trips occidental de las flores",
+  "cientifico": "Frankliniella occidentalis",
+  "grupo": "insectos",
+  "orden": "Thysanoptera",
+  "lote": "Insectos del mundo · un representante por orden",
+  "descripcion": "Insecto diminuto y alargado con alas finas bordeadas de flecos. Representa a los tisanópteros, los trips.",
+  "habitat": "Originario del oeste de Norteamérica; hoy está en cultivos e invernaderos de todo el mundo.",
+  "dieta": "Células de hojas, flores y polen, que raspa y chupa.",
+  "medidas": "Unos 1–2 mm de largo",
+  "curiosidades": [
+    "Su nombre de orden significa 'alas con flecos'.",
+    "Es una plaga agrícola porque transmite virus a plantas como el tomate."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
