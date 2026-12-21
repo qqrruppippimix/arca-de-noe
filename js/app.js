@@ -1,5 +1,18 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
 import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js';
+
+// Iconos de los títulos de sección de la portada (dibujo de línea, toman el color del texto)
+const SEC_ICONS = {
+  vertebrados: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 24c3-7 10-9 15-5.5v11C14 33 7 31 4 24z"/><circle cx="10" cy="22.5" r="1.4" fill="currentColor" stroke="none"/>
+    <path d="M19 24h19"/>
+    <path d="M23 24c1-4 2.5-6.5 4-8M23 24c1 4 2.5 6.5 4 8M28 24c1-3.5 2-5.5 3.5-7M28 24c1 3.5 2 5.5 3.5 7M33 24c.8-2.5 1.6-4 2.8-5M33 24c.8 2.5 1.6 4 2.8 5"/>
+    <path d="M38 24l7-7-2 7 2 7z"/></svg>`,
+  invertebrados: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 15v22"/><path d="M24 16c-1-4-3-6-6-7M24 16c1-4 3-6 6-7"/>
+    <path d="M22.5 21C16 10 5 9 6 18c.6 5 8 7.5 16.5 5"/><path d="M25.5 21C32 10 43 9 42 18c-.6 5-8 7.5-16.5 5"/>
+    <path d="M22.5 26c-7 0-12 5-9.5 10 2 3.5 7 1.5 9.5-4"/><path d="M25.5 26c7 0 12 5 9.5 10-2 3.5-7 1.5-9.5-4"/></svg>`,
+};
 import * as api from './api.js';
 import { cacheClear } from './cache.js';
 import {
@@ -78,7 +91,10 @@ async function homeView(t) {
   </section>
   ${SECTIONS.map((sec, i) => `
   <section class="wrap groups-block ${i ? 'inv' : ''}">
-    <h2 class="sec-title">${esc(sec.name)}</h2><p class="sec-blurb">${esc(sec.blurb)}</p>
+    <div class="sec-head">
+      <span class="sec-icon" aria-hidden="true">${SEC_ICONS[sec.slug] || ''}</span>
+      <div><h2 class="sec-title">${esc(sec.name)}</h2><p class="sec-blurb">${esc(sec.blurb)}</p></div>
+    </div>
     <div class="groups ${i ? 'small' : ''}">
     ${GROUPS.filter(g => g.section === sec.slug).map(g => `
       <a class="group" href="#/grupo/${g.slug}" id="g-${g.slug}">
