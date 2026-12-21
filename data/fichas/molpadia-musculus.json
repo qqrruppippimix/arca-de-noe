@@ -1,0 +1,17 @@
+{
+  "nombre": "Pepino de mar con cola",
+  "cientifico": "Molpadia musculus",
+  "grupo": "equinodermos",
+  "orden": "Molpadida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Pepino de mar grueso que se estrecha en una especie de cola. No tiene pies ambulacrales y vive enterrado en el fango.",
+  "habitat": "Fondos profundos de los océanos de todo el mundo.",
+  "dieta": "Fango rico en materia orgánica.",
+  "medidas": "Unos 15 cm",
+  "curiosidades": [
+    "Vive cabeza abajo dentro del sedimento, con la cola hacia arriba.",
+    "Los molpádidos son de los pepinos de mar mejor adaptados a excavar."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

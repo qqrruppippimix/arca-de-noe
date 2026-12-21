@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo corazón",
+  "cientifico": "Echinocardium cordatum",
+  "grupo": "equinodermos",
+  "orden": "Spatangoida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo irregular en forma de corazón, cubierto de espinas finas que parecen pelo. Vive enterrado en la arena.",
+  "habitat": "Mares templados de todo el mundo, en fondos de arena.",
+  "dieta": "Materia orgánica mezclada con la arena.",
+  "medidas": "Hasta unos 9 cm",
+  "curiosidades": [
+    "Se entierra a unos 15 cm y mantiene un tubo abierto hasta la superficie para respirar.",
+    "Sus caparazones vacíos y blanquecinos aparecen a menudo en las playas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

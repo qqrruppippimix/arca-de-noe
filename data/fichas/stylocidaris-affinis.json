@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo lápiz del Mediterráneo",
+  "cientifico": "Stylocidaris affinis",
+  "grupo": "equinodermos",
+  "orden": "Cidaroida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo con pocas espinas, gruesas y largas, a menudo cubiertas de algas, esponjas y otros pequeños organismos.",
+  "habitat": "Mediterráneo y Atlántico oriental, en fondos de cascajo y fango, sobre todo por debajo de 30 m.",
+  "dieta": "Omnívoro: algas, esponjas y restos orgánicos.",
+  "medidas": "Caparazón de unos 4 cm",
+  "curiosidades": [
+    "Los cidaroideos son el linaje más antiguo de erizos vivos: sobrevivieron a la gran extinción del Pérmico.",
+    "Sus espinas grandes no tienen piel por encima, y por eso otros organismos crecen sobre ellas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

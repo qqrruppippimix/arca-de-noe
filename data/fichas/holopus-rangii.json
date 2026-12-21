@@ -1,0 +1,17 @@
+{
+  "nombre": "Holopo del Caribe",
+  "cientifico": "Holopus rangii",
+  "grupo": "equinodermos",
+  "orden": "Cyrtocrinida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Crinoideo diminuto y robusto, sin tallo, cementado directamente a la roca por la base de su cáliz. Sus brazos cortos y gruesos se cierran sobre la boca como un puño.",
+  "habitat": "Laderas rocosas profundas de las Antillas, en el Caribe.",
+  "dieta": "Partículas que caen o arrastra la corriente.",
+  "medidas": "Pocos centímetros",
+  "curiosidades": [
+    "Se describió en 1837 y durante mucho tiempo apenas se conocieron unos pocos ejemplares.",
+    "Su orden es conocido sobre todo por fósiles desde la era de los dinosaurios."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

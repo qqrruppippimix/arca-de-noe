@@ -1,0 +1,17 @@
+{
+  "nombre": "Pepino serpiente",
+  "cientifico": "Synapta maculata",
+  "grupo": "equinodermos",
+  "orden": "Apodida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Pepino de mar larguísimo y fino, de cuerpo blando y sin pies ambulacrales, que parece una serpiente moteada.",
+  "habitat": "Indopacífico, en arena y praderas marinas poco profundas.",
+  "dieta": "Restos orgánicos del sedimento, que recoge con tentáculos plumosos.",
+  "medidas": "Puede superar los 2 m",
+  "curiosidades": [
+    "Su piel lleva diminutas piezas en forma de ancla que se pegan a los dedos.",
+    "Es uno de los pepinos de mar más largos del mundo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

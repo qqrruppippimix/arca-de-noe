@@ -1,0 +1,17 @@
+{
+  "nombre": "Ofiura de arena",
+  "cientifico": "Ophiura ophiura",
+  "grupo": "equinodermos",
+  "orden": "Ophiurida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Ofiura de disco aplanado, pardo o rojizo, con brazos rígidos y cortos de espinas pegadas. Vive semienterrada en el fondo blando.",
+  "habitat": "Atlántico nororiental y Mediterráneo, en arena y fango hasta unos 200 m.",
+  "dieta": "Carroñera y depredadora de pequeños invertebrados; también come restos orgánicos.",
+  "medidas": "Disco de unos 3 cm",
+  "curiosidades": [
+    "En el mar del Norte es uno de los animales más abundantes del fondo.",
+    "Tiene una fila de pequeñas papilas como un peine en la base de cada brazo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

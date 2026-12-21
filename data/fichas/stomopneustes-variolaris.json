@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo excavador del Índico",
+  "cientifico": "Stomopneustes variolaris",
+  "grupo": "equinodermos",
+  "orden": "Stomopneustoida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo negro de espinas robustas que vive en costas batidas por el oleaje.",
+  "habitat": "Océano Índico, en orillas rocosas poco profundas.",
+  "dieta": "Algas.",
+  "medidas": "Caparazón de unos 10 cm",
+  "curiosidades": [
+    "Excava agujeros en la roca en los que se encaja para resistir el oleaje.",
+    "Es uno de los pocos representantes vivos de su orden."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

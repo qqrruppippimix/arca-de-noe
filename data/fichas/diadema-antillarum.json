@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo diadema",
+  "cientifico": "Diadema antillarum",
+  "grupo": "equinodermos",
+  "orden": "Diadematoida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo negro con espinas finísimas y muy largas, que pinchan y se rompen dentro de la piel. Es un herbívoro clave de los arrecifes.",
+  "habitat": "Caribe y Atlántico occidental tropical, en arrecifes y praderas poco profundas.",
+  "dieta": "Algas, que raspa del fondo y mantiene a raya en los arrecifes de coral.",
+  "medidas": "Caparazón de unos 10 cm; espinas de hasta 30 cm",
+  "curiosidades": [
+    "En 1983 una mortandad masiva mató a casi todos los erizos diadema del Caribe, y las algas invadieron muchos arrecifes.",
+    "Detecta sombras y apunta las espinas hacia ellas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

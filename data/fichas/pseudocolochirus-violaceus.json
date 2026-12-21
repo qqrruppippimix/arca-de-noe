@@ -1,0 +1,17 @@
+{
+  "nombre": "Manzana de mar",
+  "cientifico": "Pseudocolochirus violaceus",
+  "grupo": "equinodermos",
+  "orden": "Dendrochirotida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Pepino de mar muy colorido, con cuerpo violeta, rojo o amarillo y una corona de tentáculos ramificados que extiende para alimentarse.",
+  "habitat": "Indopacífico occidental, de Indonesia a Australia, en arrecifes poco profundos.",
+  "dieta": "Plancton, que atrapa con los tentáculos y lleva a la boca uno a uno.",
+  "medidas": "Hasta unos 18 cm",
+  "curiosidades": [
+    "Si se estresa puede liberar al agua una toxina, la holoturina, peligrosa en un acuario.",
+    "Mete los tentáculos en la boca de uno en uno, como quien se chupa los dedos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo de fuego",
+  "cientifico": "Asthenosoma varium",
+  "grupo": "equinodermos",
+  "orden": "Echinothurioida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo de caparazón blando y flexible, de color rojo o violeta, con espinas cortas rematadas por pequeñas bolsas de veneno.",
+  "habitat": "Indopacífico, en fondos de arena y cascajo de los arrecifes.",
+  "dieta": "Algas y restos orgánicos.",
+  "medidas": "Hasta unos 20 cm",
+  "curiosidades": [
+    "Su picadura es muy dolorosa.",
+    "Entre sus espinas vive a salvo una pequeña gamba, la gamba de Coleman."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

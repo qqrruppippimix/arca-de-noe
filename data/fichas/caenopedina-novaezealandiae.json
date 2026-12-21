@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo pedínido de Nueva Zelanda",
+  "cientifico": "Caenopedina novaezealandiae",
+  "grupo": "equinodermos",
+  "orden": "Pedinoida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo regular de aguas profundas, con espinas largas y finas.",
+  "habitat": "Fondos profundos alrededor de Nueva Zelanda.",
+  "dieta": "Materia orgánica y pequeños organismos del fondo.",
+  "medidas": "Pocos centímetros",
+  "curiosidades": [
+    "Su género es el único superviviente de un orden que se remonta a la época de los dinosaurios.",
+    "Se conoce sobre todo por ejemplares dragados."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

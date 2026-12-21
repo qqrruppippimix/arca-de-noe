@@ -1,0 +1,17 @@
+{
+  "nombre": "Ofiura gelatinosa",
+  "cientifico": "Ophioscolex glacialis",
+  "grupo": "equinodermos",
+  "orden": "Ophioscolecida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Ofiura de cuerpo blando, cubierta por una piel gruesa que oculta las placas y gran parte de las espinas.",
+  "habitat": "Aguas frías del Atlántico Norte y el Ártico, en fondos profundos.",
+  "dieta": "Pequeños invertebrados y restos orgánicos.",
+  "medidas": "Disco de 2 a 3 cm",
+  "curiosidades": [
+    "Su orden es uno de los más pequeños de las ofiuras.",
+    "Su piel blanda la distingue a primera vista de las ofiuras acorazadas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

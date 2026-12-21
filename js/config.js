@@ -288,6 +288,24 @@ export const TREE = [
       ['Multivalvulida', 'Mixozoos multivalvos'],
     ],
   },
+  {
+    grupo: 'equinodermos', titulo: 'Órdenes de equinodermos',
+    ordenes: [
+      ['Comatulida', 'Comátulas'], ['Isocrinida', 'Lirios de mar con tallo'], ['Cyrtocrinida', 'Crinoideos cirtocrínidos'],
+      ['Hyocrinida', 'Lirios de mar abisales'], ['Forcipulatida', 'Estrellas forcipuladas'], ['Valvatida', 'Estrellas valvátidas'],
+      ['Spinulosida', 'Estrellas espinulosas'], ['Paxillosida', 'Estrellas de arena'], ['Velatida', 'Estrellas veladas'],
+      ['Brisingida', 'Estrellas brisíngidas'], ['Peripodida', 'Margaritas de mar'], ['Amphilepidida', 'Ofiuras anfilepídidas'],
+      ['Ophiacanthida', 'Ofiuras ofiacántidas'], ['Euryalida', 'Estrellas cesta'], ['Ophiurida', 'Ofiuras ofiúridas'],
+      ['Ophioscolecida', 'Ofiuras gelatinosas'], ['Ophioleucida', 'Ofiuras ofioleúcidas'], ['Cidaroida', 'Erizos lápiz'],
+      ['Echinothurioida', 'Erizos de caparazón blando'], ['Diadematoida', 'Erizos de espinas largas'], ['Aspidodiadematoida', 'Erizos aspidodiademátidos'],
+      ['Micropygoida', 'Erizos micropígidos'], ['Pedinoida', 'Erizos pedínidos'], ['Salenioida', 'Erizos salénidos'],
+      ['Arbacioida', 'Erizos arbácidos'], ['Stomopneustoida', 'Erizos excavadores'], ['Camarodonta', 'Erizos comunes'],
+      ['Echinoneoida', 'Erizos de boca redonda'], ['Echinolampadacea', 'Dólares de arena y afines'], ['Clypeasteroida', 'Galletas de mar'],
+      ['Holasteroida', 'Erizos abisales'], ['Spatangoida', 'Erizos corazón'], ['Holothuriida', 'Holoturias'],
+      ['Synallactida', 'Holoturias sinaláctidas'], ['Dendrochirotida', 'Pepinos de mar filtradores'], ['Apodida', 'Pepinos de mar sin pies'],
+      ['Molpadida', 'Pepinos de mar con cola'], ['Elasipodida', 'Pepinos de mar abisales'], ['Persiculida', 'Pepinos de mar persicúlidos'],
+    ],
+  },
 ];
 
 // Posición del primer género de cada letra en el Catalogue of Life (169.289 géneros de animales,

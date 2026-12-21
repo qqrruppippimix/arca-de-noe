@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo botella",
+  "cientifico": "Pourtalesia jeffreysi",
+  "grupo": "equinodermos",
+  "orden": "Holasteroida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo abisal de caparazón alargado y fino, con forma parecida a una botella, que se desliza sobre el fango.",
+  "habitat": "Aguas profundas y frías del Ártico y el Atlántico Norte.",
+  "dieta": "Materia orgánica del fango.",
+  "medidas": "Pocos centímetros",
+  "curiosidades": [
+    "Los holasteroideos viven casi todos en el mar profundo; algunos superan los 6000 m.",
+    "Su forma alargada es muy distinta de la de los erizos comunes."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

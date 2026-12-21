@@ -1,0 +1,17 @@
+{
+  "nombre": "Ofiura ofioleúcida",
+  "cientifico": "Ophiernus vallincola",
+  "grupo": "equinodermos",
+  "orden": "Ophioleucida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Ofiura de aguas profundas, de disco pequeño y brazos finos. Pertenece a un orden pequeño definido a partir de estudios de ADN.",
+  "habitat": "Aguas profundas del Atlántico.",
+  "dieta": "Restos orgánicos y pequeños invertebrados del fondo.",
+  "medidas": "Pocos centímetros",
+  "curiosidades": [
+    "Se describió en el siglo XIX a partir de dragados de expediciones oceanográficas.",
+    "Apenas hay fotos de ejemplares vivos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

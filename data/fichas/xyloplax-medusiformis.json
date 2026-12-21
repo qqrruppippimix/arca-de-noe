@@ -1,0 +1,17 @@
+{
+  "nombre": "Margarita de mar",
+  "cientifico": "Xyloplax medusiformis",
+  "grupo": "equinodermos",
+  "orden": "Peripodida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Equinodermo diminuto con forma de disco plano, sin brazos, rodeado por un anillo de pies ambulacrales. Recuerda a una pequeña medusa.",
+  "habitat": "Madera hundida en el fondo del mar frente a Nueva Zelanda, a más de 1000 m de profundidad.",
+  "dieta": "Probablemente bacterias y materia orgánica de la madera en descomposición.",
+  "medidas": "Menos de 1 cm",
+  "curiosidades": [
+    "Se descubrió en 1986 y al principio se creyó que era una clase nueva de equinodermos.",
+    "Hoy se considera una estrella de mar muy modificada."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo negro",
+  "cientifico": "Arbacia lixula",
+  "grupo": "equinodermos",
+  "orden": "Arbacioida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo completamente negro, de espinas largas y afiladas, muy común en las rocas de la costa.",
+  "habitat": "Mediterráneo y Atlántico oriental, en roca muy poco profunda.",
+  "dieta": "Algas calcáreas incrustantes y pequeños animales como balanos.",
+  "medidas": "Caparazón de hasta unos 5 cm",
+  "curiosidades": [
+    "Mucha gente lo llama 'erizo macho' creyendo que es el macho del erizo común, pero es otra especie.",
+    "A diferencia del erizo común, no se cubre con piedrecitas ni conchas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

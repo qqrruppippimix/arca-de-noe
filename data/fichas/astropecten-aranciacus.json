@@ -1,0 +1,17 @@
+{
+  "nombre": "Estrella de arena",
+  "cientifico": "Astropecten aranciacus",
+  "grupo": "equinodermos",
+  "orden": "Paxillosida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Gran estrella de mar de brazos aplanados con un borde de espinas. Pasa el día enterrada en la arena y sale a cazar al atardecer.",
+  "habitat": "Mediterráneo y Atlántico oriental, en fondos de arena y fango hasta unos 200 m.",
+  "dieta": "Moluscos, otros equinodermos y pequeños invertebrados, que se traga enteros.",
+  "medidas": "Hasta unos 50 cm de diámetro",
+  "curiosidades": [
+    "Sus pies ambulacrales no tienen ventosas: son puntiagudos y le sirven para cavar.",
+    "No saca el estómago como otras estrellas; digiere la presa dentro y expulsa las conchas vacías por la boca."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Ofiura espinosa",
+  "cientifico": "Ophiothrix fragilis",
+  "grupo": "equinodermos",
+  "orden": "Amphilepidida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Ofiura de disco pequeño y brazos largos cubiertos de espinas, con colores muy variables: violeta, rojizo, gris o a rayas.",
+  "habitat": "Atlántico nororiental y Mediterráneo, de la costa a unos 150 m.",
+  "dieta": "Partículas en suspensión, que atrapa levantando los brazos, y restos orgánicos.",
+  "medidas": "Disco de unos 2 cm; brazos de hasta unos 10 cm",
+  "curiosidades": [
+    "En algunos fondos se juntan miles por metro cuadrado.",
+    "Suelta un brazo para escapar si un depredador la atrapa, y luego lo regenera."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

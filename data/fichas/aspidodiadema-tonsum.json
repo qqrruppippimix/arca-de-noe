@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo aspidodiademátido",
+  "cientifico": "Aspidodiadema tonsum",
+  "grupo": "equinodermos",
+  "orden": "Aspidodiadematoida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo de aguas profundas, de caparazón pequeño y espinas largas, finas y frágiles.",
+  "habitat": "Aguas profundas del Indopacífico, sobre fondos blandos.",
+  "dieta": "Materia orgánica del fondo.",
+  "medidas": "Caparazón de pocos centímetros",
+  "curiosidades": [
+    "Sus espinas pueden medir varias veces el diámetro del caparazón.",
+    "Es uno de los erizos menos conocidos del planeta."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

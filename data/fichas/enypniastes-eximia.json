@@ -1,0 +1,17 @@
+{
+  "nombre": "Pepino de mar nadador",
+  "cientifico": "Enypniastes eximia",
+  "grupo": "equinodermos",
+  "orden": "Elasipodida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Pepino de mar casi transparente, rojizo, con un velo en la parte delantera que usa como aleta para nadar.",
+  "habitat": "Mar profundo de todo el mundo, de unos 500 m a más de 5000 m.",
+  "dieta": "Sedimento de la superficie del fondo.",
+  "medidas": "Unos 20 cm",
+  "curiosidades": [
+    "Por su aspecto lo apodaron 'el monstruo pollo sin cabeza'.",
+    "Si lo atacan puede soltar piel luminosa que se queda pegada al depredador."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

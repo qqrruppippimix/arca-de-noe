@@ -1,0 +1,17 @@
+{
+  "nombre": "Estrella cesta gigante",
+  "cientifico": "Astrophyton muricatum",
+  "grupo": "equinodermos",
+  "orden": "Euryalida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Ofiura con brazos que se ramifican una y otra vez. De día se enrolla como una bola entre gorgonias y corales; de noche despliega una red en forma de abanico.",
+  "habitat": "Arrecifes del Caribe y el Atlántico occidental tropical, hasta unos 35 m.",
+  "dieta": "Zooplancton, que atrapa con las puntas enroscadas de sus brazos.",
+  "medidas": "Abierta puede pasar de 1 m",
+  "curiosidades": [
+    "Evita la luz: si un buzo la ilumina, se recoge.",
+    "Se sube a lo alto de gorgonias y corales para pescar en la corriente."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

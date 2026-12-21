@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo salénido",
+  "cientifico": "Salenocidaris varispina",
+  "grupo": "equinodermos",
+  "orden": "Salenioida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Pequeño erizo regular de aguas profundas con una gran placa en el centro del dorso, típica de su orden, y espinas de longitudes distintas.",
+  "habitat": "Aguas profundas del Atlántico.",
+  "dieta": "Materia orgánica y pequeños organismos del fondo.",
+  "medidas": "Unos pocos centímetros",
+  "curiosidades": [
+    "La gran placa central del dorso es la marca de los salénidos.",
+    "Su orden fue mucho más diverso en el pasado y hoy reúne pocas especies."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

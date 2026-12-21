@@ -1,0 +1,17 @@
+{
+  "nombre": "Estrella babosa",
+  "cientifico": "Pteraster tesselatus",
+  "grupo": "equinodermos",
+  "orden": "Velatida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Estrella de mar gruesa, de brazos cortos y aspecto inflado, cubierta por una membrana dorsal con poros por la que circula agua.",
+  "habitat": "Pacífico Norte, de Alaska a California, en fondos rocosos desde la costa hasta varios cientos de metros.",
+  "dieta": "Esponjas y otros invertebrados.",
+  "medidas": "Hasta unos 15 cm de diámetro",
+  "curiosidades": [
+    "Cuando la molestan produce una enorme cantidad de moco que ahuyenta a los depredadores.",
+    "La membrana del dorso forma una cámara que bombea agua para respirar."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

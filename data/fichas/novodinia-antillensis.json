@@ -1,0 +1,17 @@
+{
+  "nombre": "Estrella brisíngida del Caribe",
+  "cientifico": "Novodinia antillensis",
+  "grupo": "equinodermos",
+  "orden": "Brisingida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Estrella de aguas profundas con un disco pequeño y muchos brazos larguísimos y finos que mantiene levantados en la corriente, como una cesta abierta.",
+  "habitat": "Aguas profundas del Atlántico occidental y el Caribe.",
+  "dieta": "Pequeños crustáceos y otros animales del plancton, que atrapa con diminutas pinzas de los brazos.",
+  "medidas": "Brazos muy largos en proporción al disco",
+  "curiosidades": [
+    "A diferencia de casi todas las estrellas de mar, caza lo que trae el agua en lugar de recorrer el fondo.",
+    "Sus brazos se rompen con facilidad cuando se la saca del agua."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

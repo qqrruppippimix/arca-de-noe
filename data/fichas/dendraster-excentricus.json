@@ -1,0 +1,17 @@
+{
+  "nombre": "Galleta de mar del Pacífico",
+  "cientifico": "Dendraster excentricus",
+  "grupo": "equinodermos",
+  "orden": "Echinolampadacea",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo irregular con forma de disco plano cubierto de espinas muy cortas, que le dan un tacto aterciopelado. Vive en grandes colonias sobre la arena.",
+  "habitat": "Costa pacífica de Norteamérica, de Alaska a Baja California, en fondos arenosos poco profundos.",
+  "dieta": "Diatomeas, restos orgánicos y pequeñas larvas que atrapa con espinas y pies.",
+  "medidas": "Hasta unos 10 cm de diámetro",
+  "curiosidades": [
+    "En aguas tranquilas se pone de canto, medio enterrada, para capturar partículas.",
+    "Los jóvenes tragan granos de arena pesados para lastrarse y que no se los lleve el oleaje."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Galleta de mar inflada",
+  "cientifico": "Clypeaster rosaceus",
+  "grupo": "equinodermos",
+  "orden": "Clypeasteroida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo irregular grueso y ovalado, con un dibujo en forma de flor de cinco pétalos en el dorso.",
+  "habitat": "Caribe y Atlántico occidental tropical, en arena y praderas marinas poco profundas.",
+  "dieta": "Restos orgánicos y partículas del fondo.",
+  "medidas": "Hasta unos 20 cm",
+  "curiosidades": [
+    "Se cubre con trozos de hierba marina y conchas para esconderse.",
+    "Es mucho más abultada que los dólares de arena, de ahí su nombre."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

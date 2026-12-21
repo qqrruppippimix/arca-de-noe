@@ -1,0 +1,17 @@
+{
+  "nombre": "Estrella roja del Mediterráneo",
+  "cientifico": "Echinaster sepositus",
+  "grupo": "equinodermos",
+  "orden": "Spinulosida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Estrella de mar de color rojo anaranjado intenso, con cinco brazos largos, cilíndricos y de aspecto liso. Es una de las más fáciles de ver buceando en el Mediterráneo.",
+  "habitat": "Mediterráneo y Atlántico oriental, en fondos rocosos y praderas de posidonia, desde la orilla hasta más de 200 m.",
+  "dieta": "Esponjas, películas de microorganismos y materia orgánica del fondo.",
+  "medidas": "Hasta unos 20 cm de diámetro",
+  "curiosidades": [
+    "Puede regenerar brazos perdidos.",
+    "Su color no se pierde con la profundidad: a pocos metros, sin luz roja, se ve casi negra."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

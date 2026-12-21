@@ -1,0 +1,17 @@
+{
+  "nombre": "Comátula rosada",
+  "cientifico": "Antedon bifida",
+  "grupo": "equinodermos",
+  "orden": "Comatulida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Crinoideo sin tallo de adulto, con diez brazos plumosos de color rosa, rojo o amarillo. Se sujeta a las rocas con unos ganchos llamados cirros y puede soltarse y nadar batiendo los brazos.",
+  "habitat": "Costas atlánticas de Europa, desde las islas británicas y Noruega hasta Portugal, en fondos rocosos poco profundos.",
+  "dieta": "Partículas de plancton que atrapa con las ramitas de los brazos y lleva a la boca por unos surcos cubiertos de cilios.",
+  "medidas": "Unos 15 cm de envergadura",
+  "curiosidades": [
+    "De joven vive fijo al fondo sobre un tallito, como un lirio de mar, y después se suelta.",
+    "Si pierde un brazo, lo regenera."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

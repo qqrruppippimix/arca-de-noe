@@ -1,0 +1,17 @@
+{
+  "nombre": "Erizo micropígido",
+  "cientifico": "Micropyga tuberculata",
+  "grupo": "equinodermos",
+  "orden": "Micropygoida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Erizo regular de aguas profundas, con un caparazón aplanado y blando.",
+  "habitat": "Aguas profundas del Indopacífico.",
+  "dieta": "Materia orgánica del fondo.",
+  "medidas": "Pocos centímetros",
+  "curiosidades": [
+    "Su orden tiene una sola familia con un solo género vivo.",
+    "Casi todo lo que se sabe de él procede de ejemplares dragados."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

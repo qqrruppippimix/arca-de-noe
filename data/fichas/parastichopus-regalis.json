@@ -1,0 +1,17 @@
+{
+  "nombre": "Espardeña",
+  "cientifico": "Parastichopus regalis",
+  "grupo": "equinodermos",
+  "orden": "Synallactida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Pepino de mar de cuerpo aplanado, pardo rojizo, con papilas en el dorso y una suela ancha por debajo.",
+  "habitat": "Mediterráneo y Atlántico nororiental, en fondos de arena y fango.",
+  "dieta": "Materia orgánica del sedimento, que traga con la arena.",
+  "medidas": "Hasta unos 30 cm",
+  "curiosidades": [
+    "En Cataluña sus bandas musculares, las 'espardenyes', son uno de los mariscos más caros.",
+    "Al comer sedimento recicla la materia orgánica del fondo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Lirio de mar japonés",
+  "cientifico": "Metacrinus rotundus",
+  "grupo": "equinodermos",
+  "orden": "Isocrinida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Lirio de mar con un largo tallo articulado del que salen verticilos de cirros. La corona de brazos ramificados se abre como un abanico en la corriente para atrapar alimento.",
+  "habitat": "Taludes del sur de Japón y Taiwán, a partir de unos 100 m de profundidad; es uno de los lirios de mar con tallo que viven a menos profundidad.",
+  "dieta": "Plancton y partículas en suspensión.",
+  "medidas": "Tallo de varias decenas de centímetros",
+  "curiosidades": [
+    "Los lirios de mar de su orden pueden soltarse y arrastrarse con los brazos para huir de los erizos que se los comen.",
+    "Por su accesibilidad es uno de los lirios de mar con tallo más estudiados en laboratorio."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

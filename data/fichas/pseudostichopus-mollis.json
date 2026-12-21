@@ -1,0 +1,17 @@
+{
+  "nombre": "Pepino de mar persicúlido",
+  "cientifico": "Pseudostichopus mollis",
+  "grupo": "equinodermos",
+  "orden": "Persiculida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Pepino de mar abisal de cuerpo blando, a menudo cubierto por una capa de partículas del fondo.",
+  "habitat": "Fondos profundos de los océanos.",
+  "dieta": "Materia orgánica del sedimento.",
+  "medidas": "Unos 10 cm",
+  "curiosidades": [
+    "Su orden se describió en 2017 gracias a estudios de ADN.",
+    "La capa de sedimento que lo cubre le sirve de camuflaje."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

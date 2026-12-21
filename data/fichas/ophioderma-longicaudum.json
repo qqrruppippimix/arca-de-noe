@@ -1,0 +1,17 @@
+{
+  "nombre": "Ofiura de cola larga",
+  "cientifico": "Ophioderma longicaudum",
+  "grupo": "equinodermos",
+  "orden": "Ophiacanthida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Ofiura grande, de disco liso y brazos largos y flexibles de color pardo, a menudo anillados. Es de las más comunes bajo las piedras del Mediterráneo.",
+  "habitat": "Mediterráneo y Atlántico oriental, en fondos rocosos y praderas marinas poco profundas.",
+  "dieta": "Carroña, pequeños animales y restos orgánicos.",
+  "medidas": "Brazos de hasta unos 15 cm",
+  "curiosidades": [
+    "Las ofiuras se mueven con los brazos, como si remaran, y son mucho más rápidas que las estrellas de mar.",
+    "De noche sale de su escondite para buscar comida."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

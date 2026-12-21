@@ -1,0 +1,17 @@
+{
+  "nombre": "Lirio de mar abisal del Pacífico",
+  "cientifico": "Ptilocrinus pinnatus",
+  "grupo": "equinodermos",
+  "orden": "Hyocrinida",
+  "lote": "Equinodermos del mundo · un representante por orden",
+  "descripcion": "Lirio de mar de aguas muy profundas, con un tallo largo y liso, sin cirros, que sostiene una pequeña corona de cinco brazos con pínnulas.",
+  "habitat": "Fondos profundos del Pacífico nororiental.",
+  "dieta": "Partículas orgánicas en suspensión.",
+  "medidas": "Corona de pocos centímetros sobre un tallo fino",
+  "curiosidades": [
+    "Los hiocrínidos solo viven en el mar profundo.",
+    "A diferencia de los lirios de mar isocrínidos, su tallo no tiene cirros."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
