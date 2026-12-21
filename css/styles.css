@@ -253,8 +253,8 @@ body.drawer-open { overflow: hidden; }
 /* ---- Pie ---- */
 .foot { position: relative; isolation: isolate; overflow: hidden; background: var(--sea); color: #e6efee; margin-top: 40px; }
 /* Imagen de fondo vista a través del azul semitransparente */
-.foot::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('../img/footer-fondo.webp') center 60% / cover no-repeat; }
-.foot::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(14 59 67 / .5); }
+.foot::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('../img/footer-fondo.webp') center 60% / cover no-repeat; filter: saturate(.7) contrast(1.08) brightness(.85) sepia(.08); }
+.foot::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 80% 140% at 50% 50%, rgb(8 34 39 / .5), rgb(8 34 39 / .75)); }
 .foot-in p, .foot-in a { text-shadow: 0 1px 2px rgb(0 0 0 / .8), 0 1px 8px rgb(0 0 0 / .7); }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding-block: 24px; font-size: 15px; }
 .foot-in p { flex: 1 1 280px; }
