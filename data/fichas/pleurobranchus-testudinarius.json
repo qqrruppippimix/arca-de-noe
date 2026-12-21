@@ -1,0 +1,17 @@
+{
+  "nombre": "Pleurobranco tortuga",
+  "cientifico": "Pleurobranchus testudinarius",
+  "grupo": "moluscos",
+  "orden": "Pleurobranchida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Gran babosa marina anaranjada con un dibujo de polígonos como el caparazón de una tortuga. Representa a los pleurobránquidos.",
+  "habitat": "Fondos rocosos y arenosos del Mediterráneo y el Atlántico oriental.",
+  "dieta": "Ascidias y otros invertebrados.",
+  "medidas": "Puede superar los 20 cm",
+  "curiosidades": [
+    "Su nombre, testudinarius, se refiere a su parecido con una tortuga.",
+    "Los pleurobranquios segregan ácido por la piel para defenderse."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Almeja toldo",
+  "cientifico": "Solemya velum",
+  "grupo": "moluscos",
+  "orden": "Solemyida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Almeja frágil cuya cubierta exterior sobresale del borde como un toldo con flecos. Representa a los solémidos.",
+  "habitat": "Madrigueras en forma de Y en fondos de arena fangosa y praderas marinas de la costa atlántica de Norteamérica.",
+  "dieta": "Casi no come: vive de las bacterias que lleva en las branquias, que fabrican alimento a partir del azufre.",
+  "medidas": "Unos 2–2,5 cm",
+  "curiosidades": [
+    "Tiene el aparato digestivo muy reducido gracias a sus bacterias.",
+    "Nada a chorro, abriendo y cerrando las valvas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

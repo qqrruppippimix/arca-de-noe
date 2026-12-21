@@ -1,0 +1,17 @@
+{
+  "nombre": "Caracol trompo rugoso",
+  "cientifico": "Euchelus asper",
+  "grupo": "moluscos",
+  "orden": "Seguenziida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Pequeño caracol en forma de trompo con cordones de bultitos en espiral. Representa a los seguénzidos.",
+  "habitat": "Costas rocosas del Indo-Pacífico.",
+  "dieta": "Algas y películas microbianas que raspa de las rocas.",
+  "medidas": "Unos 1–2 cm",
+  "curiosidades": [
+    "Su orden reúne sobre todo caracoles diminutos de las profundidades; este es de los pocos de aguas someras.",
+    "Se esconde bajo las piedras durante el día."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

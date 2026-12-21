@@ -1,0 +1,17 @@
+{
+  "nombre": "Neopilina",
+  "cientifico": "Neopilina galatheae",
+  "grupo": "moluscos",
+  "orden": "Neopilinida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Molusco de concha única en forma de gorro aplanado. Representa a los monoplacóforos, un grupo que solo se conocía por fósiles hasta que apareció vivo en el fondo del océano.",
+  "habitat": "Llanuras abisales del Pacífico oriental, a más de 3.500 m de profundidad.",
+  "dieta": "Restos orgánicos y organismos diminutos del fango.",
+  "medidas": "Unos 3–4 cm de diámetro",
+  "curiosidades": [
+    "La expedición danesa Galathea la sacó del fondo frente a Costa Rica en 1952; se creía que su grupo llevaba unos 375 millones de años extinguido.",
+    "Repite varios órganos, como las branquias, en pares a lo largo del cuerpo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Calamar vampiro",
+  "cientifico": "Vampyroteuthis infernalis",
+  "grupo": "moluscos",
+  "orden": "Vampyromorpha",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Cefalópodo oscuro con una membrana entre los brazos, como una capa. No es pulpo ni calamar: representa a los vampiromorfos, un orden con una sola especie viva.",
+  "habitat": "Aguas profundas pobres en oxígeno de mares tropicales y templados de todo el mundo.",
+  "dieta": "Nieve marina: restos que caen desde la superficie, que atrapa con dos filamentos.",
+  "medidas": "Unos 30 cm",
+  "curiosidades": [
+    "Pese a su nombre, no chupa sangre: es de los pocos cefalópodos que no cazan.",
+    "Cuando se asusta, se da la vuelta y se envuelve en su capa."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

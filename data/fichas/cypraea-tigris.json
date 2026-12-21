@@ -1,0 +1,17 @@
+{
+  "nombre": "Porcelana tigre",
+  "cientifico": "Cypraea tigris",
+  "grupo": "moluscos",
+  "orden": "Littorinimorpha",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracol de concha muy brillante, abombada y con manchas oscuras. Representa a los litorinimorfos.",
+  "habitat": "Arrecifes de coral del Indo-Pacífico.",
+  "dieta": "Algas, esponjas y pequeños invertebrados.",
+  "medidas": "Hasta unos 10–15 cm",
+  "curiosidades": [
+    "Cubre la concha con el manto, que la mantiene limpia y brillante.",
+    "Otras porcelanas se usaron como moneda en Asia y África durante siglos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

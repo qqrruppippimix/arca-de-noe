@@ -1,0 +1,17 @@
+{
+  "nombre": "Lima espinosa",
+  "cientifico": "Lima lima",
+  "grupo": "moluscos",
+  "orden": "Limida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Bivalvo blanco con costillas espinosas y una franja de tentáculos que asoman entre las valvas. Representa a los límidos.",
+  "habitat": "Grietas y huecos de rocas en mares cálidos del Atlántico, el Mediterráneo y el Indo-Pacífico.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Unos 5–8 cm",
+  "curiosidades": [
+    "Puede nadar a sacudidas cuando se siente amenazada.",
+    "Si la atacan, puede soltar tentáculos pegajosos para distraer al depredador."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

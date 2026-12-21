@@ -1,0 +1,17 @@
+{
+  "nombre": "Ángel de mar",
+  "cientifico": "Clione limacina",
+  "grupo": "moluscos",
+  "orden": "Pteropoda",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracol nadador sin concha, transparente, que se mueve con dos «alas». Representa a los pterópodos, las mariposas de mar.",
+  "habitat": "Aguas frías del Ártico, el Atlántico norte y el Pacífico norte.",
+  "dieta": "Otros pterópodos con concha del género Limacina, que atrapa con unos conos de la cabeza.",
+  "medidas": "Unos 3–4 cm",
+  "curiosidades": [
+    "Sus «alas» son el pie transformado en dos aletas.",
+    "Puede pasar meses sin comer cuando escasean sus presas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

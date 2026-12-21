@@ -1,0 +1,17 @@
+{
+  "nombre": "Calamar abisal",
+  "cientifico": "Bathyteuthis abyssicola",
+  "grupo": "moluscos",
+  "orden": "Bathyteuthida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Pequeño calamar de las profundidades, rojizo, con brazos cortos y ojos grandes. Representa a los batiteútidos.",
+  "habitat": "Aguas profundas de todos los océanos, sobre todo del océano Austral.",
+  "dieta": "Pequeños crustáceos del plancton.",
+  "medidas": "Unos 7 cm de manto",
+  "curiosidades": [
+    "Vive a más de 700 m de profundidad.",
+    "Su color rojo lo hace invisible en las profundidades, donde no llega la luz roja."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Yoldia brillante",
+  "cientifico": "Yoldia limatula",
+  "grupo": "moluscos",
+  "orden": "Nuculanida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Almeja alargada, fina y brillante, de color verdoso. Representa a los nuculánidos.",
+  "habitat": "Fondos de fango del Atlántico noroccidental y del Pacífico norte.",
+  "dieta": "Materia orgánica del fango, que recoge con los palpos.",
+  "medidas": "Hasta unos 6 cm",
+  "curiosidades": [
+    "Puede dar saltos impulsándose con el pie.",
+    "Revuelve tanto el fango al comer que cambia la estructura del fondo donde vive."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

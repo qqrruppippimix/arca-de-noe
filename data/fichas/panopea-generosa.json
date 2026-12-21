@@ -1,0 +1,17 @@
+{
+  "nombre": "Panopea del Pacífico",
+  "cientifico": "Panopea generosa",
+  "grupo": "moluscos",
+  "orden": "Adapedonta",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Almeja gigante con un sifón enorme que no le cabe en la concha. Representa a los adapedontes.",
+  "habitat": "Enterrada en arena y fango de la costa del Pacífico de Norteamérica.",
+  "dieta": "Plancton y partículas que filtra a través del sifón.",
+  "medidas": "Concha de unos 20 cm y sifón de hasta 1 m",
+  "curiosidades": [
+    "Es uno de los animales más longevos: se han encontrado ejemplares de más de 160 años.",
+    "Es muy apreciada en la cocina de Asia oriental."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

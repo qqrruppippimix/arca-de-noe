@@ -1,0 +1,17 @@
+{
+  "nombre": "Caracol de pie escamoso",
+  "cientifico": "Chrysomallon squamiferum",
+  "grupo": "moluscos",
+  "orden": "Neomphalida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracol con la concha y el pie recubiertos de minerales de hierro, como una armadura. Representa a los neonfálidos.",
+  "habitat": "Fuentes hidrotermales del fondo del océano Índico, a unos 2.400–2.900 m.",
+  "dieta": "Vive del alimento que le fabrican las bacterias que lleva dentro.",
+  "medidas": "Unos 4–5 cm",
+  "curiosidades": [
+    "Es el único animal conocido que usa sulfuros de hierro en su esqueleto.",
+    "En 2019 fue la primera especie declarada en peligro por la amenaza de la minería del fondo marino."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

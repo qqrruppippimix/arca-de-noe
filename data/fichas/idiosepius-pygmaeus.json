@@ -1,0 +1,17 @@
+{
+  "nombre": "Calamar pigmeo",
+  "cientifico": "Idiosepius pygmaeus",
+  "grupo": "moluscos",
+  "orden": "Idiosepida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Uno de los cefalópodos más pequeños del mundo. Representa a los idiosépidos.",
+  "habitat": "Aguas costeras, praderas marinas y manglares del Pacífico occidental y el Índico.",
+  "dieta": "Gambas y otros pequeños crustáceos.",
+  "medidas": "Unos 2 cm",
+  "curiosidades": [
+    "Se pega a hojas y algas con una glándula adhesiva que tiene en el lomo.",
+    "Vive solo unos meses."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

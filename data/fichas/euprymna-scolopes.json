@@ -1,0 +1,17 @@
+{
+  "nombre": "Calamar bobtail hawaiano",
+  "cientifico": "Euprymna scolopes",
+  "grupo": "moluscos",
+  "orden": "Sepiolida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Pequeño cefalópodo rechoncho con aletas redondeadas. Representa a los sepiólidos.",
+  "habitat": "Fondos de arena someros de las islas Hawái.",
+  "dieta": "Gambas y otros pequeños crustáceos.",
+  "medidas": "Unos 3 cm de manto",
+  "curiosidades": [
+    "Lleva bacterias luminosas en un órgano de luz que borra su sombra cuando hay luna.",
+    "Cada mañana expulsa la mayoría de sus bacterias y deja que vuelvan a crecer."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

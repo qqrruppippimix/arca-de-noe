@@ -1,0 +1,17 @@
+{
+  "nombre": "Nuez de mar",
+  "cientifico": "Nucula nucleus",
+  "grupo": "moluscos",
+  "orden": "Nuculida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Almeja diminuta, triangular y de interior nacarado, con una hilera de dientes pequeños en la bisagra. Representa a los núculidos, uno de los grupos de bivalvos más antiguos.",
+  "habitat": "Fondos de arena gruesa y grava del Atlántico nordeste y el Mediterráneo.",
+  "dieta": "Materia orgánica del sedimento, que recoge con unos palpos alargados.",
+  "medidas": "Unos 1–1,3 cm",
+  "curiosidades": [
+    "Sus branquias solo sirven para respirar: para comer usa los palpos, como los bivalvos más primitivos.",
+    "Su bisagra de muchos dientecitos es un rasgo muy antiguo entre los bivalvos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

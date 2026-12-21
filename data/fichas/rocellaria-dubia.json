@@ -1,0 +1,17 @@
+{
+  "nombre": "Almeja perforadora",
+  "cientifico": "Rocellaria dubia",
+  "grupo": "moluscos",
+  "orden": "Gastrochaenida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Pequeño bivalvo alargado que vive dentro de una galería que excava en piedra caliza o en conchas. Representa a los gastroquénidos.",
+  "habitat": "Rocas calizas, corales y conchas del Atlántico y el Mediterráneo.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Unos 2–3 cm",
+  "curiosidades": [
+    "Excava su refugio disolviendo la roca y raspándola con la concha.",
+    "Solo se ven sus sifones, que asoman por un agujero de la piedra."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

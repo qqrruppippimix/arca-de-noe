@@ -1,0 +1,17 @@
+{
+  "nombre": "Colmillo de elefante",
+  "cientifico": "Antalis dentalis",
+  "grupo": "moluscos",
+  "orden": "Dentaliida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Molusco con una concha en forma de colmillo curvado, abierta por los dos extremos y con finas costillas. Representa a los dentálidos, los escafópodos más grandes.",
+  "habitat": "Fondos de arena del Atlántico nordeste y el Mediterráneo.",
+  "dieta": "Foraminíferos y otros organismos diminutos que atrapa con filamentos pegajosos llamados captáculos.",
+  "medidas": "Hasta unos 5 cm de largo",
+  "curiosidades": [
+    "Vive enterrado cabeza abajo, con la punta estrecha de la concha asomando para respirar.",
+    "Un pariente del Pacífico norteamericano se usó como moneda y adorno entre pueblos nativos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

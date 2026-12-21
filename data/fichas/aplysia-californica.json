@@ -1,0 +1,17 @@
+{
+  "nombre": "Liebre de mar de California",
+  "cientifico": "Aplysia californica",
+  "grupo": "moluscos",
+  "orden": "Aplysiida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Babosa marina grande con dos tentáculos como orejas de liebre. Representa a los aplísidos.",
+  "habitat": "Praderas de algas y fondos someros de la costa del Pacífico de California y México.",
+  "dieta": "Algas.",
+  "medidas": "Hasta unos 40 cm",
+  "curiosidades": [
+    "Suelta una tinta púrpura para defenderse.",
+    "Sus neuronas gigantes sirvieron para estudiar la memoria; Eric Kandel ganó el Nobel en 2000 con esos trabajos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

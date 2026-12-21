@@ -1,0 +1,17 @@
+{
+  "nombre": "Lucina tigre",
+  "cientifico": "Codakia orbicularis",
+  "grupo": "moluscos",
+  "orden": "Lucinida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Almeja redonda, blanca y con un fino relieve de líneas cruzadas. Representa a los lucínidos.",
+  "habitat": "Praderas marinas de fondos arenosos del Caribe, Florida y las Bahamas.",
+  "dieta": "Sobre todo el alimento que fabrican las bacterias de sus branquias a partir del azufre; también filtra partículas.",
+  "medidas": "Hasta unos 9 cm",
+  "curiosidades": [
+    "Sus bacterias eliminan el sulfuro tóxico del sedimento y así ayudan a las praderas marinas a crecer.",
+    "Adquiere sus bacterias del entorno cuando es joven, no las hereda de sus padres."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

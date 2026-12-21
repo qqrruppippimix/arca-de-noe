@@ -1,0 +1,17 @@
+{
+  "nombre": "Dragón azul",
+  "cientifico": "Glaucus atlanticus",
+  "grupo": "moluscos",
+  "orden": "Nudibranchia",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Nudibranquio azul y plateado que flota boca arriba en la superficie del océano. Representa a los nudibranquios.",
+  "habitat": "Superficie de aguas templadas y tropicales de todos los océanos.",
+  "dieta": "Carabelas portuguesas y otros animales flotantes urticantes.",
+  "medidas": "Unos 3 cm",
+  "curiosidades": [
+    "Guarda las células urticantes de sus presas y las usa como defensa, más potentes aún.",
+    "Flota gracias a una burbuja de aire que traga y guarda en el estómago."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

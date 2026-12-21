@@ -1,0 +1,17 @@
+{
+  "nombre": "Quitón gigante del Pacífico",
+  "cientifico": "Cryptochiton stelleri",
+  "grupo": "moluscos",
+  "orden": "Chitonida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "El quitón más grande del mundo, de color rojizo y aspecto de suela de zapato. Sus ocho placas quedan escondidas bajo la piel. Representa a los quitónidos, el grupo con más especies de quitones.",
+  "habitat": "Costas rocosas del Pacífico norte, desde Japón y Alaska hasta California.",
+  "dieta": "Algas, sobre todo algas rojas.",
+  "medidas": "Hasta unos 33 cm de largo",
+  "curiosidades": [
+    "En inglés lo llaman «quitón bota de goma» por su aspecto.",
+    "Sus placas sueltas aparecen en las playas y por su forma se conocen como «conchas mariposa»."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

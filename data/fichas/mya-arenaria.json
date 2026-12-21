@@ -1,0 +1,17 @@
+{
+  "nombre": "Almeja de arena",
+  "cientifico": "Mya arenaria",
+  "grupo": "moluscos",
+  "orden": "Myida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Almeja de concha blanca y frágil con un sifón largo y carnoso. Representa a los miidos.",
+  "habitat": "Enterrada a fondo en la arena y el fango de costas y estuarios del Atlántico norte; introducida en el Pacífico y otros mares.",
+  "dieta": "Plancton y partículas que filtra a través del sifón.",
+  "medidas": "Hasta unos 10–15 cm",
+  "curiosidades": [
+    "Vive enterrada a muchos centímetros y solo asoma la punta del sifón.",
+    "Se cree que llegó a Europa desde América en barcos vikingos hace unos mil años."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

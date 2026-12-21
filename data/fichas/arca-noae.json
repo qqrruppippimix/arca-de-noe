@@ -1,0 +1,17 @@
+{
+  "nombre": "Arca de Noé",
+  "cientifico": "Arca noae",
+  "grupo": "moluscos",
+  "orden": "Arcida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Bivalvo de concha alargada con forma de barca, pardo con bandas en zigzag. Representa a los árcidos y comparte nombre con este proyecto.",
+  "habitat": "Rocas y fondos duros del Mediterráneo y el Atlántico oriental, sujeta con el biso.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Hasta unos 8–10 cm",
+  "curiosidades": [
+    "Le pusieron este nombre por el parecido de su concha con un barco.",
+    "Sus valvas suelen ir cubiertas de algas, esponjas y otros animales que viven encima."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Caracol manzana",
+  "cientifico": "Pomacea canaliculata",
+  "grupo": "moluscos",
+  "orden": "Architaenioglossa",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracol de agua dulce grande y redondo. Representa a los arquitenioglosos.",
+  "habitat": "Lagunas, arrozales y ríos lentos de Sudamérica; invasor en Asia y en el delta del Ebro.",
+  "dieta": "Plantas acuáticas, plantones de arroz y restos de todo tipo.",
+  "medidas": "Hasta unos 7 cm",
+  "curiosidades": [
+    "Pone puestas de huevos de color rosa intenso fuera del agua, sobre tallos y piedras.",
+    "Respira con una branquia y también con un pulmón, por un tubo que saca a la superficie."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

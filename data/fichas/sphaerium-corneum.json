@@ -1,0 +1,17 @@
+{
+  "nombre": "Almejita córnea",
+  "cientifico": "Sphaerium corneum",
+  "grupo": "moluscos",
+  "orden": "Sphaeriida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Almeja diminuta y redondeada de agua dulce, de color pardo claro. Representa a los esféridos.",
+  "habitat": "Ríos, lagos, canales y estanques de Europa y gran parte de Asia.",
+  "dieta": "Partículas que filtra del agua y del fondo.",
+  "medidas": "Alrededor de 1 cm",
+  "curiosidades": [
+    "Incuba a sus crías dentro de la concha: nacen ya como almejitas.",
+    "Puede trepar por las plantas acuáticas con su pie alargado."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Colmillo de mar gadílido",
+  "cientifico": "Polyschides tetrodon",
+  "grupo": "moluscos",
+  "orden": "Gadilida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Escafópodo pequeño de concha lisa y brillante, más ancha por el centro que por los extremos. Representa a los gadílidos.",
+  "habitat": "Fondos de arena y fango marinos del Atlántico occidental.",
+  "dieta": "Foraminíferos y otros organismos diminutos del sedimento.",
+  "medidas": "Apenas 1–2 cm de largo",
+  "curiosidades": [
+    "A diferencia de los dentálidos, su pie acaba en un disco que se abre como un paraguas para anclarse.",
+    "Se mueve por la arena con gran rapidez para ser un molusco."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

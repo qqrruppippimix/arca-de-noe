@@ -1,0 +1,17 @@
+{
+  "nombre": "Espírula",
+  "cientifico": "Spirula spirula",
+  "grupo": "moluscos",
+  "orden": "Spirulida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Pequeño cefalópodo con una concha interna en espiral dividida en cámaras. Representa a los espirúlidos.",
+  "habitat": "Aguas profundas de mares tropicales y subtropicales, entre unos 200 y 1.000 m.",
+  "dieta": "Pequeños crustáceos y otros animales del plancton.",
+  "medidas": "Unos 4–5 cm",
+  "curiosidades": [
+    "Su concha flota tras morir y llega a las playas de medio mundo.",
+    "Tiene una pequeña luz en la punta del cuerpo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

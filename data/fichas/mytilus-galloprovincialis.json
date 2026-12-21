@@ -1,0 +1,17 @@
+{
+  "nombre": "Mejillón mediterráneo",
+  "cientifico": "Mytilus galloprovincialis",
+  "grupo": "moluscos",
+  "orden": "Mytilida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "El mejillón de concha negra azulada que se cultiva y se come en Europa. Representa a los mitílidos.",
+  "habitat": "Rocas y estructuras de la costa del Mediterráneo y el Atlántico; introducido en muchos mares del mundo.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Hasta unos 10–15 cm",
+  "curiosidades": [
+    "Se pega a las rocas con el biso, unos hilos tan resistentes que inspiran pegamentos que funcionan bajo el agua.",
+    "Galicia es uno de los mayores productores de mejillón del mundo, criado en bateas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

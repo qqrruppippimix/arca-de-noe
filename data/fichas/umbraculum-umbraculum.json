@@ -1,0 +1,17 @@
+{
+  "nombre": "Umbráculo",
+  "cientifico": "Umbraculum umbraculum",
+  "grupo": "moluscos",
+  "orden": "Umbraculida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Molusco grande con una concha pequeña y plana encima del cuerpo, como un sombrero. Representa a los umbraculidos.",
+  "habitat": "Fondos rocosos de mares templados y tropicales de todo el mundo, Mediterráneo incluido.",
+  "dieta": "Esponjas.",
+  "medidas": "Hasta unos 20 cm",
+  "curiosidades": [
+    "La concha no le cubre el cuerpo; parece un sombrero puesto sobre la cabeza.",
+    "Su cuerpo está cubierto de bultitos amarillos o anaranjados."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

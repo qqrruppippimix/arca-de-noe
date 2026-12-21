@@ -1,0 +1,17 @@
+{
+  "nombre": "Quitón gris",
+  "cientifico": "Leptochiton asellus",
+  "grupo": "moluscos",
+  "orden": "Lepidopleurida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Pequeño quitón de color gris o pardo con ocho placas en el dorso. Representa a los lepidopleúridos, el grupo de quitones de aspecto más antiguo.",
+  "habitat": "Piedras, conchas y fondos de grava del Atlántico nordeste y el Mediterráneo, desde la orilla hasta decenas de metros.",
+  "dieta": "Películas de algas, bacterias y restos que raspa de las piedras.",
+  "medidas": "Unos 1–2 cm de largo",
+  "curiosidades": [
+    "Los quitones se enrollan como una bola, igual que una cochinilla, si se despegan de la roca.",
+    "Su orden conserva rasgos de los quitones primitivos, como placas sin dientes de anclaje."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

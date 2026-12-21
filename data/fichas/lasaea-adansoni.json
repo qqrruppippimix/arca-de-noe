@@ -1,0 +1,17 @@
+{
+  "nombre": "Lasea",
+  "cientifico": "Lasaea adansoni",
+  "grupo": "moluscos",
+  "orden": "Galeommatida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Bivalvo diminuto, rojizo o rosado, que vive entre balanos y mejillones. Representa a los galeomátidos.",
+  "habitat": "Grietas, matas de algas y huecos de las rocas de la costa del Atlántico y el Mediterráneo.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Unos 3 mm",
+  "curiosidades": [
+    "Incuba a sus crías dentro de la concha hasta que son pequeñas almejas.",
+    "Aguanta horas fuera del agua en la parte alta de las rocas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

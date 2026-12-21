@@ -1,0 +1,17 @@
+{
+  "nombre": "Caudofoveado brillante",
+  "cientifico": "Chaetoderma nitidulum",
+  "grupo": "moluscos",
+  "orden": "Chaetodermatida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Molusco con forma de gusano, sin concha ni pie, cubierto de diminutas espinas calcáreas. Representa a los caudofoveados, uno de los grupos de moluscos más raros y desconocidos.",
+  "habitat": "Enterrado en fondos de fango del Atlántico norte, a menudo en aguas profundas.",
+  "dieta": "Foraminíferos y otros organismos diminutos y materia orgánica del sedimento.",
+  "medidas": "Hasta unos 8 cm de largo",
+  "curiosidades": [
+    "Aunque parece un gusano, es un molusco: tiene rádula, la lengua rasposa típica de caracoles y pulpos.",
+    "Vive con la cabeza hundida en el fango y la parte trasera, donde están las branquias, asomando al agua."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

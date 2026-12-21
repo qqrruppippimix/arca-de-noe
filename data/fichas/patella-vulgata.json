@@ -1,0 +1,17 @@
+{
+  "nombre": "Lapa común",
+  "cientifico": "Patella vulgata",
+  "grupo": "moluscos",
+  "orden": "Patellida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracol de concha cónica que se pega con fuerza a las rocas. Representa a los patélidos, las lapas verdaderas.",
+  "habitat": "Rocas de la zona de mareas del Atlántico nordeste.",
+  "dieta": "Algas que raspa de las rocas.",
+  "medidas": "Hasta unos 6 cm",
+  "curiosidades": [
+    "Los dientes de su rádula son uno de los materiales biológicos más resistentes que se conocen.",
+    "Vuelve siempre al mismo hueco de la roca, que ha moldeado a la medida de su concha."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Falsa lapa",
+  "cientifico": "Siphonaria pectinata",
+  "grupo": "moluscos",
+  "orden": "Siphonariida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracol con concha de lapa y costillas finas, pero que respira aire. Representa a los sifonáridos.",
+  "habitat": "Rocas de la zona de mareas del Mediterráneo, el Atlántico oriental y el Caribe.",
+  "dieta": "Algas que raspa de las rocas.",
+  "medidas": "Unos 3 cm",
+  "curiosidades": [
+    "Se parece a una lapa, pero es pariente de los caracoles de tierra.",
+    "Respira aire con un pulmón y también con una branquia."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

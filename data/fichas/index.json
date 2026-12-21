@@ -425,7 +425,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "octopus-vulgaris"
+  "archivo": "octopus-vulgaris",
+  "orden": "Octopoda"
  },
  {
   "nombre": "Sepia común",
@@ -433,7 +434,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "sepia-officinalis"
+  "archivo": "sepia-officinalis",
+  "orden": "Sepiida"
  },
  {
   "nombre": "Calamar gigante",
@@ -441,7 +443,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "architeuthis-dux"
+  "archivo": "architeuthis-dux",
+  "orden": "Oegopsida"
  },
  {
   "nombre": "Nacra",
@@ -449,7 +452,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "pinna-nobilis"
+  "archivo": "pinna-nobilis",
+  "orden": "Ostreida"
  },
  {
   "nombre": "Caracol común",
@@ -457,7 +461,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "cornu-aspersum"
+  "archivo": "cornu-aspersum",
+  "orden": "Stylommatophora"
  },
  {
   "nombre": "Carabela portuguesa",
@@ -662,7 +667,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "mesonychoteuthis-hamiltoni"
+  "archivo": "mesonychoteuthis-hamiltoni",
+  "orden": "Oegopsida"
  },
  {
   "nombre": "Nautilo",
@@ -670,7 +676,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "nautilus-pompilius"
+  "archivo": "nautilus-pompilius",
+  "orden": "Nautilida"
  },
  {
   "nombre": "Almeja gigante",
@@ -678,7 +685,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "tridacna-gigas"
+  "archivo": "tridacna-gigas",
+  "orden": "Cardiida"
  },
  {
   "nombre": "Pulpo de anillos azules",
@@ -686,7 +694,8 @@
   "grupo": "moluscos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "hapalochlaena-lunulata"
+  "archivo": "hapalochlaena-lunulata",
+  "orden": "Octopoda"
  },
  {
   "nombre": "Avispa de mar",
@@ -2713,5 +2722,473 @@
   "lote": "Crustáceos del mundo · un representante por orden",
   "estado": "borrador",
   "archivo": "xibalbanus-tulumensis"
+ },
+ {
+  "nombre": "Caudofoveado brillante",
+  "cientifico": "Chaetoderma nitidulum",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "chaetoderma-nitidulum",
+  "orden": "Chaetodermatida"
+ },
+ {
+  "nombre": "Quitón gris",
+  "cientifico": "Leptochiton asellus",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "leptochiton-asellus",
+  "orden": "Lepidopleurida"
+ },
+ {
+  "nombre": "Quitón de siete valvas",
+  "cientifico": "Callochiton septemvalvis",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "callochiton-septemvalvis",
+  "orden": "Callochitonida"
+ },
+ {
+  "nombre": "Quitón gigante del Pacífico",
+  "cientifico": "Cryptochiton stelleri",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cryptochiton-stelleri",
+  "orden": "Chitonida"
+ },
+ {
+  "nombre": "Neopilina",
+  "cientifico": "Neopilina galatheae",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "neopilina-galatheae",
+  "orden": "Neopilinida"
+ },
+ {
+  "nombre": "Colmillo de elefante",
+  "cientifico": "Antalis dentalis",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "antalis-dentalis",
+  "orden": "Dentaliida"
+ },
+ {
+  "nombre": "Colmillo de mar gadílido",
+  "cientifico": "Polyschides tetrodon",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "polyschides-tetrodon",
+  "orden": "Gadilida"
+ },
+ {
+  "nombre": "Nuez de mar",
+  "cientifico": "Nucula nucleus",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "nucula-nucleus",
+  "orden": "Nuculida"
+ },
+ {
+  "nombre": "Yoldia brillante",
+  "cientifico": "Yoldia limatula",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "yoldia-limatula",
+  "orden": "Nuculanida"
+ },
+ {
+  "nombre": "Almeja toldo",
+  "cientifico": "Solemya velum",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "solemya-velum",
+  "orden": "Solemyida"
+ },
+ {
+  "nombre": "Mejillón mediterráneo",
+  "cientifico": "Mytilus galloprovincialis",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "mytilus-galloprovincialis",
+  "orden": "Mytilida"
+ },
+ {
+  "nombre": "Arca de Noé",
+  "cientifico": "Arca noae",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "arca-noae",
+  "orden": "Arcida"
+ },
+ {
+  "nombre": "Vieira",
+  "cientifico": "Pecten maximus",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pecten-maximus",
+  "orden": "Pectinida"
+ },
+ {
+  "nombre": "Lima espinosa",
+  "cientifico": "Lima lima",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "lima-lima",
+  "orden": "Limida"
+ },
+ {
+  "nombre": "Náyade perlífera",
+  "cientifico": "Margaritifera margaritifera",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "margaritifera-margaritifera",
+  "orden": "Unionida"
+ },
+ {
+  "nombre": "Trigonia nacarada",
+  "cientifico": "Neotrigonia margaritacea",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "neotrigonia-margaritacea",
+  "orden": "Trigoniida"
+ },
+ {
+  "nombre": "Astarte boreal",
+  "cientifico": "Tridonta borealis",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "tridonta-borealis",
+  "orden": "Carditida"
+ },
+ {
+  "nombre": "Lucina tigre",
+  "cientifico": "Codakia orbicularis",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "codakia-orbicularis",
+  "orden": "Lucinida"
+ },
+ {
+  "nombre": "Lasea",
+  "cientifico": "Lasaea adansoni",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "lasaea-adansoni",
+  "orden": "Galeommatida"
+ },
+ {
+  "nombre": "Almejita córnea",
+  "cientifico": "Sphaerium corneum",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "sphaerium-corneum",
+  "orden": "Sphaeriida"
+ },
+ {
+  "nombre": "Almeja fina",
+  "cientifico": "Ruditapes decussatus",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "ruditapes-decussatus",
+  "orden": "Venerida"
+ },
+ {
+  "nombre": "Almeja perforadora",
+  "cientifico": "Rocellaria dubia",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "rocellaria-dubia",
+  "orden": "Gastrochaenida"
+ },
+ {
+  "nombre": "Almeja de arena",
+  "cientifico": "Mya arenaria",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "mya-arenaria",
+  "orden": "Myida"
+ },
+ {
+  "nombre": "Panopea del Pacífico",
+  "cientifico": "Panopea generosa",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "panopea-generosa",
+  "orden": "Adapedonta"
+ },
+ {
+  "nombre": "Lapa común",
+  "cientifico": "Patella vulgata",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "patella-vulgata",
+  "orden": "Patellida"
+ },
+ {
+  "nombre": "Lapa antártica",
+  "cientifico": "Nacella concinna",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "nacella-concinna",
+  "orden": "Nacellida"
+ },
+ {
+  "nombre": "Lapa de las profundidades",
+  "cientifico": "Cocculina rathbuni",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cocculina-rathbuni",
+  "orden": "Cocculinida"
+ },
+ {
+  "nombre": "Pleurotomaria de Rumphius",
+  "cientifico": "Entemnotrochus rumphii",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "entemnotrochus-rumphii",
+  "orden": "Pleurotomariida"
+ },
+ {
+  "nombre": "Oreja de mar",
+  "cientifico": "Haliotis tuberculata",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "haliotis-tuberculata",
+  "orden": "Lepetellida"
+ },
+ {
+  "nombre": "Caracol trompo rugoso",
+  "cientifico": "Euchelus asper",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "euchelus-asper",
+  "orden": "Seguenziida"
+ },
+ {
+  "nombre": "Turbante verde",
+  "cientifico": "Turbo marmoratus",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "turbo-marmoratus",
+  "orden": "Trochida"
+ },
+ {
+  "nombre": "Caracol de pie escamoso",
+  "cientifico": "Chrysomallon squamiferum",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "chrysomallon-squamiferum",
+  "orden": "Neomphalida"
+ },
+ {
+  "nombre": "Nerita diente sangrante",
+  "cientifico": "Nerita peloronta",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "nerita-peloronta",
+  "orden": "Cycloneritida"
+ },
+ {
+  "nombre": "Caracol manzana",
+  "cientifico": "Pomacea canaliculata",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pomacea-canaliculata",
+  "orden": "Architaenioglossa"
+ },
+ {
+  "nombre": "Porcelana tigre",
+  "cientifico": "Cypraea tigris",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cypraea-tigris",
+  "orden": "Littorinimorpha"
+ },
+ {
+  "nombre": "Cono geógrafo",
+  "cientifico": "Conus geographus",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "conus-geographus",
+  "orden": "Neogastropoda"
+ },
+ {
+  "nombre": "Navanax",
+  "cientifico": "Navanax inermis",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "navanax-inermis",
+  "orden": "Cephalaspidea"
+ },
+ {
+  "nombre": "Runcina coronada",
+  "cientifico": "Runcina coronata",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "runcina-coronata",
+  "orden": "Runcinida"
+ },
+ {
+  "nombre": "Ángel de mar",
+  "cientifico": "Clione limacina",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "clione-limacina",
+  "orden": "Pteropoda"
+ },
+ {
+  "nombre": "Liebre de mar de California",
+  "cientifico": "Aplysia californica",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "aplysia-californica",
+  "orden": "Aplysiida"
+ },
+ {
+  "nombre": "Umbráculo",
+  "cientifico": "Umbraculum umbraculum",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "umbraculum-umbraculum",
+  "orden": "Umbraculida"
+ },
+ {
+  "nombre": "Pleurobranco tortuga",
+  "cientifico": "Pleurobranchus testudinarius",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pleurobranchus-testudinarius",
+  "orden": "Pleurobranchida"
+ },
+ {
+  "nombre": "Dragón azul",
+  "cientifico": "Glaucus atlanticus",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "glaucus-atlanticus",
+  "orden": "Nudibranchia"
+ },
+ {
+  "nombre": "Falsa lapa",
+  "cientifico": "Siphonaria pectinata",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "siphonaria-pectinata",
+  "orden": "Siphonariida"
+ },
+ {
+  "nombre": "Caracol oreja de ratón",
+  "cientifico": "Myosotella myosotis",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "myosotella-myosotis",
+  "orden": "Ellobiida"
+ },
+ {
+  "nombre": "Babosa celta de mar",
+  "cientifico": "Onchidella celtica",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "onchidella-celtica",
+  "orden": "Systellommatophora"
+ },
+ {
+  "nombre": "Calamar bobtail hawaiano",
+  "cientifico": "Euprymna scolopes",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "euprymna-scolopes",
+  "orden": "Sepiolida"
+ },
+ {
+  "nombre": "Espírula",
+  "cientifico": "Spirula spirula",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "spirula-spirula",
+  "orden": "Spirulida"
+ },
+ {
+  "nombre": "Calamar pigmeo",
+  "cientifico": "Idiosepius pygmaeus",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "idiosepius-pygmaeus",
+  "orden": "Idiosepida"
+ },
+ {
+  "nombre": "Calamar común",
+  "cientifico": "Loligo vulgaris",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "loligo-vulgaris",
+  "orden": "Myopsida"
+ },
+ {
+  "nombre": "Calamar vampiro",
+  "cientifico": "Vampyroteuthis infernalis",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "vampyroteuthis-infernalis",
+  "orden": "Vampyromorpha"
+ },
+ {
+  "nombre": "Calamar abisal",
+  "cientifico": "Bathyteuthis abyssicola",
+  "grupo": "moluscos",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "bathyteuthis-abyssicola",
+  "orden": "Bathyteuthida"
  }
 ]

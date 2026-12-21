@@ -1,0 +1,17 @@
+{
+  "nombre": "Lapa de las profundidades",
+  "cientifico": "Cocculina rathbuni",
+  "grupo": "moluscos",
+  "orden": "Cocculinida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Lapa diminuta y blanca de los fondos profundos. Representa a los coculínidos, lapas que viven sobre restos que caen al fondo del mar.",
+  "habitat": "Fondos profundos del Atlántico occidental, sobre madera hundida y otros restos.",
+  "dieta": "Bacterias y restos orgánicos de la madera hundida y otros restos.",
+  "medidas": "Pocos milímetros",
+  "curiosidades": [
+    "Su grupo vive sobre troncos hundidos, huesos de ballena y otros restos que llegan al fondo.",
+    "Son casi ciegas: en la oscuridad del fondo los ojos no sirven de mucho."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

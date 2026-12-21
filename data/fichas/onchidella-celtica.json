@@ -1,0 +1,17 @@
+{
+  "nombre": "Babosa celta de mar",
+  "cientifico": "Onchidella celtica",
+  "grupo": "moluscos",
+  "orden": "Systellommatophora",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Babosa marina negra y sin concha que respira aire. Representa a los sistelomatóforos.",
+  "habitat": "Rocas de la zona de mareas del Atlántico nordeste, de Gran Bretaña a la península ibérica.",
+  "dieta": "Diatomeas y algas.",
+  "medidas": "Unos 1–1,5 cm",
+  "curiosidades": [
+    "Solo sale a comer con la marea baja; cuando sube el agua se esconde en grietas.",
+    "Tiene glándulas en la piel que segregan un líquido que repele a los depredadores."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

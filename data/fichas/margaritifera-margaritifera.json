@@ -1,0 +1,17 @@
+{
+  "nombre": "Náyade perlífera",
+  "cientifico": "Margaritifera margaritifera",
+  "grupo": "moluscos",
+  "orden": "Unionida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Gran mejillón de río de concha negra y gruesa. Representa a las náyades de agua dulce, uno de los grupos de animales más amenazados del planeta.",
+  "habitat": "Ríos fríos, limpios y pobres en cal de Europa y el noreste de Norteamérica.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Hasta unos 14 cm",
+  "curiosidades": [
+    "Puede vivir más de 100 años.",
+    "Sus larvas pasan una temporada enganchadas a las branquias de salmones y truchas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

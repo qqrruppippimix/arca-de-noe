@@ -1,0 +1,17 @@
+{
+  "nombre": "Pleurotomaria de Rumphius",
+  "cientifico": "Entemnotrochus rumphii",
+  "grupo": "moluscos",
+  "orden": "Pleurotomariida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Gran caracol en forma de trompo con una hendidura larga en el borde de la concha. Representa a los pleurotomáridos, un grupo muy antiguo.",
+  "habitat": "Fondos rocosos profundos del Pacífico occidental, de Japón y Taiwán a Indonesia.",
+  "dieta": "Esponjas.",
+  "medidas": "Hasta unos 25 cm",
+  "curiosidades": [
+    "Es la mayor especie de su familia, conocida en fósiles desde hace cientos de millones de años.",
+    "Sus conchas son de las más codiciadas por los coleccionistas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

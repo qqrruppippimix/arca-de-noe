@@ -1,0 +1,17 @@
+{
+  "nombre": "Trigonia nacarada",
+  "cientifico": "Neotrigonia margaritacea",
+  "grupo": "moluscos",
+  "orden": "Trigoniida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Pequeño bivalvo con costillas gruesas y el interior nacarado, de tonos rosados y morados. Representa a los trigónidos, un grupo que abundó en la era de los dinosaurios.",
+  "habitat": "Fondos de arena del sur de Australia y Tasmania.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Unos 4–5 cm",
+  "curiosidades": [
+    "Su grupo se conocía casi solo por fósiles cuando se encontraron trigonias vivas en Australia a principios del siglo XIX.",
+    "Es un superviviente: el único género vivo de un orden que fue muy abundante en el Mesozoico."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

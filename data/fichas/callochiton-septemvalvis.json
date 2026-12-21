@@ -1,0 +1,17 @@
+{
+  "nombre": "Quitón de siete valvas",
+  "cientifico": "Callochiton septemvalvis",
+  "grupo": "moluscos",
+  "orden": "Callochitonida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Quitón pequeño de colores rojizos y anaranjados. Representa a los calloquitónidos.",
+  "habitat": "Rocas y piedras del Atlántico nordeste y el Mediterráneo, en la zona de mareas y algo más abajo.",
+  "dieta": "Algas incrustantes y películas microbianas que raspa de las rocas.",
+  "medidas": "Unos 2 cm de largo",
+  "curiosidades": [
+    "Su nombre significa «siete valvas», aunque tiene ocho placas como todos los quitones.",
+    "Las placas de los quitones tienen unos órganos sensoriales diminutos llamados estetos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Turbante verde",
+  "cientifico": "Turbo marmoratus",
+  "grupo": "moluscos",
+  "orden": "Trochida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Gran caracol de concha verde y gruesa, con un nácar espectacular por dentro. Representa a los tróquidos y turbínidos.",
+  "habitat": "Arrecifes de coral del Indo-Pacífico.",
+  "dieta": "Algas.",
+  "medidas": "Hasta unos 20 cm",
+  "curiosidades": [
+    "Cierra la concha con un opérculo de piedra caliza muy pesado.",
+    "Su nácar se ha usado durante siglos para botones e incrustaciones."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

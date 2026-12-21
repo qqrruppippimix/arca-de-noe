@@ -1,0 +1,17 @@
+{
+  "nombre": "Lapa antártica",
+  "cientifico": "Nacella concinna",
+  "grupo": "moluscos",
+  "orden": "Nacellida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Lapa de concha cónica que soporta aguas heladas. Representa a los nacélidos.",
+  "habitat": "Rocas de la costa de la península Antártica y las islas cercanas.",
+  "dieta": "Algas y diatomeas que raspa de las rocas.",
+  "medidas": "Unos 3–5 cm",
+  "curiosidades": [
+    "En invierno muchas bajan a más profundidad para que no las arrastre el hielo.",
+    "Se estudia mucho para saber cómo afecta el calentamiento a los animales antárticos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Astarte boreal",
+  "cientifico": "Tridonta borealis",
+  "grupo": "moluscos",
+  "orden": "Carditida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Bivalvo de concha gruesa, redondeada y de color pardo oscuro. Representa a los carditidos y sus parientes, los astártidos.",
+  "habitat": "Fondos de arena y fango fríos del Ártico, el Atlántico norte y el Pacífico norte.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Unos 3–5 cm",
+  "curiosidades": [
+    "Vive enterrado a poca profundidad en el sedimento.",
+    "Pertenece a los astártidos, almejas típicas de mares fríos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

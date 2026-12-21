@@ -1,0 +1,17 @@
+{
+  "nombre": "Vieira",
+  "cientifico": "Pecten maximus",
+  "grupo": "moluscos",
+  "orden": "Pectinida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Bivalvo de concha en abanico con costillas, una valva plana y otra abombada. Representa a los pectínidos.",
+  "habitat": "Fondos de arena y grava del Atlántico nordeste, de Noruega a la península ibérica.",
+  "dieta": "Plancton y partículas que filtra del agua.",
+  "medidas": "Hasta unos 15 cm",
+  "curiosidades": [
+    "Tiene decenas de ojos en el borde del manto, que forman la imagen con espejos en vez de lentes.",
+    "Nada a saltos cerrando las valvas de golpe; su concha es el símbolo del Camino de Santiago."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

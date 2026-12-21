@@ -1,0 +1,17 @@
+{
+  "nombre": "Almeja fina",
+  "cientifico": "Ruditapes decussatus",
+  "grupo": "moluscos",
+  "orden": "Venerida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "La almeja más apreciada en la cocina, de concha ovalada con un dibujo de líneas cruzadas. Representa a los venéridos.",
+  "habitat": "Enterrada en arena fangosa de la zona de mareas del Atlántico oriental y el Mediterráneo.",
+  "dieta": "Plancton y partículas que filtra con sus dos sifones.",
+  "medidas": "Hasta unos 7–8 cm",
+  "curiosidades": [
+    "Su nombre científico, decussatus, significa «con líneas en forma de X».",
+    "En Galicia se recoge con marisqueo a pie en la marea baja."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

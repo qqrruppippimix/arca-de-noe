@@ -1,0 +1,17 @@
+{
+  "nombre": "Caracol oreja de ratón",
+  "cientifico": "Myosotella myosotis",
+  "grupo": "moluscos",
+  "orden": "Ellobiida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracolito de concha alargada y pardusca que respira aire. Representa a los elóbidos.",
+  "habitat": "Marismas y orillas salobres del Atlántico y el Mediterráneo; introducido en otros mares.",
+  "dieta": "Restos vegetales y algas.",
+  "medidas": "Menos de 1 cm",
+  "curiosidades": [
+    "Vive en la parte alta de las marismas, donde solo llega el agua con las mareas más altas.",
+    "Su nombre científico viene de la planta nomeolvides, por su forma."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Runcina coronada",
+  "cientifico": "Runcina coronata",
+  "grupo": "moluscos",
+  "orden": "Runcinida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Babosa marina diminuta y sin concha visible. Representa a los runcínidos.",
+  "habitat": "Charcas de marea y rocas con algas del Atlántico nordeste y el Mediterráneo.",
+  "dieta": "Algas y diatomeas.",
+  "medidas": "Menos de 1 cm",
+  "curiosidades": [
+    "Es tan pequeña que pasa desapercibida entre las algas.",
+    "Su grupo tiene la concha muy reducida o ausente."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

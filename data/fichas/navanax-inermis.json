@@ -1,0 +1,17 @@
+{
+  "nombre": "Navanax",
+  "cientifico": "Navanax inermis",
+  "grupo": "moluscos",
+  "orden": "Cephalaspidea",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Babosa marina de colores oscuros con rayas y puntos amarillos y azules. Representa a los cefalaspídeos.",
+  "habitat": "Bahías y fondos someros de la costa del Pacífico de California y Baja California.",
+  "dieta": "Otras babosas marinas, a las que sigue por su rastro de mucosidad.",
+  "medidas": "Hasta unos 20 cm",
+  "curiosidades": [
+    "Engulle a sus presas enteras de un bocado.",
+    "Su concha es diminuta y queda escondida dentro del cuerpo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

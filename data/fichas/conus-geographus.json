@@ -1,0 +1,17 @@
+{
+  "nombre": "Cono geógrafo",
+  "cientifico": "Conus geographus",
+  "grupo": "moluscos",
+  "orden": "Neogastropoda",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracol depredador de concha cónica moteada, con un arpón venenoso. Representa a los neogasterópodos.",
+  "habitat": "Arrecifes de coral del Indo-Pacífico.",
+  "dieta": "Peces, que atrapa con la boca abierta como una red.",
+  "medidas": "Hasta unos 15 cm",
+  "curiosidades": [
+    "Es el cono más peligroso: su veneno ha causado muertes de personas.",
+    "Su veneno incluye insulina, que deja aturdidos a los peces."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

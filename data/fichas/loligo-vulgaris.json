@@ -1,0 +1,17 @@
+{
+  "nombre": "Calamar común",
+  "cientifico": "Loligo vulgaris",
+  "grupo": "moluscos",
+  "orden": "Myopsida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Calamar de cuerpo alargado con aletas en forma de rombo. Representa a los miópsidos.",
+  "habitat": "Aguas costeras del Atlántico oriental y el Mediterráneo.",
+  "dieta": "Peces y crustáceos.",
+  "medidas": "Manto de hasta unos 40 cm",
+  "curiosidades": [
+    "Los miópsidos tienen los ojos cubiertos por una membrana transparente, como una córnea.",
+    "Los axones gigantes de los calamares de su género sirvieron para descubrir cómo funcionan los impulsos nerviosos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

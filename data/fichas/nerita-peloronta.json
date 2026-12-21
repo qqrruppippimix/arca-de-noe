@@ -1,0 +1,17 @@
+{
+  "nombre": "Nerita diente sangrante",
+  "cientifico": "Nerita peloronta",
+  "grupo": "moluscos",
+  "orden": "Cycloneritida",
+  "lote": "Moluscos del mundo · un representante por orden",
+  "descripcion": "Caracol de concha redondeada con una mancha roja anaranjada alrededor de los dientes de la abertura. Representa a los nerítidos.",
+  "habitat": "Rocas de la zona de mareas del Caribe, Florida y las Bermudas.",
+  "dieta": "Algas que raspa de las rocas.",
+  "medidas": "Unos 3–4 cm",
+  "curiosidades": [
+    "La mancha roja junto a los «dientes» de la concha le da su nombre.",
+    "Aguanta muchas horas fuera del agua, por encima del nivel de la marea."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
