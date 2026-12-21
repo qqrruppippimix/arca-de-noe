@@ -1,0 +1,17 @@
+{
+  "nombre": "Falso coral negro",
+  "cientifico": "Savalia savaglia",
+  "grupo": "cnidarios",
+  "orden": "Zoantharia",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Colonia de pólipos amarillos que forma ramas como un arbusto. Representa a los zoantídeos.",
+  "habitat": "Fondos rocosos profundos del Mediterráneo y el Atlántico oriental.",
+  "dieta": "Plancton.",
+  "medidas": "Colonias de hasta 1 m de alto",
+  "curiosidades": [
+    "Crece sobre gorgonias y las va cubriendo hasta usar su esqueleto como soporte.",
+    "Se han datado colonias del Mediterráneo con unos 2.700 años: de los animales más longevos que se conocen."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

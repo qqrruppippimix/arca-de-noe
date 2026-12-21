@@ -470,7 +470,8 @@
   "grupo": "cnidarios",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "physalia-physalis"
+  "archivo": "physalia-physalis",
+  "orden": "Siphonophorae"
  },
  {
   "nombre": "Medusa luminiscente",
@@ -478,7 +479,8 @@
   "grupo": "cnidarios",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "pelagia-noctiluca"
+  "archivo": "pelagia-noctiluca",
+  "orden": "Semaeostomeae"
  },
  {
   "nombre": "Ortiguilla de mar",
@@ -486,7 +488,8 @@
   "grupo": "cnidarios",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "anemonia-viridis"
+  "archivo": "anemonia-viridis",
+  "orden": "Actiniaria"
  },
  {
   "nombre": "Coral rojo",
@@ -494,7 +497,8 @@
   "grupo": "cnidarios",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "corallium-rubrum"
+  "archivo": "corallium-rubrum",
+  "orden": "Scleralcyonacea"
  },
  {
   "nombre": "Erizo de mar común",
@@ -703,7 +707,8 @@
   "grupo": "cnidarios",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "chironex-fleckeri"
+  "archivo": "chironex-fleckeri",
+  "orden": "Chirodropida"
  },
  {
   "nombre": "Medusa inmortal",
@@ -711,7 +716,8 @@
   "grupo": "cnidarios",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "turritopsis-dohrnii"
+  "archivo": "turritopsis-dohrnii",
+  "orden": "Anthoathecata"
  },
  {
   "nombre": "Medusa luna",
@@ -719,7 +725,8 @@
   "grupo": "cnidarios",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "aurelia-aurita"
+  "archivo": "aurelia-aurita",
+  "orden": "Semaeostomeae"
  },
  {
   "nombre": "Corona de espinas",
@@ -3190,5 +3197,176 @@
   "estado": "borrador",
   "archivo": "bathyteuthis-abyssicola",
   "orden": "Bathyteuthida"
+ },
+ {
+  "nombre": "Coral cuerno de ciervo",
+  "cientifico": "Acropora cervicornis",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "acropora-cervicornis",
+  "orden": "Scleractinia"
+ },
+ {
+  "nombre": "Abanico de mar",
+  "cientifico": "Gorgonia ventalina",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "gorgonia-ventalina",
+  "orden": "Malacalcyonacea"
+ },
+ {
+  "nombre": "Medusa huevo frito",
+  "cientifico": "Cotylorhiza tuberculata",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cotylorhiza-tuberculata",
+  "orden": "Rhizostomeae"
+ },
+ {
+  "nombre": "Medusa cristal",
+  "cientifico": "Aequorea victoria",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "aequorea-victoria",
+  "orden": "Leptothecata"
+ },
+ {
+  "nombre": "Falso coral negro",
+  "cientifico": "Savalia savaglia",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "savalia-savaglia",
+  "orden": "Zoantharia"
+ },
+ {
+  "nombre": "Anémona joya",
+  "cientifico": "Corynactis viridis",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "corynactis-viridis",
+  "orden": "Corallimorpharia"
+ },
+ {
+  "nombre": "Cerianto",
+  "cientifico": "Cerianthus membranaceus",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cerianthus-membranaceus",
+  "orden": "Spirularia"
+ },
+ {
+  "nombre": "Cerianto de Madeira",
+  "cientifico": "Isarachnanthus maderensis",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "isarachnanthus-maderensis",
+  "orden": "Penicillaria"
+ },
+ {
+  "nombre": "Coral negro",
+  "cientifico": "Antipathella subpinnata",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "antipathella-subpinnata",
+  "orden": "Antipatharia"
+ },
+ {
+  "nombre": "Medusa de agua dulce",
+  "cientifico": "Craspedacusta sowerbii",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "craspedacusta-sowerbii",
+  "orden": "Limnomedusae"
+ },
+ {
+  "nombre": "Medusa dedal",
+  "cientifico": "Aglantha digitale",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "aglantha-digitale",
+  "orden": "Trachymedusae"
+ },
+ {
+  "nombre": "Narcomedusa",
+  "cientifico": "Solmissus incisa",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "solmissus-incisa",
+  "orden": "Narcomedusae"
+ },
+ {
+  "nombre": "Halamohidra",
+  "cientifico": "Halammohydra schulzei",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "halammohydra-schulzei",
+  "orden": "Actinulida"
+ },
+ {
+  "nombre": "Medusa pedunculada",
+  "cientifico": "Haliclystus octoradiatus",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "haliclystus-octoradiatus",
+  "orden": "Stauromedusae"
+ },
+ {
+  "nombre": "Avispa de mar mediterránea",
+  "cientifico": "Carybdea marsupialis",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "carybdea-marsupialis",
+  "orden": "Carybdeida"
+ },
+ {
+  "nombre": "Medusa atolla",
+  "cientifico": "Atolla wyvillei",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "atolla-wyvillei",
+  "orden": "Coronatae"
+ },
+ {
+  "nombre": "Polipodio",
+  "cientifico": "Polypodium hydriforme",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "polypodium-hydriforme",
+  "orden": "Polypodiidea"
+ },
+ {
+  "nombre": "Henneguya del salmón",
+  "cientifico": "Henneguya salminicola",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "henneguya-salminicola",
+  "orden": "Bivalvulida"
+ },
+ {
+  "nombre": "Kudoa del lenguado",
+  "cientifico": "Kudoa cynoglossi",
+  "grupo": "cnidarios",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "kudoa-cynoglossi",
+  "orden": "Multivalvulida"
  }
 ]

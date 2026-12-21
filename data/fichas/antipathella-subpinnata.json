@@ -1,0 +1,17 @@
+{
+  "nombre": "Coral negro",
+  "cientifico": "Antipathella subpinnata",
+  "grupo": "cnidarios",
+  "orden": "Antipatharia",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Colonia ramificada de pólipos blancos con un esqueleto negro y flexible. Representa a los corales negros.",
+  "habitat": "Fondos rocosos profundos del Mediterráneo y el Atlántico oriental.",
+  "dieta": "Plancton.",
+  "medidas": "Colonias de hasta unos 2 m",
+  "curiosidades": [
+    "Su esqueleto negro se ha usado en joyería.",
+    "Forma bosques submarinos que dan refugio a peces y otros animales."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

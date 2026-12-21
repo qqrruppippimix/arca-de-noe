@@ -1,0 +1,17 @@
+{
+  "nombre": "Medusa dedal",
+  "cientifico": "Aglantha digitale",
+  "grupo": "cnidarios",
+  "orden": "Trachymedusae",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Medusa pequeña, alta y transparente, con forma de dedal. Representa a las traquimedusas.",
+  "habitat": "Aguas frías del Ártico, el Atlántico norte y el Pacífico norte.",
+  "dieta": "Copépodos y otros animales del plancton.",
+  "medidas": "Unos 2–4 cm de alto",
+  "curiosidades": [
+    "Tiene dos formas de nadar: una lenta para comer y otra rápida para huir.",
+    "No tiene fase de pólipo: toda su vida es medusa."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

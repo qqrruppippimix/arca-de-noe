@@ -1,0 +1,17 @@
+{
+  "nombre": "Medusa de agua dulce",
+  "cientifico": "Craspedacusta sowerbii",
+  "grupo": "cnidarios",
+  "orden": "Limnomedusae",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Medusa diminuta y transparente que vive en agua dulce. Representa a las limnomedusas.",
+  "habitat": "Lagos, embalses y estanques de todo el mundo; es originaria de China.",
+  "dieta": "Pequeños animales del plancton.",
+  "medidas": "Unos 2 cm",
+  "curiosidades": [
+    "Aparece de pronto en lagos y embalses en verano y desaparece igual de rápido.",
+    "Casi siempre vive como pólipo diminuto en el fondo, sin que nadie lo vea."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

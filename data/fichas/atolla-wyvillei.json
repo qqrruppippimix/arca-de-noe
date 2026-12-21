@@ -1,0 +1,17 @@
+{
+  "nombre": "Medusa atolla",
+  "cientifico": "Atolla wyvillei",
+  "grupo": "cnidarios",
+  "orden": "Coronatae",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Medusa roja de las profundidades con un surco que rodea la cúpula como una corona. Representa a las medusas coronadas.",
+  "habitat": "Aguas profundas de todos los océanos, a cientos de metros.",
+  "dieta": "Crustáceos y otros animales del plancton.",
+  "medidas": "Hasta unos 17 cm de diámetro",
+  "curiosidades": [
+    "Cuando la atacan, emite una rueda de destellos azules como una alarma, para atraer a depredadores mayores.",
+    "Su color rojo la vuelve invisible en las profundidades."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

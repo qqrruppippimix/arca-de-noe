@@ -1,0 +1,17 @@
+{
+  "nombre": "Anémona joya",
+  "cientifico": "Corynactis viridis",
+  "grupo": "cnidarios",
+  "orden": "Corallimorpharia",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Pequeña anémona de colores muy vivos, rosa, verde o naranja, con tentáculos acabados en bolitas. Representa a los coralimorfarios.",
+  "habitat": "Rocas, grietas y paredes del Atlántico nordeste y el Mediterráneo.",
+  "dieta": "Pequeños crustáceos y otros animales del plancton.",
+  "medidas": "Alrededor de 1 cm",
+  "curiosidades": [
+    "Se divide en dos para formar clones, que cubren las rocas con alfombras de un solo color.",
+    "Aunque parece una anémona, está más emparentada con los corales duros."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Medusa huevo frito",
+  "cientifico": "Cotylorhiza tuberculata",
+  "grupo": "cnidarios",
+  "orden": "Rhizostomeae",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Medusa con una cúpula amarilla abombada en el centro, rodeada de un anillo más claro, como un huevo frito. Representa a las rizóstomas.",
+  "habitat": "Mar Mediterráneo, sobre todo en verano y en aguas cerradas como el Mar Menor.",
+  "dieta": "Plancton y azúcares de las algas que viven en sus tejidos.",
+  "medidas": "Unos 20–35 cm de diámetro",
+  "curiosidades": [
+    "Pica muy poco y es casi inofensiva para las personas.",
+    "Los peces pequeños se refugian entre sus brazos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

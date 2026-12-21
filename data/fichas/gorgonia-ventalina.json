@@ -1,0 +1,17 @@
+{
+  "nombre": "Abanico de mar",
+  "cientifico": "Gorgonia ventalina",
+  "grupo": "cnidarios",
+  "orden": "Malacalcyonacea",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Gorgonia en forma de abanico, con una red de ramas finas de color morado o amarillento. Representa a las gorgonias y los corales blandos.",
+  "habitat": "Arrecifes y fondos rocosos del Caribe, Florida y las Bahamas.",
+  "dieta": "Plancton que filtra del agua y azúcares de las algas simbióticas de sus tejidos.",
+  "medidas": "Hasta unos 1,5 m de alto",
+  "curiosidades": [
+    "Se coloca de cara a la corriente para atrapar más alimento.",
+    "Aunque parece una planta, es una colonia de miles de pólipos diminutos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

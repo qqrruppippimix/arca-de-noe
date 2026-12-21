@@ -1,0 +1,17 @@
+{
+  "nombre": "Medusa pedunculada",
+  "cientifico": "Haliclystus octoradiatus",
+  "grupo": "cnidarios",
+  "orden": "Stauromedusae",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Medusa en forma de copa o trompeta que vive pegada a las algas por un pie. Representa a las medusas pedunculadas.",
+  "habitat": "Algas y praderas marinas de la costa del Atlántico norte.",
+  "dieta": "Pequeños crustáceos.",
+  "medidas": "Unos 2–3 cm",
+  "curiosidades": [
+    "No nada: vive fija, aunque puede soltarse y volver a pegarse en otro sitio.",
+    "Tiene ocho grupos de tentáculos cortos acabados en bolitas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Medusa cristal",
+  "cientifico": "Aequorea victoria",
+  "grupo": "cnidarios",
+  "orden": "Leptothecata",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Medusa transparente, plana y con muchos tentáculos finos, que brilla con luz verde en los bordes. Representa a los hidroides tecados.",
+  "habitat": "Aguas costeras del Pacífico de Norteamérica.",
+  "dieta": "Otras medusas y animales del plancton.",
+  "medidas": "Hasta unos 10 cm de diámetro",
+  "curiosidades": [
+    "De ella salió la proteína verde fluorescente (GFP), que se usa en todo el mundo para ver células y genes; su estudio ganó el Nobel de Química de 2008.",
+    "Su fase de pólipo vive fija en el fondo y suelta las medusas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Halamohidra",
+  "cientifico": "Halammohydra schulzei",
+  "grupo": "cnidarios",
+  "orden": "Actinulida",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Cnidario diminuto que vive entre los granos de arena. Representa a los actinúlidos.",
+  "habitat": "Entre los granos de arena de fondos marinos del Atlántico nordeste.",
+  "dieta": "Organismos microscópicos que viven entre la arena.",
+  "medidas": "Alrededor de 1 mm",
+  "curiosidades": [
+    "Se desliza entre los granos de arena con cilios, sin nadar.",
+    "Forma parte de la meiofauna, los animales diminutos que viven entre los granos del fondo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

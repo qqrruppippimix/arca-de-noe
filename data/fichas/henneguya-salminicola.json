@@ -1,0 +1,17 @@
+{
+  "nombre": "Henneguya del salmón",
+  "cientifico": "Henneguya salminicola",
+  "grupo": "cnidarios",
+  "orden": "Bivalvulida",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Parásito microscópico de los salmones. Representa a los mixozoos, cnidarios que se convirtieron en parásitos diminutos.",
+  "habitat": "Dentro de los músculos de salmones del Pacífico norte.",
+  "dieta": "Nutrientes que toma de los tejidos del pez.",
+  "medidas": "Esporas de unas centésimas de milímetro",
+  "curiosidades": [
+    "Es el único animal conocido que no tiene genoma mitocondrial: no necesita oxígeno para vivir.",
+    "Forma quistes blancos en la carne del salmón; los pescadores lo llaman «enfermedad de la tapioca»."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

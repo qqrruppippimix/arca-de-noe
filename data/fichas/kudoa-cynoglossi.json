@@ -1,0 +1,17 @@
+{
+  "nombre": "Kudoa del lenguado",
+  "cientifico": "Kudoa cynoglossi",
+  "grupo": "cnidarios",
+  "orden": "Multivalvulida",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Parásito microscópico de peces planos. Representa a los mixozoos multivalvos, cuyas esporas tienen cuatro o más valvas.",
+  "habitat": "Dentro de peces planos marinos de la familia de los cinoglósidos.",
+  "dieta": "Nutrientes que toma de los tejidos del pez.",
+  "medidas": "Esporas microscópicas",
+  "curiosidades": [
+    "Algunas especies de su género ablandan la carne del pescado después de muerto.",
+    "Aunque no lo parezca, desciende de animales parecidos a las medusas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

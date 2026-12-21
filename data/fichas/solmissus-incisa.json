@@ -1,0 +1,17 @@
+{
+  "nombre": "Narcomedusa",
+  "cientifico": "Solmissus incisa",
+  "grupo": "cnidarios",
+  "orden": "Narcomedusae",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Medusa transparente y plana que nada con los tentáculos levantados. Representa a las narcomedusas.",
+  "habitat": "Aguas abiertas del Atlántico y el Pacífico, a cientos de metros de profundidad.",
+  "dieta": "Otros animales gelatinosos, como medusas y ctenóforos.",
+  "medidas": "Hasta unos 10 cm de diámetro",
+  "curiosidades": [
+    "Nada en horizontal con los tentáculos estirados hacia arriba para tropezar con sus presas.",
+    "No tiene fase de pólipo: toda su vida es medusa."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

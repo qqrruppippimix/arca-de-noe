@@ -274,6 +274,20 @@ export const TREE = [
       ['Oegopsida', 'Calamares oceánicos'], ['Bathyteuthida', 'Calamares abisales'],
     ],
   },
+  {
+    grupo: 'cnidarios', titulo: 'Órdenes de cnidarios',
+    ordenes: [
+      ['Actiniaria', 'Anémonas de mar'], ['Corallimorpharia', 'Coralimorfarios'], ['Scleractinia', 'Corales duros'],
+      ['Zoantharia', 'Zoantídeos'], ['Antipatharia', 'Corales negros'], ['Spirularia', 'Ceriantos'],
+      ['Penicillaria', 'Ceriantos penicilarios'], ['Malacalcyonacea', 'Gorgonias y corales blandos'], ['Scleralcyonacea', 'Coral rojo y plumas de mar'],
+      ['Coronatae', 'Medusas coronadas'], ['Semaeostomeae', 'Medusas semeóstomas'], ['Rhizostomeae', 'Medusas rizóstomas'],
+      ['Stauromedusae', 'Medusas pedunculadas'], ['Carybdeida', 'Cubomedusas'], ['Chirodropida', 'Avispas de mar'],
+      ['Anthoathecata', 'Hidras e hidroides atecados'], ['Leptothecata', 'Hidroides tecados'], ['Siphonophorae', 'Sifonóforos'],
+      ['Limnomedusae', 'Limnomedusas'], ['Trachymedusae', 'Traquimedusas'], ['Narcomedusae', 'Narcomedusas'],
+      ['Actinulida', 'Actinúlidos'], ['Polypodiidea', 'Polipodio'], ['Bivalvulida', 'Mixozoos bivalvos'],
+      ['Multivalvulida', 'Mixozoos multivalvos'],
+    ],
+  },
 ];
 
 // Posición del primer género de cada letra en el Catalogue of Life (169.289 géneros de animales,

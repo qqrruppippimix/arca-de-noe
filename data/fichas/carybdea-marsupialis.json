@@ -1,0 +1,17 @@
+{
+  "nombre": "Avispa de mar mediterránea",
+  "cientifico": "Carybdea marsupialis",
+  "grupo": "cnidarios",
+  "orden": "Carybdeida",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Medusa transparente con forma de cubo y cuatro tentáculos largos. Representa a las cubomedusas caribdeidas.",
+  "habitat": "Aguas costeras del Mediterráneo y el Atlántico.",
+  "dieta": "Pequeños peces y crustáceos.",
+  "medidas": "Unos 3–5 cm de cúpula",
+  "curiosidades": [
+    "Su picadura es muy dolorosa, aunque no peligrosa como la de su pariente australiana.",
+    "Tiene 24 ojos, algunos con cristalino, y nada hacia donde quiere."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

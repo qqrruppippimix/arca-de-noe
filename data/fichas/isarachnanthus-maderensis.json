@@ -1,0 +1,17 @@
+{
+  "nombre": "Cerianto de Madeira",
+  "cientifico": "Isarachnanthus maderensis",
+  "grupo": "cnidarios",
+  "orden": "Penicillaria",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Pequeño cerianto de tentáculos finos y transparentes. Representa a los penicilarios.",
+  "habitat": "Fondos de arena del Atlántico oriental, como Madeira y Canarias.",
+  "dieta": "Plancton.",
+  "medidas": "Unos 5–10 cm",
+  "curiosidades": [
+    "Sale de su tubo sobre todo de noche.",
+    "Sus larvas pasan mucho tiempo en el plancton antes de asentarse."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

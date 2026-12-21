@@ -1,0 +1,17 @@
+{
+  "nombre": "Polipodio",
+  "cientifico": "Polypodium hydriforme",
+  "grupo": "cnidarios",
+  "orden": "Polypodiidea",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Cnidario parásito que pasa parte de su vida dentro de los huevos de esturiones. Es el único representante de su clase.",
+  "habitat": "Ríos de Europa del Este, Asia y Norteamérica, dentro de huevos de esturiones y peces espátula.",
+  "dieta": "La yema de los huevos que parasita.",
+  "medidas": "Fase libre de pocos milímetros",
+  "curiosidades": [
+    "Es el único animal conocido que vive dentro de los óvulos de otro.",
+    "Su fase libre camina por el fondo apoyándose en los tentáculos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

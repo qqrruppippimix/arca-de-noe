@@ -1,0 +1,17 @@
+{
+  "nombre": "Coral cuerno de ciervo",
+  "cientifico": "Acropora cervicornis",
+  "grupo": "cnidarios",
+  "orden": "Scleractinia",
+  "lote": "Cnidarios del mundo · un representante por orden",
+  "descripcion": "Coral duro de ramas largas y finas como cuernos de ciervo. Representa a los escleractinios, los corales que construyen los arrecifes.",
+  "habitat": "Arrecifes poco profundos del Caribe, Florida y las Bahamas.",
+  "dieta": "Azúcares que le fabrican las algas que viven en sus tejidos, y plancton que atrapan sus pólipos.",
+  "medidas": "Colonias de hasta unos 2 m de ancho",
+  "curiosidades": [
+    "Desde los años 80 ha desaparecido de la mayor parte de los arrecifes del Caribe por enfermedades y por el calentamiento del mar; está en peligro crítico.",
+    "Crece rápido y rebrota de los trozos rotos, por eso se cultiva en viveros submarinos para replantar arrecifes."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
