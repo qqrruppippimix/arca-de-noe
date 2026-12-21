@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js';
+import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261221n';
 
 // Iconos de los títulos de sección de la portada (dibujo de línea, toman el color del texto)
 const SEC_ICONS = {

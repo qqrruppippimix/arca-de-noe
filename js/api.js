@@ -4,7 +4,7 @@
 // Fuentes: iNaturalist (taxonomía, nombres, fotos), GBIF (UICN, mapa, nombre con autor),
 // Wikipedia (descripción), Wikidata (datos físicos), Wikimedia Commons (fotos de reserva).
 
-import { CONFIG } from './config.js';
+import { CONFIG } from './config.js?v=20261221n';
 import { cacheGet, cacheSet } from './cache.js';
 import { sleep } from './util.js';
 
