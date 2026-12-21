@@ -1,0 +1,17 @@
+{
+  "nombre": "Amblipigio diadema",
+  "cientifico": "Damon diadema",
+  "grupo": "aracnidos",
+  "orden": "Amblypygi",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Arácnido aplanado con unas pinzas espinosas y el primer par de patas convertido en largos látigos. Representa a los amblipigios.",
+  "habitat": "Bosques y zonas rocosas del este de África, sobre todo Tanzania y Kenia.",
+  "dieta": "Grillos, cucarachas y otros insectos.",
+  "medidas": "Cuerpo de unos 2–4 cm, con patas mucho más largas",
+  "curiosidades": [
+    "Usa sus patas en forma de látigo como antenas para tantear y oler a su alrededor.",
+    "Es inofensivo: no tiene veneno ni glándulas de seda."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

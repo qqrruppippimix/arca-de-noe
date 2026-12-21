@@ -1,0 +1,17 @@
+{
+  "nombre": "Varroa",
+  "cientifico": "Varroa destructor",
+  "grupo": "aracnidos",
+  "orden": "Mesostigmata",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Ácaro rojizo y aplanado que vive sobre las abejas. Representa a los mesostigmados.",
+  "habitat": "Colmenas de abejas melíferas de casi todo el mundo; originario del este de Asia.",
+  "dieta": "Tejidos internos de las abejas adultas y de sus larvas.",
+  "medidas": "Unos 1,5 mm de ancho",
+  "curiosidades": [
+    "Saltó de la abeja asiática a la abeja melífera y es uno de los mayores problemas de la apicultura.",
+    "Además de debilitar a las abejas, les transmite virus."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

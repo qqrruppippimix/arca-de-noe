@@ -1,0 +1,17 @@
+{
+  "nombre": "Solífugo ibérico",
+  "cientifico": "Gluvia dorsalis",
+  "grupo": "aracnidos",
+  "orden": "Solifugae",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Arácnido veloz y peludo de color pardo, con unas mandíbulas enormes. Representa a los solífugos, llamados también arañas camello.",
+  "habitat": "Zonas secas, pedregosas y soleadas de la península ibérica.",
+  "dieta": "Insectos, arañas y otros pequeños animales que persigue a la carrera.",
+  "medidas": "Unos 1–2 cm de largo",
+  "curiosidades": [
+    "No tiene veneno: caza a pura fuerza con sus mandíbulas.",
+    "Es uno de los arácnidos más rápidos que existen."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

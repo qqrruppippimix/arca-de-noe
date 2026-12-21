@@ -1,0 +1,17 @@
+{
+  "nombre": "Pseudoescorpión de los libros",
+  "cientifico": "Chelifer cancroides",
+  "grupo": "aracnidos",
+  "orden": "Pseudoscorpiones",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Arácnido diminuto con pinzas como las de un escorpión, pero sin cola ni aguijón. Representa a los pseudoescorpiones.",
+  "habitat": "Casas, bibliotecas, graneros y nidos de aves de todo el mundo.",
+  "dieta": "Psócidos, ácaros y otros insectos diminutos.",
+  "medidas": "Unos 3–4 mm de largo",
+  "curiosidades": [
+    "Viaja agarrado a las patas de las moscas para llegar a sitios nuevos.",
+    "Fabrica seda con glándulas de la boca para tejer su refugio."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

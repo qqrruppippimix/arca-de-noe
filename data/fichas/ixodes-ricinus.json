@@ -2,6 +2,7 @@
   "nombre": "Garrapata común",
   "cientifico": "Ixodes ricinus",
   "grupo": "aracnidos",
+  "orden": "Ixodida",
   "lote": "Invertebrados esenciales",
   "descripcion": "Ácaro que se alimenta de sangre. Espera subida en la vegetación con las patas delanteras extendidas para agarrarse a cualquier animal o persona que pase.",
   "habitat": "Bosques húmedos, prados con hierba alta y matorrales, sobre todo en la mitad norte de la península.",

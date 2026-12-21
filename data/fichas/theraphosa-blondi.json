@@ -2,6 +2,7 @@
   "nombre": "Tarántula Goliat",
   "cientifico": "Theraphosa blondi",
   "grupo": "aracnidos",
+  "orden": "Araneae",
   "lote": "Invertebrados del mundo",
   "descripcion": "La araña más pesada del mundo, con las patas cubiertas de pelos pardos. Vive en madrigueras en el suelo de la selva.",
   "habitat": "Selvas tropicales del norte de Sudamérica.",

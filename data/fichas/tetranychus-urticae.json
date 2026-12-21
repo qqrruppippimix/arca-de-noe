@@ -1,0 +1,17 @@
+{
+  "nombre": "Araña roja",
+  "cientifico": "Tetranychus urticae",
+  "grupo": "aracnidos",
+  "orden": "Trombidiformes",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Ácaro diminuto, verdoso o rojizo, que teje finas telas en el envés de las hojas. Representa a los trombidiformes, otro gran orden de ácaros.",
+  "habitat": "Cultivos, invernaderos y jardines de todo el mundo.",
+  "dieta": "Jugo de las células de las hojas.",
+  "medidas": "Alrededor de 0,5 mm",
+  "curiosidades": [
+    "Puede atacar a más de mil especies de plantas distintas.",
+    "En verano puede completar una generación en poco más de una semana."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

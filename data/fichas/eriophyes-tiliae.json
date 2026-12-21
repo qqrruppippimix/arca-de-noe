@@ -1,0 +1,17 @@
+{
+  "nombre": "Ácaro de las agallas del tilo",
+  "cientifico": "Eriophyes tiliae",
+  "grupo": "aracnidos",
+  "orden": "Sarcoptiformes",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Ácaro microscópico que vive en las hojas del tilo y provoca unas agallas rojas en forma de clavo. En iNaturalist representa a los sarcoptiformes, un gran orden de ácaros.",
+  "habitat": "Tilos de Europa.",
+  "dieta": "Savia de las células de la hoja.",
+  "medidas": "Unos 0,2 mm",
+  "curiosidades": [
+    "Las agallas rojas que se ven en las hojas son la casa que la planta forma alrededor de los ácaros.",
+    "Solo tiene dos pares de patas, la mitad que la mayoría de los arácnidos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

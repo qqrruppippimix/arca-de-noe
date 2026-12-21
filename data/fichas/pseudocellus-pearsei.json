@@ -1,0 +1,17 @@
+{
+  "nombre": "Ricinúlido de Yucatán",
+  "cientifico": "Pseudocellus pearsei",
+  "grupo": "aracnidos",
+  "orden": "Ricinulei",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Arácnido pequeño y lento, con una especie de capucha que le cubre la boca. Representa a los ricinúlidos, uno de los grupos de arácnidos más raros.",
+  "habitat": "Cuevas y cenotes de la península de Yucatán, en México.",
+  "dieta": "Pequeños invertebrados de las cuevas.",
+  "medidas": "Unos 5 mm de largo",
+  "curiosidades": [
+    "Su orden reúne apenas un centenar de especies conocidas.",
+    "Se conocían como fósiles antes que vivos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

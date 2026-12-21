@@ -1,0 +1,17 @@
+{
+  "nombre": "Palpígrado de Wheeler",
+  "cientifico": "Prokoenenia wheeleri",
+  "grupo": "aracnidos",
+  "orden": "Palpigradi",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Arácnido minúsculo, blanquecino y sin ojos, con una cola larga y articulada. Representa a los palpígrados.",
+  "habitat": "Suelo húmedo bajo piedras en Texas.",
+  "dieta": "Se cree que come pequeños organismos del suelo, pero su dieta apenas se conoce.",
+  "medidas": "Alrededor de 1–2 mm",
+  "curiosidades": [
+    "Es uno de los arácnidos más pequeños y menos estudiados.",
+    "Respira a través de la piel, sin pulmones ni tráqueas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

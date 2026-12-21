@@ -335,7 +335,8 @@
   "grupo": "aracnidos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "lycosa-tarantula"
+  "archivo": "lycosa-tarantula",
+  "orden": "Araneae"
  },
  {
   "nombre": "Araña tigre",
@@ -343,7 +344,8 @@
   "grupo": "aracnidos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "argiope-bruennichi"
+  "archivo": "argiope-bruennichi",
+  "orden": "Araneae"
  },
  {
   "nombre": "Escorpión amarillo",
@@ -351,7 +353,8 @@
   "grupo": "aracnidos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "buthus-occitanus"
+  "archivo": "buthus-occitanus",
+  "orden": "Scorpiones"
  },
  {
   "nombre": "Garrapata común",
@@ -359,7 +362,8 @@
   "grupo": "aracnidos",
   "lote": "Invertebrados esenciales",
   "estado": "borrador",
-  "archivo": "ixodes-ricinus"
+  "archivo": "ixodes-ricinus",
+  "orden": "Ixodida"
  },
  {
   "nombre": "Bogavante europeo",
@@ -580,7 +584,8 @@
   "grupo": "aracnidos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "theraphosa-blondi"
+  "archivo": "theraphosa-blondi",
+  "orden": "Araneae"
  },
  {
   "nombre": "Viuda negra",
@@ -588,7 +593,8 @@
   "grupo": "aracnidos",
   "lote": "Invertebrados del mundo",
   "estado": "borrador",
-  "archivo": "latrodectus-mactans"
+  "archivo": "latrodectus-mactans",
+  "orden": "Araneae"
  },
  {
   "nombre": "Cangrejo rojo de la isla de Navidad",
@@ -2137,5 +2143,122 @@
   "lote": "Insectos del mundo · un representante por orden",
   "estado": "borrador",
   "archivo": "usazoros-hubbardi"
+ },
+ {
+  "nombre": "Segador común",
+  "cientifico": "Phalangium opilio",
+  "grupo": "aracnidos",
+  "orden": "Opiliones",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "phalangium-opilio"
+ },
+ {
+  "nombre": "Ácaro de las agallas del tilo",
+  "cientifico": "Eriophyes tiliae",
+  "grupo": "aracnidos",
+  "orden": "Sarcoptiformes",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "eriophyes-tiliae"
+ },
+ {
+  "nombre": "Araña roja",
+  "cientifico": "Tetranychus urticae",
+  "grupo": "aracnidos",
+  "orden": "Trombidiformes",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "tetranychus-urticae"
+ },
+ {
+  "nombre": "Pseudoescorpión de los libros",
+  "cientifico": "Chelifer cancroides",
+  "grupo": "aracnidos",
+  "orden": "Pseudoscorpiones",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "chelifer-cancroides"
+ },
+ {
+  "nombre": "Solífugo ibérico",
+  "cientifico": "Gluvia dorsalis",
+  "grupo": "aracnidos",
+  "orden": "Solifugae",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "gluvia-dorsalis"
+ },
+ {
+  "nombre": "Amblipigio diadema",
+  "cientifico": "Damon diadema",
+  "grupo": "aracnidos",
+  "orden": "Amblypygi",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "damon-diadema"
+ },
+ {
+  "nombre": "Varroa",
+  "cientifico": "Varroa destructor",
+  "grupo": "aracnidos",
+  "orden": "Mesostigmata",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "varroa-destructor"
+ },
+ {
+  "nombre": "Vinagrillo",
+  "cientifico": "Mastigoproctus giganteus",
+  "grupo": "aracnidos",
+  "orden": "Uropygi",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "mastigoproctus-giganteus"
+ },
+ {
+  "nombre": "Esquizómido de Puerto Rico",
+  "cientifico": "Stenochrus portoricensis",
+  "grupo": "aracnidos",
+  "orden": "Schizomida",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "stenochrus-portoricensis"
+ },
+ {
+  "nombre": "Ricinúlido de Yucatán",
+  "cientifico": "Pseudocellus pearsei",
+  "grupo": "aracnidos",
+  "orden": "Ricinulei",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pseudocellus-pearsei"
+ },
+ {
+  "nombre": "Opilioácaro de Texas",
+  "cientifico": "Neocarus texanus",
+  "grupo": "aracnidos",
+  "orden": "Opilioacarida",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "neocarus-texanus"
+ },
+ {
+  "nombre": "Palpígrado de Wheeler",
+  "cientifico": "Prokoenenia wheeleri",
+  "grupo": "aracnidos",
+  "orden": "Palpigradi",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "prokoenenia-wheeleri"
+ },
+ {
+  "nombre": "Holotírido de las Seychelles",
+  "cientifico": "Sternothyrus braueri",
+  "grupo": "aracnidos",
+  "orden": "Holothyrida",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "sternothyrus-braueri"
  }
 ]

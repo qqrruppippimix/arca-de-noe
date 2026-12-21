@@ -2,6 +2,7 @@
   "nombre": "Araña tigre",
   "cientifico": "Argiope bruennichi",
   "grupo": "aracnidos",
+  "orden": "Araneae",
   "lote": "Invertebrados esenciales",
   "descripcion": "Araña de abdomen con rayas amarillas, negras y blancas, como las de una avispa. Teje grandes telas circulares en la hierba con un dibujo en zigzag en el centro.",
   "habitat": "Prados, campos y bordes de caminos con hierba alta de Europa y Asia.",

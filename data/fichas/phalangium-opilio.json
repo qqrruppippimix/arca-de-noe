@@ -1,0 +1,17 @@
+{
+  "nombre": "Segador común",
+  "cientifico": "Phalangium opilio",
+  "grupo": "aracnidos",
+  "orden": "Opiliones",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Arácnido de cuerpo pequeño y redondeado sobre patas larguísimas y finas. No es una araña. Representa a los opiliones.",
+  "habitat": "Prados, jardines, muros y bordes de bosque de Europa y Asia; introducido en Norteamérica.",
+  "dieta": "Insectos pequeños, ácaros, caracoles diminutos y restos de animales y plantas.",
+  "medidas": "Cuerpo de 5–9 mm; patas de varios centímetros",
+  "curiosidades": [
+    "A diferencia de las arañas, su cuerpo es de una sola pieza, y no tiene veneno ni fabrica seda.",
+    "Si lo atrapan, puede soltar una pata, que sigue moviéndose para distraer al depredador."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

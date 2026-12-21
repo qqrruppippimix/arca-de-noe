@@ -1,0 +1,17 @@
+{
+  "nombre": "Holotírido de las Seychelles",
+  "cientifico": "Sternothyrus braueri",
+  "grupo": "aracnidos",
+  "orden": "Holothyrida",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Ácaro grande para su grupo, de caparazón duro y oscuro. Representa a los holotíridos, un orden con muy pocas especies.",
+  "habitat": "Hojarasca de los bosques de las islas Seychelles.",
+  "dieta": "Líquidos de artrópodos muertos.",
+  "medidas": "Unos pocos milímetros",
+  "curiosidades": [
+    "Su orden solo vive en algunas islas y regiones tropicales del hemisferio sur.",
+    "Es de los ácaros más grandes y acorazados."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

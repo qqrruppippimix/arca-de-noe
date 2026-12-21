@@ -1,0 +1,17 @@
+{
+  "nombre": "Opilioácaro de Texas",
+  "cientifico": "Neocarus texanus",
+  "grupo": "aracnidos",
+  "orden": "Opilioacarida",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Ácaro relativamente grande y de colores vivos que recuerda a un pequeño opilión. Representa a los opilioacáridos.",
+  "habitat": "Suelos y hojarasca de Texas y el suroeste de Estados Unidos.",
+  "dieta": "Polen, esporas de hongos y pequeños restos orgánicos.",
+  "medidas": "Alrededor de 2 mm de largo",
+  "curiosidades": [
+    "Se considera uno de los ácaros más primitivos que existen.",
+    "Es de los pocos ácaros que comen polen."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

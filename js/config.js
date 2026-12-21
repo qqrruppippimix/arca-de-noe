@@ -209,6 +209,17 @@ export const TREE = [
       ['Diptera', 'Moscas y mosquitos'], ['Siphonaptera', 'Pulgas'], ['Mecoptera', 'Moscas escorpión'],
     ],
   },
+  {
+    grupo: 'aracnidos', titulo: 'Órdenes de arácnidos',
+    ordenes: [
+      ['Araneae', 'Arañas'], ['Scorpiones', 'Escorpiones'], ['Opiliones', 'Opiliones o segadores'],
+      ['Pseudoscorpiones', 'Pseudoescorpiones'], ['Solifugae', 'Solífugos'], ['Amblypygi', 'Amblipigios'],
+      ['Uropygi', 'Vinagrillos'], ['Schizomida', 'Esquizómidos'], ['Ricinulei', 'Ricinúlidos'],
+      ['Palpigradi', 'Palpígrados'], ['Ixodida', 'Garrapatas'], ['Mesostigmata', 'Ácaros mesostigmados'],
+      ['Holothyrida', 'Holotíridos'], ['Opilioacarida', 'Opilioácaros'], ['Trombidiformes', 'Ácaros trombidiformes'],
+      ['Sarcoptiformes', 'Ácaros sarcoptiformes'],
+    ],
+  },
 ];
 
 // Posición del primer género de cada letra en el Catalogue of Life (169.289 géneros de animales,

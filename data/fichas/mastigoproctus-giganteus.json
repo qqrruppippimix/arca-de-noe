@@ -1,0 +1,17 @@
+{
+  "nombre": "Vinagrillo",
+  "cientifico": "Mastigoproctus giganteus",
+  "grupo": "aracnidos",
+  "orden": "Uropygi",
+  "lote": "Arácnidos del mundo · un representante por orden",
+  "descripcion": "Arácnido oscuro con grandes pinzas y una cola fina como un látigo. Representa a los uropigios.",
+  "habitat": "Zonas secas y bosques del sur de Estados Unidos y el norte de México.",
+  "dieta": "Insectos, gusanos, babosas y pequeños vertebrados.",
+  "medidas": "Unos 6–8 cm de cuerpo",
+  "curiosidades": [
+    "Si se siente amenazado rocía desde la cola un líquido con mucho ácido acético: huele a vinagre.",
+    "No tiene veneno: depende de sus pinzas y de ese rociado."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
