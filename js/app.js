@@ -81,6 +81,7 @@ async function homeView(t) {
     <div class="wrap hero-in">
       <p class="eyebrow">Proyecto Arca de Noé</p>
       <h1>Todos los animales del planeta.</h1>
+      <p class="motto">Un único planeta, un solo hogar.</p>
       <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas, organizadas como un gran catálogo.</p>
       <div class="hero-cta">
         <a class="btn btn--coral" href="#/catalogo">Explorar el catálogo</a>
