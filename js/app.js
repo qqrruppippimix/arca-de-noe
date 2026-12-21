@@ -9,9 +9,9 @@ const SEC_ICONS = {
     <path d="M23 24c1-4 2.5-6.5 4-8M23 24c1 4 2.5 6.5 4 8M28 24c1-3.5 2-5.5 3.5-7M28 24c1 3.5 2 5.5 3.5 7M33 24c.8-2.5 1.6-4 2.8-5M33 24c.8 2.5 1.6 4 2.8 5"/>
     <path d="M38 24l7-7-2 7 2 7z"/></svg>`,
   invertebrados: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 15v22"/><path d="M24 16c-1-4-3-6-6-7M24 16c1-4 3-6 6-7"/>
-    <path d="M22.5 21C16 10 5 9 6 18c.6 5 8 7.5 16.5 5"/><path d="M25.5 21C32 10 43 9 42 18c-.6 5-8 7.5-16.5 5"/>
-    <path d="M22.5 26c-7 0-12 5-9.5 10 2 3.5 7 1.5 9.5-4"/><path d="M25.5 26c7 0 12 5 9.5 10-2 3.5-7 1.5-9.5-4"/></svg>`,
+    <path d="M9 23C9 11 39 11 39 23"/><path d="M9 23q3.75 3 7.5 0q3.75 3 7.5 0q3.75 3 7.5 0q3.75 3 7.5 0"/>
+    <path d="M16 16.5c2.5-2.2 5-3 8-3"/>
+    <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
 import * as api from './api.js';
 import { cacheClear } from './cache.js';
