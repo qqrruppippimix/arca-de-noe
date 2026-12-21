@@ -1,0 +1,17 @@
+{
+  "nombre": "Solla",
+  "cientifico": "Pleuronectes platessa",
+  "grupo": "peces",
+  "orden": "Carangiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plano de color pardo con manchas naranjas, que vive tumbado de lado en el fondo. En iNaturalist, los peces planos se incluyen en los carangiformes.",
+  "habitat": "Fondos de arena y fango del Atlántico nororiental.",
+  "dieta": "Gusanos, almejas pequeñas y crustáceos.",
+  "medidas": "Normalmente unos 50 cm; hasta cerca de 1 m",
+  "curiosidades": [
+    "Al nacer es simétrica; al crecer, un ojo se desplaza al otro lado de la cabeza.",
+    "Puede cambiar de tono para confundirse con el fondo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

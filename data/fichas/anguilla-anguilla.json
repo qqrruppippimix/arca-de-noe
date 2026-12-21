@@ -1,0 +1,17 @@
+{
+  "nombre": "Anguila europea",
+  "cientifico": "Anguilla anguilla",
+  "grupo": "peces",
+  "orden": "Anguilliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez alargado como una serpiente que vive en ríos y costas de Europa. Representa a los anguiliformes: anguilas, congrios y morenas.",
+  "habitat": "Ríos, lagunas y costas de Europa y el norte de África.",
+  "dieta": "Gusanos, crustáceos, insectos y peces.",
+  "medidas": "Normalmente menos de 1 m; las hembras más grandes superan esa medida",
+  "curiosidades": [
+    "Cruza miles de kilómetros de océano para reproducirse en el mar de los Sargazos.",
+    "Nadie ha visto nunca a una anguila europea reproducirse en libertad."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

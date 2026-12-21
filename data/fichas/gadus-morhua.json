@@ -1,0 +1,17 @@
+{
+  "nombre": "Bacalao",
+  "cientifico": "Gadus morhua",
+  "grupo": "peces",
+  "orden": "Gadiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez grande de color pardo verdoso, con una barbilla bajo la boca. Representa a los gadiformes: bacalaos, merluzas y abadejos.",
+  "habitat": "Aguas frías del Atlántico norte.",
+  "dieta": "Peces, calamares, crustáceos y gusanos.",
+  "medidas": "Hasta unos 2 m de largo",
+  "curiosidades": [
+    "Durante siglos se pescó en tal cantidad que llegó a mover la economía de muchos países.",
+    "En 1992 su pesquería de Terranova se hundió por la sobrepesca y aún no se ha recuperado del todo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

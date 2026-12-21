@@ -1,0 +1,17 @@
+{
+  "nombre": "Rape",
+  "cientifico": "Lophius piscatorius",
+  "grupo": "peces",
+  "orden": "Lophiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de cabeza enorme y boca gigantesca, con una 'caña de pescar' en la frente. Representa a los lofiformes, los peces pescador.",
+  "habitat": "Fondos del Atlántico nororiental y el Mediterráneo.",
+  "dieta": "Peces y otros animales que atrae con su señuelo.",
+  "medidas": "Hasta unos 2 m de largo",
+  "curiosidades": [
+    "Agita sobre la boca una espina modificada que hace de cebo.",
+    "Puede tragarse presas casi tan grandes como él."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

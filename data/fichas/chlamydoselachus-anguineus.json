@@ -1,0 +1,17 @@
+{
+  "nombre": "Tiburón anguila",
+  "cientifico": "Chlamydoselachus anguineus",
+  "grupo": "peces",
+  "orden": "Hexanchiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Tiburón alargado como una anguila, con seis pares de branquias de bordes ondulados. Representa a los hexanquiformes, tiburones de seis y siete branquias.",
+  "habitat": "Aguas profundas de los océanos Atlántico y Pacífico.",
+  "dieta": "Calamares, peces y otros tiburones que atrapa con unos 300 dientes en forma de tridente.",
+  "medidas": "Hasta unos 2 m de largo",
+  "curiosidades": [
+    "Es uno de los tiburones de aspecto más primitivo que siguen vivos.",
+    "Su gestación podría durar más de tres años, la más larga de todos los vertebrados."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

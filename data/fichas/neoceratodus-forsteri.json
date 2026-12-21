@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez pulmonado australiano",
+  "cientifico": "Neoceratodus forsteri",
+  "grupo": "peces",
+  "orden": "Ceratodontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez robusto de escamas grandes y aletas carnosas, que respira aire con un pulmón. Representa a los peces pulmonados, parientes cercanos de los animales terrestres.",
+  "habitat": "Ríos de corriente lenta del sureste de Queensland, en Australia.",
+  "dieta": "Ranas, renacuajos, peces, caracoles y plantas acuáticas.",
+  "medidas": "Hasta unos 1,5 m de largo",
+  "curiosidades": [
+    "Tiene uno de los genomas más grandes de todos los animales, unas catorce veces el humano.",
+    "Puede vivir muchas décadas: uno vivió más de 80 años en un acuario de Chicago."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Arenque atlántico",
+  "cientifico": "Clupea harengus",
+  "grupo": "peces",
+  "orden": "Clupeiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plateado y alargado que vive en bancos inmensos. Representa a los clupeiformes: sardinas, boquerones y arenques.",
+  "habitat": "Aguas frías del Atlántico norte, incluidos el mar del Norte y el Báltico.",
+  "dieta": "Plancton, sobre todo pequeños crustáceos.",
+  "medidas": "Unos 30–45 cm de largo",
+  "curiosidades": [
+    "Sus bancos pueden reunir miles de millones de peces.",
+    "De noche se comunican soltando burbujas por el ano, que suenan como un zumbido."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

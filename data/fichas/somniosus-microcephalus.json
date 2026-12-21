@@ -1,0 +1,17 @@
+{
+  "nombre": "Tiburón de Groenlandia",
+  "cientifico": "Somniosus microcephalus",
+  "grupo": "peces",
+  "orden": "Squaliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Tiburón grande, gris y lento de las aguas heladas del norte. Representa a los escualiformes: mielgas, tollos y tiburones de profundidad.",
+  "habitat": "Aguas frías y profundas del Ártico y el Atlántico norte.",
+  "dieta": "Peces, focas y carroña; se han encontrado restos de renos y osos polares en su estómago.",
+  "medidas": "Hasta unos 6 m de largo",
+  "curiosidades": [
+    "Es el vertebrado más longevo que se conoce: puede vivir varios siglos.",
+    "Nada a poco más de 1 km/h y crece alrededor de un centímetro al año."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

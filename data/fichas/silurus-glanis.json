@@ -1,0 +1,17 @@
+{
+  "nombre": "Siluro",
+  "cientifico": "Silurus glanis",
+  "grupo": "peces",
+  "orden": "Siluriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez enorme de agua dulce, sin escamas y con largos bigotes. Representa a los siluriformes: siluros, bagres y peces gato.",
+  "habitat": "Grandes ríos y lagos de Europa central y oriental; introducido en España y otros países.",
+  "dieta": "Peces, cangrejos, ranas, aves acuáticas y pequeños mamíferos.",
+  "medidas": "Hasta unos 2,7 m de largo",
+  "curiosidades": [
+    "En un río francés se le ha visto salir a la orilla a cazar palomas.",
+    "En el Ebro es una especie invasora que amenaza a los peces autóctonos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

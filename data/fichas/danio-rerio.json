@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez cebra",
+  "cientifico": "Danio rerio",
+  "grupo": "peces",
+  "orden": "Cypriniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño de agua dulce con rayas azules y doradas a lo largo del cuerpo. Representa a los cipriniformes: carpas, barbos y afines.",
+  "habitat": "Arroyos, arrozales y charcas del sur de Asia.",
+  "dieta": "Insectos pequeños, larvas y plancton.",
+  "medidas": "Unos 4 cm de largo",
+  "curiosidades": [
+    "Es uno de los animales más usados en investigación: sus embriones son transparentes.",
+    "Puede regenerar partes del corazón, las aletas y la médula espinal."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

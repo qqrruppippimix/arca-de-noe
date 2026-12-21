@@ -1,0 +1,17 @@
+{
+  "nombre": "Lamprea marina",
+  "cientifico": "Petromyzon marinus",
+  "grupo": "peces",
+  "orden": "Petromyzontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez sin mandíbulas, con la boca convertida en una ventosa llena de dientes. Representa a los petromizontiformes, las lampreas.",
+  "habitat": "Atlántico norte; sube a los ríos para reproducirse.",
+  "dieta": "Los adultos se fijan a otros peces y se alimentan de su sangre y sus tejidos; las larvas filtran el fango del río.",
+  "medidas": "Hasta unos 1,2 m de largo",
+  "curiosidades": [
+    "Su linaje es más antiguo que el de los dinosaurios.",
+    "En Galicia y Portugal es un plato tradicional muy apreciado."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

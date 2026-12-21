@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez luna",
+  "cientifico": "Mola mola",
+  "grupo": "peces",
+  "orden": "Tetraodontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez enorme y aplanado que parece una cabeza con aletas. Representa a los tetraodontiformes: peces globo, peces ballesta y peces luna.",
+  "habitat": "Mares templados y tropicales de todo el mundo.",
+  "dieta": "Medusas, salpas y otros animales gelatinosos.",
+  "medidas": "Puede superar los 3 m de alto y la tonelada de peso",
+  "curiosidades": [
+    "La hembra puede llevar cientos de millones de huevos, más que ningún otro vertebrado.",
+    "Se tumba de lado en la superficie, quizá para calentarse al sol tras bucear en aguas frías."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

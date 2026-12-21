@@ -1,0 +1,17 @@
+{
+  "nombre": "Manta gigante",
+  "cientifico": "Mobula birostris",
+  "grupo": "peces",
+  "orden": "Myliobatiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "La raya más grande del mundo, con aletas como alas y dos lóbulos delante de la boca. Representa a los miliobatiformes: pastinacas, águilas marinas y mantas.",
+  "habitat": "Océanos tropicales y templados, cerca de costas, islas y montes submarinos.",
+  "dieta": "Plancton que filtra mientras nada con la boca abierta.",
+  "medidas": "Hasta 7 m de envergadura",
+  "curiosidades": [
+    "Tiene el cerebro más grande en proporción al cuerpo de todos los peces.",
+    "Visita 'estaciones de limpieza' donde pequeños peces le quitan los parásitos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

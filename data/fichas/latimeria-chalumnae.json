@@ -1,0 +1,17 @@
+{
+  "nombre": "Celacanto",
+  "cientifico": "Latimeria chalumnae",
+  "grupo": "peces",
+  "orden": "Coelacanthiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez azul oscuro de aletas carnosas que se creía extinguido desde la época de los dinosaurios. Representa a los celacantiformes.",
+  "habitat": "Cuevas y pendientes submarinas a cientos de metros de profundidad frente a las Comoras y el sureste de África.",
+  "dieta": "Peces, calamares y otros animales del fondo.",
+  "medidas": "Hasta unos 2 m de largo",
+  "curiosidades": [
+    "Solo se conocía por fósiles hasta que en 1938 apareció uno vivo en una red en Sudáfrica.",
+    "Mueve las aletas carnosas de forma alterna, parecido a como caminan los animales de cuatro patas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Caballito de mar narizón",
+  "cientifico": "Hippocampus guttulatus",
+  "grupo": "peces",
+  "orden": "Syngnathiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Caballito de mar pardo o verdoso con filamentos en la cabeza y el cuello. Representa a los singnatiformes: caballitos, peces pipa y dragones de mar.",
+  "habitat": "Praderas marinas y fondos con algas del Atlántico nororiental y el Mediterráneo.",
+  "dieta": "Pequeños crustáceos que aspira con el hocico.",
+  "medidas": "Unos 15–18 cm de largo",
+  "curiosidades": [
+    "Es el macho quien queda 'embarazado': lleva los huevos en una bolsa hasta que nacen las crías.",
+    "Se agarra a las algas con la cola y mueve cada ojo por separado."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

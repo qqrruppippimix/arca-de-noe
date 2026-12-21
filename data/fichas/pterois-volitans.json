@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez león",
+  "cientifico": "Pterois volitans",
+  "grupo": "peces",
+  "orden": "Perciformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de rayas rojas y blancas con largas aletas como plumas, cargadas de espinas venenosas. Representa a los perciformes, uno de los órdenes más grandes de vertebrados.",
+  "habitat": "Arrecifes del Indo-Pacífico; introducido en el Caribe y el Atlántico occidental, donde es una plaga.",
+  "dieta": "Peces pequeños y crustáceos, que acorrala con las aletas abiertas.",
+  "medidas": "Hasta unos 38 cm de largo",
+  "curiosidades": [
+    "En el Caribe no tiene depredadores y amenaza a los peces de los arrecifes.",
+    "Su picadura es muy dolorosa, aunque rara vez peligrosa para las personas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Angelote",
+  "cientifico": "Squatina squatina",
+  "grupo": "peces",
+  "orden": "Squatiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Tiburón aplanado que parece una raya y vive enterrado en la arena. Representa a los escuatiniformes, los angelotes.",
+  "habitat": "Fondos arenosos del Atlántico nororiental y el Mediterráneo; las islas Canarias son hoy su principal refugio.",
+  "dieta": "Peces planos, calamares y crustáceos que caza al acecho.",
+  "medidas": "Hasta unos 2,4 m de largo",
+  "curiosidades": [
+    "Espera inmóvil bajo la arena y atrapa a sus presas en una fracción de segundo.",
+    "Está en peligro crítico: ha desaparecido de gran parte de las costas europeas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

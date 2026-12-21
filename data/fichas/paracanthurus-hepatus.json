@@ -1,0 +1,17 @@
+{
+  "nombre": "Cirujano azul",
+  "cientifico": "Paracanthurus hepatus",
+  "grupo": "peces",
+  "orden": "Acanthuriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de arrecife azul intenso con una mancha negra y la cola amarilla. Representa a los acanturiformes: peces cirujano, peces mariposa y afines.",
+  "habitat": "Arrecifes de coral del Indo-Pacífico.",
+  "dieta": "Plancton y algas.",
+  "medidas": "Hasta unos 30 cm de largo",
+  "curiosidades": [
+    "Debe su nombre a una espina afilada como un bisturí a cada lado de la cola.",
+    "Cuando se asusta se esconde entre las ramas del coral."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

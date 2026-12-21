@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez payaso",
+  "cientifico": "Amphiprion ocellaris",
+  "grupo": "peces",
+  "orden": "Blenniiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño naranja con tres bandas blancas que vive entre los tentáculos de las anémonas. En iNaturalist representa a los blenniformes.",
+  "habitat": "Arrecifes de coral del Indo-Pacífico oriental.",
+  "dieta": "Plancton, algas y restos de comida de la anémona.",
+  "medidas": "Hasta unos 11 cm de largo",
+  "curiosidades": [
+    "Una capa de mucosidad lo protege de las picaduras de la anémona.",
+    "Todos nacen machos; el más grande del grupo se convierte en hembra."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

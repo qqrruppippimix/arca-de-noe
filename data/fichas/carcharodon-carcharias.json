@@ -1,0 +1,17 @@
+{
+  "nombre": "Tiburón blanco",
+  "cientifico": "Carcharodon carcharias",
+  "grupo": "peces",
+  "orden": "Lamniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "El mayor tiburón depredador, gris por encima y blanco por debajo. Representa a los lamniformes, junto a marrajos y tiburones peregrinos.",
+  "habitat": "Aguas costeras templadas de todos los océanos.",
+  "dieta": "Focas, leones marinos, peces grandes y carroña de ballenas.",
+  "medidas": "Hasta unos 6 m de largo",
+  "curiosidades": [
+    "Mantiene parte del cuerpo más caliente que el agua, lo que le da más fuerza y velocidad.",
+    "Algunos ejemplares han cruzado océanos enteros, de Sudáfrica a Australia y vuelta."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Tiburón de Port Jackson",
+  "cientifico": "Heterodontus portusjacksoni",
+  "grupo": "peces",
+  "orden": "Heterodontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Tiburón pequeño y tranquilo, de cabeza roma y bandas oscuras como un arnés. Representa a los heterodontiformes, los tiburones cornudos.",
+  "habitat": "Fondos rocosos y praderas marinas del sur de Australia.",
+  "dieta": "Erizos de mar, cangrejos y moluscos, que tritura con dientes planos.",
+  "medidas": "Hasta unos 1,6 m de largo",
+  "curiosidades": [
+    "Pone huevos en espiral, como un sacacorchos, que la hembra encaja entre las rocas.",
+    "Tiene dientes puntiagudos delante y planos detrás, como un mamífero."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

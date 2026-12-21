@@ -1,0 +1,17 @@
+{
+  "nombre": "Beluga",
+  "cientifico": "Acipenser huso",
+  "grupo": "peces",
+  "orden": "Acipenseriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Esturión gigante de morro corto, cubierto de placas óseas en lugar de escamas. Representa a los acipenseriformes: esturiones y peces espátula.",
+  "habitat": "Mar Caspio y mar Negro; sube a los grandes ríos para reproducirse.",
+  "dieta": "Peces, crustáceos y moluscos.",
+  "medidas": "Históricamente, más de 5 m de largo",
+  "curiosidades": [
+    "Sus huevos son el caviar más caro del mundo, y la pesca para obtenerlo lo ha puesto en peligro crítico.",
+    "Puede vivir más de cien años."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

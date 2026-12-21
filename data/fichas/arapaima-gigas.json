@@ -1,0 +1,17 @@
+{
+  "nombre": "Pirarucú",
+  "cientifico": "Arapaima gigas",
+  "grupo": "peces",
+  "orden": "Osteoglossiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Uno de los peces de agua dulce más grandes del mundo, con escamas enormes y la cola rojiza. Representa a los osteoglosiformes: arawanas y peces elefante.",
+  "habitat": "Ríos y lagos de la cuenca del Amazonas.",
+  "dieta": "Peces y, de vez en cuando, aves y otros pequeños animales.",
+  "medidas": "Hasta unos 3 m de largo",
+  "curiosidades": [
+    "Necesita subir a la superficie a respirar aire cada pocos minutos.",
+    "Su lengua tiene dientes y se ha usado como rallador."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

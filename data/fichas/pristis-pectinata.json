@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez sierra peine",
+  "cientifico": "Pristis pectinata",
+  "grupo": "peces",
+  "orden": "Rhinopristiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pese a su aspecto de tiburón, es una raya con un largo morro plano bordeado de dientes. Representa a los rinopristiformes: peces sierra y peces guitarra.",
+  "habitat": "Aguas costeras, estuarios y manglares del Atlántico tropical y subtropical.",
+  "dieta": "Peces y crustáceos que aturde a golpes de sierra.",
+  "medidas": "Hasta unos 5,5 m de largo",
+  "curiosidades": [
+    "Su 'sierra' está llena de sensores que detectan el movimiento de las presas ocultas en el fango.",
+    "Está en peligro crítico: sus sierras se enredan con facilidad en las redes."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

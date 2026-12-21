@@ -1,0 +1,17 @@
+{
+  "nombre": "Tembladera",
+  "cientifico": "Torpedo marmorata",
+  "grupo": "peces",
+  "orden": "Torpediniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Raya redonda y jaspeada capaz de producir descargas eléctricas. Representa a los torpediniformes, los peces torpedo.",
+  "habitat": "Fondos arenosos del Atlántico oriental y el Mediterráneo.",
+  "dieta": "Peces pequeños, a los que paraliza con una descarga antes de tragarlos.",
+  "medidas": "Hasta unos 60 cm de largo",
+  "curiosidades": [
+    "Sus descargas pueden superar los 200 voltios.",
+    "Los médicos de la antigua Roma usaban sus calambres para tratar el dolor de cabeza."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

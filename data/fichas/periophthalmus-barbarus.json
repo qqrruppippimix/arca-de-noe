@@ -1,0 +1,17 @@
+{
+  "nombre": "Saltarín del fango",
+  "cientifico": "Periophthalmus barbarus",
+  "grupo": "peces",
+  "orden": "Gobiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez anfibio de ojos saltones que pasa más tiempo fuera del agua que dentro. Representa a los gobiformes, los gobios.",
+  "habitat": "Manglares y llanuras de fango de la costa de África occidental.",
+  "dieta": "Cangrejos pequeños, insectos y gusanos que caza sobre el barro.",
+  "medidas": "Hasta unos 16 cm de largo",
+  "curiosidades": [
+    "Respira por la piel y guarda agua en las branquias para aguantar fuera del agua.",
+    "Se desplaza por el fango apoyándose en las aletas pectorales, como si fueran muletas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

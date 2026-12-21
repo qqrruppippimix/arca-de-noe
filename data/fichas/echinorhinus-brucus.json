@@ -1,0 +1,17 @@
+{
+  "nombre": "Tiburón de clavos",
+  "cientifico": "Echinorhinus brucus",
+  "grupo": "peces",
+  "orden": "Echinorhiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Tiburón robusto y lento con la piel cubierta de grandes escamas en forma de espina. Representa a los equinoriniformes.",
+  "habitat": "Aguas profundas del Atlántico, el Mediterráneo y el Índico.",
+  "dieta": "Peces, cangrejos y pequeños tiburones.",
+  "medidas": "Hasta unos 3 m de largo",
+  "curiosidades": [
+    "Su piel está sembrada de 'clavos': escamas grandes como granos de arroz o más.",
+    "Es muy poco conocido porque vive a cientos de metros de profundidad."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

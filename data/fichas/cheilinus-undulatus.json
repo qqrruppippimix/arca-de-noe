@@ -1,0 +1,17 @@
+{
+  "nombre": "Napoleón",
+  "cientifico": "Cheilinus undulatus",
+  "grupo": "peces",
+  "orden": "Labriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de arrecife enorme, verde azulado, con labios gruesos y una joroba en la frente. Representa a los labriformes: doncellas, budiones y peces loro.",
+  "habitat": "Arrecifes de coral del Indo-Pacífico.",
+  "dieta": "Moluscos, erizos, crustáceos y hasta estrellas corona de espinas, que dañan los corales.",
+  "medidas": "Hasta unos 2 m de largo",
+  "curiosidades": [
+    "Puede cambiar de sexo: algunas hembras se convierten en machos.",
+    "Está en peligro por la demanda de su carne en restaurantes de lujo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

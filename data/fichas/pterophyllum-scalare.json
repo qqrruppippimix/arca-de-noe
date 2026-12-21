@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez ángel",
+  "cientifico": "Pterophyllum scalare",
+  "grupo": "peces",
+  "orden": "Cichliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez de agua dulce plateado con franjas oscuras, aplanado y con aletas muy altas. Representa a los cicliformes, los cíclidos.",
+  "habitat": "Ríos de aguas tranquilas y vegetación densa de la cuenca del Amazonas.",
+  "dieta": "Insectos pequeños, larvas y peces diminutos.",
+  "medidas": "Unos 15 cm de largo y algo más de alto",
+  "curiosidades": [
+    "Es uno de los peces de acuario más populares del mundo.",
+    "La pareja pone los huevos sobre una hoja y los cuida juntos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

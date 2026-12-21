@@ -1,0 +1,17 @@
+{
+  "nombre": "Mixino",
+  "cientifico": "Myxine glutinosa",
+  "grupo": "peces",
+  "orden": "Myxiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez sin mandíbulas con aspecto de anguila rosada, ciego y con barbillas alrededor de la boca. Representa a los mixiniformes.",
+  "habitat": "Fondos de fango del Atlántico norte.",
+  "dieta": "Gusanos, crustáceos y restos de animales muertos que llegan al fondo.",
+  "medidas": "Hasta unos 80 cm de largo",
+  "curiosidades": [
+    "Si lo atacan, llena el agua de una baba que ahoga las branquias del depredador.",
+    "Se hace un nudo con el propio cuerpo para arrancar trozos de comida y limpiarse la baba."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

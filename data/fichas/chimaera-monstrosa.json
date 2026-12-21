@@ -1,0 +1,17 @@
+{
+  "nombre": "Quimera",
+  "cientifico": "Chimaera monstrosa",
+  "grupo": "peces",
+  "orden": "Chimaeriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez cartilaginoso de ojos grandes, cuerpo plateado y cola fina como un látigo. Representa a los quimeriformes, parientes lejanos de los tiburones.",
+  "habitat": "Fondos profundos del Atlántico nororiental y el Mediterráneo.",
+  "dieta": "Cangrejos, moluscos, gusanos y erizos que tritura con placas dentales.",
+  "medidas": "Hasta alrededor de 1 m de largo",
+  "curiosidades": [
+    "Su linaje se separó del de los tiburones hace unos 400 millones de años.",
+    "Tiene una espina venenosa delante de la aleta dorsal."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

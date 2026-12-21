@@ -1,0 +1,17 @@
+{
+  "nombre": "Tiburón sierra común",
+  "cientifico": "Pristiophorus cirratus",
+  "grupo": "peces",
+  "orden": "Pristiophoriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Tiburón pequeño con un morro largo en forma de sierra y dos 'bigotes' en medio. Representa a los pristioforiformes, los tiburones sierra.",
+  "habitat": "Fondos arenosos de las costas del sur de Australia.",
+  "dieta": "Peces pequeños, gambas y calamares del fondo.",
+  "medidas": "Hasta unos 1,4 m de largo",
+  "curiosidades": [
+    "Se distingue de los peces sierra por los bigotes de la sierra y por tener las branquias a los lados.",
+    "Usa los bigotes para notar presas enterradas en la arena."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

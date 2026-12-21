@@ -1,0 +1,17 @@
+{
+  "nombre": "Gran pez martillo",
+  "cientifico": "Sphyrna mokarran",
+  "grupo": "peces",
+  "orden": "Carcharhiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "El mayor de los tiburones martillo, con una cabeza ancha y recta en forma de T. Representa a los carcarriniformes, el orden con más especies de tiburones.",
+  "habitat": "Aguas costeras y arrecifes tropicales de todo el mundo.",
+  "dieta": "Sobre todo rayas, que inmoviliza contra el fondo con la cabeza; también peces y otros tiburones.",
+  "medidas": "Hasta unos 6 m de largo",
+  "curiosidades": [
+    "Su cabeza ancha reparte los sensores eléctricos y le ayuda a encontrar rayas enterradas en la arena.",
+    "Está en peligro crítico por la pesca y el comercio de aletas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

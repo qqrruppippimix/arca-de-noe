@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez volador",
+  "cientifico": "Exocoetus volitans",
+  "grupo": "peces",
+  "orden": "Beloniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plateado de aletas pectorales enormes que puede salir del agua y planear. Representa a los beloniformes: peces voladores y agujas.",
+  "habitat": "Aguas superficiales de mares tropicales y subtropicales de todo el mundo.",
+  "dieta": "Plancton y pequeños crustáceos.",
+  "medidas": "Unos 25 cm de largo",
+  "curiosidades": [
+    "Puede planear más de 50 m sobre el agua para escapar de sus depredadores.",
+    "Toma impulso agitando la cola en la superficie antes de despegar."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Raya de clavos",
+  "cientifico": "Raja clavata",
+  "grupo": "peces",
+  "orden": "Rajiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Raya de cuerpo romboidal con el dorso salpicado de espinas gruesas, los 'clavos'. Representa a los rajiformes, las rayas propiamente dichas.",
+  "habitat": "Fondos de arena y fango del Atlántico nororiental y el Mediterráneo.",
+  "dieta": "Cangrejos, gambas y peces pequeños del fondo.",
+  "medidas": "Hasta alrededor de 1 m de largo",
+  "curiosidades": [
+    "Pone huevos en cápsulas córneas que el mar arrastra a las playas: las llaman 'bolsas de sirena'.",
+    "A diferencia de las pastinacas, no tiene aguijón venenoso en la cola."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

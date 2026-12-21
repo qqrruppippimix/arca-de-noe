@@ -1,0 +1,17 @@
+{
+  "nombre": "Pez sol",
+  "cientifico": "Lepomis gibbosus",
+  "grupo": "peces",
+  "orden": "Centrarchiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez pequeño y redondeado de colores vivos, con una mancha roja en la tapa de las branquias. Representa a los centrarquiformes.",
+  "habitat": "Lagos y ríos del este de Norteamérica; introducido en Europa, también en la península ibérica.",
+  "dieta": "Insectos, caracoles, larvas y huevos de otros peces.",
+  "medidas": "Unos 15–20 cm de largo",
+  "curiosidades": [
+    "El macho excava un nido en el fondo y lo defiende de cualquier intruso.",
+    "En España es una especie invasora que compite con los peces autóctonos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

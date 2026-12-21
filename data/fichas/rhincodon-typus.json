@@ -1,0 +1,17 @@
+{
+  "nombre": "Tiburón ballena",
+  "cientifico": "Rhincodon typus",
+  "grupo": "peces",
+  "orden": "Orectolobiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "El pez más grande del mundo, pacífico y lleno de manchas blancas. Representa a los orectolobiformes, los tiburones alfombra.",
+  "habitat": "Mares tropicales y cálidos de todo el planeta.",
+  "dieta": "Plancton, huevos de peces y pequeños peces que filtra con su enorme boca.",
+  "medidas": "Hasta unos 18 m de largo",
+  "curiosidades": [
+    "El dibujo de manchas de cada ejemplar es único, como una huella dactilar.",
+    "A pesar de su tamaño, se alimenta de algunos de los animales más pequeños del mar."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -248,7 +248,8 @@
   "grupo": "peces",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "salmo-trutta"
+  "archivo": "salmo-trutta",
+  "orden": "Salmoniformes"
  },
  {
   "nombre": "Fartet",
@@ -259,7 +260,8 @@
   "grupo": "peces",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "apricaphanius-iberus"
+  "archivo": "apricaphanius-iberus",
+  "orden": "Cyprinodontiformes"
  },
  {
   "nombre": "Atún rojo",
@@ -267,7 +269,8 @@
   "grupo": "peces",
   "lote": "Lote 1 · Europa y Mediterráneo",
   "estado": "borrador",
-  "archivo": "thunnus-thynnus"
+  "archivo": "thunnus-thynnus",
+  "orden": "Scombriformes"
  },
  {
   "nombre": "Abeja melífera",
@@ -1313,5 +1316,347 @@
   "lote": "Reptiles y anfibios del mundo · un representante por orden",
   "estado": "borrador",
   "archivo": "siphonops-annulatus"
+ },
+ {
+  "nombre": "Gran pez martillo",
+  "cientifico": "Sphyrna mokarran",
+  "grupo": "peces",
+  "orden": "Carcharhiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "sphyrna-mokarran"
+ },
+ {
+  "nombre": "Tiburón blanco",
+  "cientifico": "Carcharodon carcharias",
+  "grupo": "peces",
+  "orden": "Lamniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "carcharodon-carcharias"
+ },
+ {
+  "nombre": "Tiburón ballena",
+  "cientifico": "Rhincodon typus",
+  "grupo": "peces",
+  "orden": "Orectolobiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "rhincodon-typus"
+ },
+ {
+  "nombre": "Manta gigante",
+  "cientifico": "Mobula birostris",
+  "grupo": "peces",
+  "orden": "Myliobatiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "mobula-birostris"
+ },
+ {
+  "nombre": "Raya de clavos",
+  "cientifico": "Raja clavata",
+  "grupo": "peces",
+  "orden": "Rajiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "raja-clavata"
+ },
+ {
+  "nombre": "Pez sierra peine",
+  "cientifico": "Pristis pectinata",
+  "grupo": "peces",
+  "orden": "Rhinopristiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pristis-pectinata"
+ },
+ {
+  "nombre": "Tiburón de Port Jackson",
+  "cientifico": "Heterodontus portusjacksoni",
+  "grupo": "peces",
+  "orden": "Heterodontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "heterodontus-portusjacksoni"
+ },
+ {
+  "nombre": "Tembladera",
+  "cientifico": "Torpedo marmorata",
+  "grupo": "peces",
+  "orden": "Torpediniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "torpedo-marmorata"
+ },
+ {
+  "nombre": "Tiburón de Groenlandia",
+  "cientifico": "Somniosus microcephalus",
+  "grupo": "peces",
+  "orden": "Squaliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "somniosus-microcephalus"
+ },
+ {
+  "nombre": "Angelote",
+  "cientifico": "Squatina squatina",
+  "grupo": "peces",
+  "orden": "Squatiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "squatina-squatina"
+ },
+ {
+  "nombre": "Tiburón anguila",
+  "cientifico": "Chlamydoselachus anguineus",
+  "grupo": "peces",
+  "orden": "Hexanchiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "chlamydoselachus-anguineus"
+ },
+ {
+  "nombre": "Tiburón sierra común",
+  "cientifico": "Pristiophorus cirratus",
+  "grupo": "peces",
+  "orden": "Pristiophoriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pristiophorus-cirratus"
+ },
+ {
+  "nombre": "Tiburón de clavos",
+  "cientifico": "Echinorhinus brucus",
+  "grupo": "peces",
+  "orden": "Echinorhiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "echinorhinus-brucus"
+ },
+ {
+  "nombre": "Quimera",
+  "cientifico": "Chimaera monstrosa",
+  "grupo": "peces",
+  "orden": "Chimaeriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "chimaera-monstrosa"
+ },
+ {
+  "nombre": "Lamprea marina",
+  "cientifico": "Petromyzon marinus",
+  "grupo": "peces",
+  "orden": "Petromyzontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "petromyzon-marinus"
+ },
+ {
+  "nombre": "Mixino",
+  "cientifico": "Myxine glutinosa",
+  "grupo": "peces",
+  "orden": "Myxiniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "myxine-glutinosa"
+ },
+ {
+  "nombre": "Pez pulmonado australiano",
+  "cientifico": "Neoceratodus forsteri",
+  "grupo": "peces",
+  "orden": "Ceratodontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "neoceratodus-forsteri"
+ },
+ {
+  "nombre": "Celacanto",
+  "cientifico": "Latimeria chalumnae",
+  "grupo": "peces",
+  "orden": "Coelacanthiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "latimeria-chalumnae"
+ },
+ {
+  "nombre": "Pez león",
+  "cientifico": "Pterois volitans",
+  "grupo": "peces",
+  "orden": "Perciformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pterois-volitans"
+ },
+ {
+  "nombre": "Pez cebra",
+  "cientifico": "Danio rerio",
+  "grupo": "peces",
+  "orden": "Cypriniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "danio-rerio"
+ },
+ {
+  "nombre": "Cirujano azul",
+  "cientifico": "Paracanthurus hepatus",
+  "grupo": "peces",
+  "orden": "Acanthuriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "paracanthurus-hepatus"
+ },
+ {
+  "nombre": "Pez payaso",
+  "cientifico": "Amphiprion ocellaris",
+  "grupo": "peces",
+  "orden": "Blenniiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "amphiprion-ocellaris"
+ },
+ {
+  "nombre": "Pez sol",
+  "cientifico": "Lepomis gibbosus",
+  "grupo": "peces",
+  "orden": "Centrarchiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "lepomis-gibbosus"
+ },
+ {
+  "nombre": "Napoleón",
+  "cientifico": "Cheilinus undulatus",
+  "grupo": "peces",
+  "orden": "Labriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "cheilinus-undulatus"
+ },
+ {
+  "nombre": "Pez luna",
+  "cientifico": "Mola mola",
+  "grupo": "peces",
+  "orden": "Tetraodontiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "mola-mola"
+ },
+ {
+  "nombre": "Saltarín del fango",
+  "cientifico": "Periophthalmus barbarus",
+  "grupo": "peces",
+  "orden": "Gobiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "periophthalmus-barbarus"
+ },
+ {
+  "nombre": "Solla",
+  "cientifico": "Pleuronectes platessa",
+  "grupo": "peces",
+  "orden": "Carangiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pleuronectes-platessa"
+ },
+ {
+  "nombre": "Caballito de mar narizón",
+  "cientifico": "Hippocampus guttulatus",
+  "grupo": "peces",
+  "orden": "Syngnathiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "hippocampus-guttulatus"
+ },
+ {
+  "nombre": "Siluro",
+  "cientifico": "Silurus glanis",
+  "grupo": "peces",
+  "orden": "Siluriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "silurus-glanis"
+ },
+ {
+  "nombre": "Anguila europea",
+  "cientifico": "Anguilla anguilla",
+  "grupo": "peces",
+  "orden": "Anguilliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "anguilla-anguilla"
+ },
+ {
+  "nombre": "Pez ángel",
+  "cientifico": "Pterophyllum scalare",
+  "grupo": "peces",
+  "orden": "Cichliformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pterophyllum-scalare"
+ },
+ {
+  "nombre": "Piraña de vientre rojo",
+  "cientifico": "Pygocentrus nattereri",
+  "grupo": "peces",
+  "orden": "Characiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "pygocentrus-nattereri"
+ },
+ {
+  "nombre": "Arenque atlántico",
+  "cientifico": "Clupea harengus",
+  "grupo": "peces",
+  "orden": "Clupeiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "clupea-harengus"
+ },
+ {
+  "nombre": "Rape",
+  "cientifico": "Lophius piscatorius",
+  "grupo": "peces",
+  "orden": "Lophiiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "lophius-piscatorius"
+ },
+ {
+  "nombre": "Beluga",
+  "cientifico": "Acipenser huso",
+  "grupo": "peces",
+  "orden": "Acipenseriformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "acipenser-huso"
+ },
+ {
+  "nombre": "Pirarucú",
+  "cientifico": "Arapaima gigas",
+  "grupo": "peces",
+  "orden": "Osteoglossiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "arapaima-gigas"
+ },
+ {
+  "nombre": "Bacalao",
+  "cientifico": "Gadus morhua",
+  "grupo": "peces",
+  "orden": "Gadiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "gadus-morhua"
+ },
+ {
+  "nombre": "Pez volador",
+  "cientifico": "Exocoetus volitans",
+  "grupo": "peces",
+  "orden": "Beloniformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "estado": "borrador",
+  "archivo": "exocoetus-volitans"
  }
 ]

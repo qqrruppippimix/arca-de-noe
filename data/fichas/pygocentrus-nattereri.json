@@ -1,0 +1,17 @@
+{
+  "nombre": "Piraña de vientre rojo",
+  "cientifico": "Pygocentrus nattereri",
+  "grupo": "peces",
+  "orden": "Characiformes",
+  "lote": "Peces del mundo · un representante por orden",
+  "descripcion": "Pez plateado con el vientre rojo y mandíbulas con dientes triangulares muy afilados. Representa a los characiformes: pirañas, tetras y afines.",
+  "habitat": "Ríos y lagunas de Sudamérica.",
+  "dieta": "Peces, insectos, crustáceos, carroña y semillas.",
+  "medidas": "Hasta unos 33 cm de largo",
+  "curiosidades": [
+    "Su fama de devoradora está exagerada: vive en grupo sobre todo para protegerse de sus depredadores.",
+    "Hace un sonido parecido a un ladrido cuando se siente amenazada."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
