@@ -251,15 +251,8 @@ body.drawer-open { overflow: hidden; }
 .prose li { margin: 8px 0; }
 
 /* ---- Pie ---- */
-.foot { position: relative; isolation: isolate; overflow: hidden; background: var(--sea); color: #e6efee; margin-top: 40px; }
-/* El atardecer se ve entero arriba y continúa, difuminado, por detrás del contenido del pie */
-.foot::before { content: ''; position: absolute; inset: -40px; z-index: -2; background: url('../img/footer-tierra-1200.webp') 70% 75% / cover no-repeat; filter: blur(10px) saturate(1.1) brightness(.78); }
-.foot::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgb(14 59 67 / .25), rgb(14 59 67 / .62) 55%, rgb(14 59 67 / .78)); }
-.foot-banner { display: block; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
-.foot-banner img { width: 100%; height: auto; max-height: 300px; object-fit: cover; object-position: 65% 50%; filter: brightness(.8); }
-@media (max-width: 700px) { .foot-banner img { height: 112px; object-position: 76% 50%; } }
-.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding-block: 8px 24px; font-size: 15px; position: relative; }
-.foot-in p, .foot-in a { text-shadow: 0 1px 6px rgb(0 0 0 / .65); }
+.foot { background: var(--sea); color: #dbe9e8; margin-top: 40px; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding-block: 24px; font-size: 15px; }
 .foot-in p { flex: 1 1 280px; }
 .foot-logo { height: 96px; width: auto; flex: none; }
 .foot p { margin: 0; }
