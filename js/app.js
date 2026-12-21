@@ -766,7 +766,10 @@ function progressView() {
 // ======================= CATÁLOGO TOTAL A–Z =======================
 // Recorre todas las especies de animales del Catalogue of Life en orden alfabético.
 // El estado se guarda en memoria para volver al mismo punto al regresar de una ficha.
-const CAT = { start: null, gi: 0, so: 0, items: [], done: false, y: 0, loading: false };
+const CAT = { start: null, gi: 0, so: 0, items: [], done: false, y: 0, loading: false, foto: 'con' };
+// Filtro de fotos: 'con' (por defecto) muestra solo especies con foto; 'sin', solo las que no tienen.
+// Una especie se muestra cuando ya se ha consultado su foto en Wikidata (x.checked).
+const catVisible = x => x.checked && (CAT.foto === 'con' ? !!x.wd?.img : !x.wd?.img);
 addEventListener('scroll', () => { if (location.hash.startsWith('#/catalogo')) CAT.y = scrollY; }, { passive: true });
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -810,6 +813,10 @@ async function catalogView(letter, t) {
     ${LETTERS.map(l => `<a href="#/catalogo/${l}" class="${l === letter ? 'on' : ''}">${l}</a>`).join('')}
   </div></nav>
   <section class="wrap">
+    <div class="bar"><div class="seg" role="group" aria-label="Filtrar por fotos">
+      <a href="#" data-foto="con" class="${CAT.foto === 'con' ? 'on' : ''}" aria-pressed="${CAT.foto === 'con'}">Con fotos</a>
+      <a href="#" data-foto="sin" class="${CAT.foto === 'sin' ? 'on' : ''}" aria-pressed="${CAT.foto === 'sin'}">Sin fotos</a>
+    </div></div>
     ${letter ? `<p class="note">Empezando en la letra ${letter}. <a href="#/catalogo">Volver al principio</a></p>` : ''}
     <div class="catgrid" id="catgrid"></div>
     <p class="note" id="catEnd">Cargando especies…</p>
@@ -817,8 +824,18 @@ async function catalogView(letter, t) {
 
   api.clbAnimalSpeciesTotal().then(n => { if (n && alive(t)) $('#catTotal').textContent = num(n); }).catch(() => {});
   const grid = $('#catgrid');
+  main.querySelectorAll('[data-foto]').forEach(b => b.onclick = e => {
+    e.preventDefault();
+    if (CAT.foto === b.dataset.foto) return;
+    CAT.foto = b.dataset.foto;
+    main.querySelectorAll('[data-foto]').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+    grid.innerHTML = CAT.items.filter(catVisible).map(catCard).join('');
+    catStatus();
+    catLoad(t).catch(() => {});
+  });
   if (restoring) {
-    grid.innerHTML = CAT.items.map(catCard).join('');
+    grid.innerHTML = CAT.items.filter(catVisible).map(catCard).join('');
+    catStatus();
     requestAnimationFrame(() => scrollTo(0, CAT.y));
   } else if (letter) {
     $('#catEnd').textContent = `Buscando dónde empieza la ${letter}…`;
@@ -868,24 +885,29 @@ async function catLoad(t) {
       if (total < 40 && BATCH < 120) BATCH += 10;
     }
     if (!alive(t)) return;
+    // Fotos y nombres en español, en grupos de 60. Se espera a tenerlos para poder filtrar
+    // por fotos sin que las tarjetas aparezcan y desaparezcan, y manteniendo el orden alfabético.
+    const chunks = [];
+    for (let i = 0; i < fresh.length; i += 60) chunks.push(fresh.slice(i, i + 60));
+    await Promise.all(chunks.map(chunk => api.wikidataBatch(chunk.map(x => x.name))
+      .then(info => { for (const x of chunk) if (info[x.name]) x.wd = info[x.name]; })
+      .catch(() => {})
+      .finally(() => { for (const x of chunk) x.checked = true; })));
+    if (!alive(t)) return;
     CAT.items.push(...fresh);
-    $('#catgrid').insertAdjacentHTML('beforeend', fresh.map(catCard).join(''));
-    $('#catEnd').textContent = CAT.done ? 'Fin del catálogo.' : `${num(CAT.items.length)} especies cargadas · sigue bajando`;
-    // Fotos y nombres en español, en grupos de 60.
-    for (let i = 0; i < fresh.length; i += 60) {
-      const chunk = fresh.slice(i, i + 60);
-      api.wikidataBatch(chunk.map(x => x.name)).then(info => {
-        for (const x of chunk) if (info[x.name]) x.wd = info[x.name];
-        if (!alive(t)) return;
-        for (const x of chunk) {
-          const el = document.getElementById('c-' + api.fichaSlug(x.name));
-          if (el && x.wd) el.outerHTML = catCard(x);
-        }
-      }).catch(() => {});
-    }
+    $('#catgrid').insertAdjacentHTML('beforeend', fresh.filter(catVisible).map(catCard).join(''));
+    catStatus();
   } finally { CAT.loading = false; }
   // Si la pantalla no se ha llenado, sigue cargando.
   if (alive(t) && !CAT.done && document.body.scrollHeight < scrollY + innerHeight * 2.5) catLoad(t).catch(() => {});
+}
+
+function catStatus() {
+  const el = $('#catEnd');
+  if (!el) return;
+  const shown = CAT.items.filter(catVisible).length;
+  const label = CAT.foto === 'con' ? 'con fotos' : 'sin fotos';
+  el.textContent = `${num(shown)} especies ${label} de ${num(CAT.items.length)} revisadas` + (CAT.done ? ' · fin del catálogo.' : ' · sigue bajando');
 }
 
 function catCard(x) {
