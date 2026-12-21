@@ -4,9 +4,9 @@
 // Fuentes: iNaturalist (taxonomía, nombres, fotos), GBIF (UICN, mapa, nombre con autor),
 // Wikipedia (descripción), Wikidata (datos físicos), Wikimedia Commons y GBIF (fotos de reserva).
 
-import { CONFIG } from './config.js?v=20261221u';
-import { cacheGet, cacheSet } from './cache.js?v=20261221u';
-import { sleep, licenseLabel, licenseUrl } from './util.js?v=20261221u';
+import { CONFIG } from './config.js?v=20261221v';
+import { cacheGet, cacheSet } from './cache.js?v=20261221v';
+import { sleep, licenseLabel, licenseUrl } from './util.js?v=20261221v';
 
 const INAT = 'https://api.inaturalist.org/v1';
 const GBIF = 'https://api.gbif.org/v1';
@@ -39,7 +39,7 @@ export async function getJSON(url, { spacing = 0, ttl = CONFIG.cacheDays * DAY }
       await waitTurn(host, spacing);
       let res;
       try {
-        res = await fetch(url, { headers: { Accept: 'application/json' } });
+        res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(30000) }); // sin respuesta en 30 s: reintenta
       } catch (err) {
         if (attempt === 3) throw new Error(`No se pudo conectar con ${host}`);
         await sleep(1000 * 2 ** attempt);

@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261221u';
+import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261221v';
 
 // Iconos de los títulos de sección de la portada (dibujo de línea, toman el color del texto)
 const SEC_ICONS = {
@@ -13,12 +13,12 @@ const SEC_ICONS = {
     <path d="M16 16.5c2.5-2.2 5-3 8-3"/>
     <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
-import * as api from './api.js?v=20261221u';
-import { cacheClear } from './cache.js?v=20261221u';
+import * as api from './api.js?v=20261221v';
+import { cacheClear } from './cache.js?v=20261221v';
 import {
   esc, cap, num, isSpecies, rankEs, MAIN_RANKS, IUCN_SCALE, iucnFromCode, iucnFromTaxon,
   photoOk, bestPhoto, inatPhoto, debounce,
-} from './util.js?v=20261221u';
+} from './util.js?v=20261221v';
 
 const $ = sel => document.querySelector(sel);
 const main = $('#main');
@@ -770,7 +770,13 @@ const CAT = { start: null, gi: 0, so: 0, items: [], done: false, y: 0, loading: 
 // Filtro de fotos: 'con' (por defecto) muestra solo especies con foto; 'sin', solo las que no tienen.
 // Una especie se muestra cuando ya se ha consultado su foto en Wikidata (x.checked).
 const catVisible = x => x.checked && (CAT.foto === 'con' ? !!x.wd?.img : !x.wd?.img);
-addEventListener('scroll', () => { if (location.hash.startsWith('#/catalogo')) CAT.y = scrollY; }, { passive: true });
+addEventListener('scroll', () => {
+  if (!location.hash.startsWith('#/catalogo')) return;
+  CAT.y = scrollY;
+  CAT.kick?.(); // al bajar, si el final está cerca, pide más especies
+}, { passive: true });
+// ¿Está el final de la lista a menos de ~2 pantallas de la vista?
+const catNear = () => { const el = $('#catEnd'); return !!el && el.getBoundingClientRect().top < innerHeight * 3; };
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 async function genusAt(i) {
@@ -843,9 +849,9 @@ async function catalogView(letter, t) {
     if (!alive(t)) return;
   }
 
-  const io = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) catLoad(t).catch(err => { if (alive(t)) $('#catEnd').textContent = 'No se pudo cargar más: ' + err.message; });
-  }, { rootMargin: '1500px 0px' });
+  const more = () => catLoad(t).catch(err => { if (alive(t)) $('#catEnd').textContent = 'No se pudo cargar más (' + err.message + '). Sigue bajando para reintentar.'; });
+  CAT.kick = () => { if (alive(t) && !CAT.loading && !CAT.done && catNear()) more(); };
+  const io = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) more(); }, { rootMargin: '1500px 0px' });
   io.observe($('#catEnd'));
   await catLoad(t).catch(err => { if (alive(t)) $('#catEnd').innerHTML = `No se pudo cargar el catálogo (${esc(err.message)}). <a href="#/catalogo">Reintentar</a>`; });
 }
@@ -898,8 +904,10 @@ async function catLoad(t) {
     $('#catgrid').insertAdjacentHTML('beforeend', fresh.filter(catVisible).map(catCard).join(''));
     catStatus();
   } finally { CAT.loading = false; }
-  // Si la pantalla no se ha llenado, sigue cargando.
-  if (alive(t) && !CAT.done && document.body.scrollHeight < scrollY + innerHeight * 2.5) catLoad(t).catch(() => {});
+  // Mientras el final siga cerca (pantalla sin llenar o el usuario ya abajo), sigue cargando.
+  // No basta con el IntersectionObserver: solo avisa cuando el final ENTRA en vista, y con el
+  // filtro de fotos cada tanda añade pocas tarjetas, así que el final nunca llega a salir.
+  if (alive(t) && !CAT.done && catNear()) setTimeout(() => CAT.kick?.(), 50);
 }
 
 function catStatus() {
