@@ -4,7 +4,7 @@
 // Fuentes: iNaturalist (taxonomía, nombres, fotos), GBIF (UICN, mapa, nombre con autor),
 // Wikipedia (descripción), Wikidata (datos físicos), Wikimedia Commons y GBIF (fotos de reserva).
 
-import { CONFIG } from './config.js?v=20261221o';
+import { CONFIG } from './config.js?v=20261221p';
 import { cacheGet, cacheSet } from './cache.js';
 import { sleep, licenseLabel, licenseUrl } from './util.js';
 
@@ -188,6 +188,8 @@ function licenseCode(url) {
   return m ? `cc-${m[1].replace(/[ _]/g, '-')}` : null;
 }
 
+const NOT_ANIMAL = /regist|ledger|label|etiqueta|archive|notebook|field ?book|card|page \d|document|catalog|handwrit|manuscript|map\b|drawing|herbarium sheet/i;
+
 export async function gbifPhotos(key, max = 8) {
   const d = await getJSON(`${GBIF}/occurrence/search?taxonKey=${key}&mediaType=StillImage&limit=40`, { ttl: 30 * DAY });
   const ok = ['cc0', 'pd', 'cc-by', 'cc-by-sa', ...(CONFIG.allowNC ? ['cc-by-nc', 'cc-by-nc-sa'] : [])];
@@ -198,6 +200,8 @@ export async function gbifPhotos(key, max = 8) {
       if (out.length >= max) return out;
       if (m.type !== 'StillImage' || !m.identifier || seen.has(m.identifier)) continue;
       if (m.format && !/^image\//i.test(m.format)) continue;
+      // Los museos suben también escaneos de libros de registro, etiquetas y fichas: no son fotos del animal.
+      if (NOT_ANIMAL.test(`${m.title || ''} ${m.description || ''}`)) continue;
       const code = licenseCode(m.license || r.license);
       if (!ok.includes(code)) continue;
       seen.add(m.identifier);
@@ -210,7 +214,7 @@ export async function gbifPhotos(key, max = 8) {
         license: licenseLabel(code),
         licenseUrl: licenseUrl(code),
         link: m.references || `https://www.gbif.org/occurrence/${r.key}`,
-        origin: `GBIF · ${r.datasetName || m.publisher || r.publisher || 'registro'}`,
+        origin: `GBIF · ${r.datasetName || m.publisher || r.publisher || r.institutionCode || 'registro'}`,
       });
     }
   }
