@@ -6,6 +6,7 @@ export const CONFIG = {
   pageSize: 48,          // tarjetas por página en el catálogo
   inatSpacingMs: 1000,   // pausa mínima entre peticiones a iNaturalist (piden ~1 por segundo)
   cacheDays: 7,          // días que se guarda cada respuesta en la caché del navegador
+  apiBase: undefined,   // dirección de la API de la base de datos; sin definir = automática (api/ en localhost)
   demo: false,          // true solo en la maqueta con datos de ejemplo
   allowNC: true,         // proyecto solo de divulgación: se admiten también fotos CC BY-NC y CC BY-NC-SA. Si algún día se monetiza, poner false
 };
