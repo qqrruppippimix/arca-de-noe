@@ -739,7 +739,6 @@ function progressView() {
     <h1>${num(list.length)} especies con ficha propia</h1>
     <p class="lead dark">Todas las especies de vertebrados ya están en el Arca con datos en vivo. Estas, además, tienen una ficha escrita para el Arca, con descripción, hábitat, dieta y curiosidades. Las vamos añadiendo por lotes.</p>
   </section>
-  <section class="wrap"><p class="note">Fichas leídas de: <b>${esc(api.fichasDesde())}</b></p></section>
   <section class="wrap">
     <div class="bars">${byGroup.map(({ g, items }) => `
       <div class="bar-row"><span class="bar-label">${esc(g.name)}</span>

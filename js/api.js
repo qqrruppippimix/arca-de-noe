@@ -341,24 +341,9 @@ export const fichaSlug = name => name.normalize('NFD').replace(/[\u0300-\u036f]/
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 let fichasIndex;
-// Cuando la web se abre desde el propio ordenador (XAMPP), las fichas se leen de la base
-// de datos MariaDB a través de la API en PHP. Publicada en Netlify, se leen de los archivos JSON.
-// Si la API no responde, se usan también los archivos.
-const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
-export const API_BASE = CONFIG.apiBase ?? (LOCAL ? 'api/' : null);
-let fuenteFichas = 'archivos';
-export const fichasDesde = () => fuenteFichas;
-
 export function getFichasIndex() {
-  fichasIndex ||= (async () => {
-    if (API_BASE) {
-      try {
-        const r = await fetch(`${API_BASE}fichas.php`, { cache: 'no-cache' });
-        if (r.ok) { const l = await r.json(); if (Array.isArray(l) && l.length) { fuenteFichas = 'base de datos'; return l; } }
-      } catch { /* sin API: se usan los archivos */ }
-    }
-    return fetch('data/fichas/index.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : [])).catch(() => []);
-  })();
+  fichasIndex ||= fetch('data/fichas/index.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : [])).catch(() => []);
   return fichasIndex;
 }
 
@@ -367,10 +352,6 @@ export async function getFicha(name) {
   const n = name.toLowerCase();
   const item = list.find(x => x.cientifico.toLowerCase() === n || (x.sinonimos || []).some(y => y.toLowerCase() === n));
   if (!item) return null;
-  if (fuenteFichas === 'base de datos') {
-    const r = await fetch(`${API_BASE}fichas.php?nombre=${encodeURIComponent(item.cientifico)}`, { cache: 'no-cache' }).catch(() => null);
-    if (r?.ok) return r.json();
-  }
   const r = await fetch(`data/fichas/${item.archivo}.json`, { cache: 'no-cache' });
   return r.ok ? r.json() : null;
 }
