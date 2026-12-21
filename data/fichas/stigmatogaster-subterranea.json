@@ -1,0 +1,17 @@
+{
+  "nombre": "Geofilomorfo subterráneo",
+  "cientifico": "Stigmatogaster subterranea",
+  "grupo": "miriapodos",
+  "orden": "Geophilomorpha",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Ciempiés largo, fino y amarillento, con muchísimas patas, que vive enterrado. Representa a los geofilomorfos.",
+  "habitat": "Suelos de jardines, huertos y bosques del oeste de Europa.",
+  "dieta": "Lombrices, larvas y otros animales del suelo.",
+  "medidas": "Hasta unos 7 cm de largo",
+  "curiosidades": [
+    "Tiene alrededor de 80 pares de patas.",
+    "Como todos los ciempiés, el número de pares de patas es siempre impar: ninguno tiene exactamente cien."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

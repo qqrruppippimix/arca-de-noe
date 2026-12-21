@@ -1,0 +1,17 @@
+{
+  "nombre": "Estemiúlido mexicano",
+  "cientifico": "Prostemmiulus mexicanus",
+  "grupo": "miriapodos",
+  "orden": "Stemmiulida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés pequeño de cuerpo cilíndrico. Representa a los estemiúlidos.",
+  "habitat": "Bosques de Veracruz, en México.",
+  "dieta": "Restos vegetales del suelo del bosque.",
+  "medidas": "Unos pocos centímetros",
+  "curiosidades": [
+    "Su orden vive sobre todo en bosques tropicales de América, África y Asia.",
+    "Es uno de los grupos de milpiés menos estudiados."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

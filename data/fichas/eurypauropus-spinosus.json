@@ -1,0 +1,17 @@
+{
+  "nombre": "Paurópodo espinoso",
+  "cientifico": "Eurypauropus spinosus",
+  "grupo": "miriapodos",
+  "orden": "Tetramerocerata",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Miriápodo minúsculo y aplanado, con antenas ramificadas. Representa a los paurópodos.",
+  "habitat": "Suelo y hojarasca de bosques del este de Norteamérica.",
+  "dieta": "Hongos y restos orgánicos microscópicos del suelo.",
+  "medidas": "Menos de 2 mm",
+  "curiosidades": [
+    "Los paurópodos tienen solo 9 a 11 pares de patas.",
+    "Sus antenas se dividen en ramas, algo único entre los miriápodos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Bellota de mar",
+  "cientifico": "Semibalanus balanoides",
+  "grupo": "crustaceos",
+  "orden": "Balanomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo pequeño encerrado en un cono de placas blancas, pegado a las rocas. Representa a los balanomorfos.",
+  "habitat": "Rocas de la zona de mareas del Atlántico norte.",
+  "dieta": "Plancton que atrapa sacando unas patas plumosas por la abertura de su concha.",
+  "medidas": "Alrededor de 1,5 cm de diámetro",
+  "curiosidades": [
+    "De adulto vive pegado a la roca por la cabeza y caza con las patas.",
+    "Darwin pasó ocho años estudiando este tipo de crustáceos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -220,6 +220,35 @@ export const TREE = [
       ['Sarcoptiformes', 'Ácaros sarcoptiformes'],
     ],
   },
+  {
+    grupo: 'crustaceos', titulo: 'Órdenes de crustáceos',
+    ordenes: [
+      ['Decapoda', 'Cangrejos, gambas y langostas'], ['Euphausiacea', 'Kril'], ['Stomatopoda', 'Galeras y camarones mantis'],
+      ['Isopoda', 'Cochinillas e isópodos'], ['Amphipoda', 'Anfípodos'], ['Mysida', 'Mísidos'],
+      ['Lophogastrida', 'Lofogástridos'], ['Cumacea', 'Cumáceos'], ['Tanaidacea', 'Tanaidáceos'],
+      ['Anaspidacea', 'Anaspidáceos'], ['Leptostraca', 'Leptostráceos'], ['Balanomorpha', 'Bellotas de mar'],
+      ['Pollicipedomorpha', 'Percebes'], ['Scalpellomorpha', 'Anatifas'], ['Calanticomorpha', 'Calanticomorfos'],
+      ['Verrucomorpha', 'Verrucomorfos'], ['Iblomorpha', 'Iblomorfos'], ['Calanoida', 'Copépodos calanoides'],
+      ['Cyclopoida', 'Copépodos ciclopoides'], ['Harpacticoida', 'Copépodos harpacticoides'], ['Siphonostomatoida', 'Copépodos parásitos'],
+      ['Monstrilloida', 'Monstriloides'], ['Arguloida', 'Piojos de los peces'], ['Podocopida', 'Ostrácodos podocópidos'],
+      ['Myodocopida', 'Ostrácodos miodocópidos'], ['Anostraca', 'Artemias y camarones duende'], ['Notostraca', 'Triops'],
+      ['Spinicaudata', 'Camarones almeja'], ['Laevicaudata', 'Camarones almeja lisos'], ['Cyclestherida', 'Ciclestéridos'],
+      ['Anomopoda', 'Pulgas de agua'], ['Ctenopoda', 'Ctenópodos'], ['Onychopoda', 'Onicópodos'],
+      ['Haplopoda', 'Haplópodos'], ['Nectiopoda', 'Remípedos'],
+    ],
+  },
+  {
+    grupo: 'miriapodos', titulo: 'Órdenes de miriápodos',
+    ordenes: [
+      ['Scolopendromorpha', 'Escolopendras'], ['Lithobiomorpha', 'Litobios'], ['Scutigeromorpha', 'Escutígeras'],
+      ['Geophilomorpha', 'Geofilomorfos'], ['Craterostigmomorpha', 'Ciempiés de Tasmania y Nueva Zelanda'], ['Polyxenida', 'Milpiés de cerdas'],
+      ['Glomerida', 'Milpiés bola'], ['Sphaerotheriida', 'Milpiés bola gigantes'], ['Glomeridesmida', 'Glomeridésmidos'],
+      ['Polydesmida', 'Polidésmidos'], ['Chordeumatida', 'Cordeumátidos'], ['Callipodida', 'Calipódidos'],
+      ['Julida', 'Júlidos'], ['Spirobolida', 'Espirobólidos'], ['Spirostreptida', 'Espirostréptidos'],
+      ['Stemmiulida', 'Estemiúlidos'], ['Platydesmida', 'Platidésmidos'], ['Polyzoniida', 'Polizónidos'],
+      ['Siphonocryptida', 'Sifonocríptidos'], ['Siphonophorida', 'Sifonofóridos'], ['Tetramerocerata', 'Paurópodos'],
+    ],
+  },
 ];
 
 // Posición del primer género de cada letra en el Catalogue of Life (169.289 géneros de animales,

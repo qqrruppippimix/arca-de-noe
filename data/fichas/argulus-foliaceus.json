@@ -1,0 +1,17 @@
+{
+  "nombre": "Piojo de los peces",
+  "cientifico": "Argulus foliaceus",
+  "grupo": "crustaceos",
+  "orden": "Arguloida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo aplanado y transparente que se agarra a los peces con dos ventosas. Representa a los arguloides.",
+  "habitat": "Ríos, lagos y estanques de Europa y Asia.",
+  "dieta": "Sangre y mucosidad de los peces.",
+  "medidas": "Unos 5–7 mm de largo",
+  "curiosidades": [
+    "A diferencia de otros parásitos, puede soltarse y nadar libremente.",
+    "Pica a los peces con una especie de estilete."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

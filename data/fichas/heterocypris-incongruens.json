@@ -1,0 +1,17 @@
+{
+  "nombre": "Ostrácodo",
+  "cientifico": "Heterocypris incongruens",
+  "grupo": "crustaceos",
+  "orden": "Podocopida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo diminuto encerrado en una concha de dos valvas, como una almeja minúscula con patas. Representa a los podocópidos.",
+  "habitat": "Charcas temporales y estanques de casi todo el mundo.",
+  "dieta": "Algas, bacterias y restos orgánicos.",
+  "medidas": "Unos 1–2 mm de largo",
+  "curiosidades": [
+    "Cuando la charca se seca, sus huevos esperan a la siguiente lluvia.",
+    "Los ostrácodos tienen uno de los mejores registros fósiles de todos los animales."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

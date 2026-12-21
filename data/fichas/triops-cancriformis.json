@@ -1,0 +1,17 @@
+{
+  "nombre": "Triops",
+  "cientifico": "Triops cancriformis",
+  "grupo": "crustaceos",
+  "orden": "Notostraca",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo con un caparazón ancho como un escudo y dos filamentos en la cola. Representa a los notostráceos.",
+  "habitat": "Charcas temporales de Europa, incluida la península ibérica.",
+  "dieta": "Pequeños animales, larvas, algas y restos del fondo.",
+  "medidas": "Hasta unos 10 cm de largo",
+  "curiosidades": [
+    "Su linaje apenas ha cambiado en más de 200 millones de años: es un auténtico fósil viviente.",
+    "Sus huevos sobreviven años en el barro seco."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

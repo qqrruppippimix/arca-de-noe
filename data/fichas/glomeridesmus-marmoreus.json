@@ -1,0 +1,17 @@
+{
+  "nombre": "Glomeridésmido jaspeado",
+  "cientifico": "Glomeridesmus marmoreus",
+  "grupo": "miriapodos",
+  "orden": "Glomeridesmida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés pequeño y aplanado, con aspecto de milpiés bola. Representa a los glomeridésmidos.",
+  "habitat": "Bosques de las Antillas Menores, como Martinica y Dominica.",
+  "dieta": "Restos vegetales del suelo.",
+  "medidas": "Alrededor de 1 cm de largo",
+  "curiosidades": [
+    "Parece un milpiés bola, pero no es pariente cercano.",
+    "Su orden reúne muy pocas especies, casi todas tropicales."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

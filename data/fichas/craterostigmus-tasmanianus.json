@@ -1,0 +1,17 @@
+{
+  "nombre": "Ciempiés de Tasmania",
+  "cientifico": "Craterostigmus tasmanianus",
+  "grupo": "miriapodos",
+  "orden": "Craterostigmomorpha",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Ciempiés pardo de tamaño medio. Su orden solo tiene dos especies en todo el mundo.",
+  "habitat": "Bosques húmedos de Tasmania.",
+  "dieta": "Pequeños invertebrados del suelo y la hojarasca.",
+  "medidas": "Unos 4–5 cm de largo",
+  "curiosidades": [
+    "La otra especie de su orden vive en Nueva Zelanda.",
+    "La madre se enrosca alrededor de sus huevos para protegerlos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

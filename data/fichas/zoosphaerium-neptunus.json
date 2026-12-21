@@ -1,0 +1,17 @@
+{
+  "nombre": "Milpiés bola gigante de Madagascar",
+  "cientifico": "Zoosphaerium neptunus",
+  "grupo": "miriapodos",
+  "orden": "Sphaerotheriida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés bola enorme de tonos verdosos que, enrollado, parece una pelota. Representa a los esferoteríidos, los milpiés bola gigantes.",
+  "habitat": "Selvas húmedas de Madagascar.",
+  "dieta": "Hojarasca y madera en descomposición.",
+  "medidas": "Enrollado alcanza el tamaño de una pelota de golf",
+  "curiosidades": [
+    "Es uno de los milpiés bola más grandes del mundo.",
+    "Los machos de su grupo 'cantan' frotando partes del cuerpo para cortejar a las hembras."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

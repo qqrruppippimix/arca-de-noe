@@ -1,0 +1,17 @@
+{
+  "nombre": "Milpiés de la laurisilva canaria",
+  "cientifico": "Hirudicryptus canariensis",
+  "grupo": "miriapodos",
+  "orden": "Siphonocryptida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés pequeño con la boca transformada en un tubo para chupar. Representa a los sifonocríptidos.",
+  "habitat": "Laurisilva de las islas Canarias.",
+  "dieta": "Se cree que sorbe hongos y restos vegetales húmedos.",
+  "medidas": "Menos de 1 cm",
+  "curiosidades": [
+    "Su orden solo tiene unas pocas especies: en Canarias, Madeira y el sudeste asiático.",
+    "Es una de las joyas desconocidas de la fauna canaria."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

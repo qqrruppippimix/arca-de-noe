@@ -1,0 +1,17 @@
+{
+  "nombre": "Pulga de mar",
+  "cientifico": "Talitrus saltator",
+  "grupo": "crustaceos",
+  "orden": "Amphipoda",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo pequeño y saltarín que vive en la arena de las playas. Representa a los anfípodos.",
+  "habitat": "Playas de arena de Europa.",
+  "dieta": "Algas y restos que deja la marea.",
+  "medidas": "Unos 1,5–2 cm de largo",
+  "curiosidades": [
+    "Se orienta con el sol y la luna para encontrar el camino hacia la orilla.",
+    "De día se entierra en la arena húmeda y sale de noche a comer."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

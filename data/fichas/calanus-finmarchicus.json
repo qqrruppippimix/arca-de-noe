@@ -1,0 +1,17 @@
+{
+  "nombre": "Calanus",
+  "cientifico": "Calanus finmarchicus",
+  "grupo": "crustaceos",
+  "orden": "Calanoida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo diminuto del plancton, con antenas larguísimas. Representa a los calanoides.",
+  "habitat": "Mar abierto del Atlántico norte.",
+  "dieta": "Algas microscópicas del plancton.",
+  "medidas": "Unos 2–4 mm de largo",
+  "curiosidades": [
+    "Es uno de los animales más abundantes del Atlántico norte.",
+    "De él dependen arenques, larvas de bacalao y hasta ballenas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

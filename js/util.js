@@ -1,5 +1,5 @@
 // Utilidades: escapado de texto, nombres de rangos, categorías UICN y licencias.
-import { CONFIG } from './config.js?v=20261221p';
+import { CONFIG } from './config.js?v=20261221q';
 
 // Todo dato que llega de una API se escapa antes de entrar en el HTML.
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => (

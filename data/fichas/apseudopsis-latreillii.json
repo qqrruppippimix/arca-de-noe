@@ -1,0 +1,17 @@
+{
+  "nombre": "Tanaidáceo de Latreille",
+  "cientifico": "Apseudopsis latreillii",
+  "grupo": "crustaceos",
+  "orden": "Tanaidacea",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo pequeño y alargado con un par de pinzas. Representa a los tanaidáceos.",
+  "habitat": "Fondos arenosos y fangosos del Atlántico nororiental y el Mediterráneo.",
+  "dieta": "Restos orgánicos y pequeños organismos del sedimento.",
+  "medidas": "Alrededor de 1 cm",
+  "curiosidades": [
+    "Muchos tanaidáceos viven en tubos que construyen en el fondo.",
+    "Su orden es muy abundante en las profundidades marinas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

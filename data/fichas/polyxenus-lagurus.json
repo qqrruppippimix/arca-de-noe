@@ -1,0 +1,17 @@
+{
+  "nombre": "Milpiés de cerdas",
+  "cientifico": "Polyxenus lagurus",
+  "grupo": "miriapodos",
+  "orden": "Polyxenida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés diminuto y blando, cubierto de penachos de pelos en lugar de caparazón. Representa a los polixénidos.",
+  "habitat": "Bajo cortezas, entre líquenes y en muros de Europa, Norteamérica y otras regiones.",
+  "dieta": "Algas, líquenes y hongos.",
+  "medidas": "Unos 2–3 mm de largo",
+  "curiosidades": [
+    "Sus pelos se enganchan en las patas de las hormigas que lo atacan y las dejan enredadas.",
+    "Es tan pequeño que suele pasar por una mota de polvo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

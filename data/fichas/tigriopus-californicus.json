@@ -1,0 +1,17 @@
+{
+  "nombre": "Copépodo de las pozas",
+  "cientifico": "Tigriopus californicus",
+  "grupo": "crustaceos",
+  "orden": "Harpacticoida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo rojo diminuto que vive en las pozas de las rocas. Representa a los harpacticoides.",
+  "habitat": "Pozas de salpicaduras de la costa del Pacífico de Norteamérica.",
+  "dieta": "Algas microscópicas y restos orgánicos.",
+  "medidas": "Alrededor de 1 mm",
+  "curiosidades": [
+    "Resiste cambios enormes de temperatura y de salinidad.",
+    "Se usa mucho en investigación sobre evolución y adaptación."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

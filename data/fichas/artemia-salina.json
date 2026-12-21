@@ -1,0 +1,17 @@
+{
+  "nombre": "Artemia",
+  "cientifico": "Artemia salina",
+  "grupo": "crustaceos",
+  "orden": "Anostraca",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo pequeño y rosado que nada boca arriba en aguas muy saladas. Representa a los anostráceos.",
+  "habitat": "Salinas y lagunas hipersalinas del Mediterráneo.",
+  "dieta": "Algas microscópicas y bacterias.",
+  "medidas": "Alrededor de 1 cm de largo",
+  "curiosidades": [
+    "Sus huevos aguantan años secos y eclosionan al volver a mojarse.",
+    "Vive en aguas tan saladas que casi ningún otro animal resiste."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

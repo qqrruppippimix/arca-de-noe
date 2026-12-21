@@ -1,0 +1,17 @@
+{
+  "nombre": "Milpiés bola",
+  "cientifico": "Glomeris marginata",
+  "grupo": "miriapodos",
+  "orden": "Glomerida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés corto y negro brillante que se enrolla formando una bola perfecta. Representa a los glomérides.",
+  "habitat": "Hojarasca de bosques y jardines de Europa.",
+  "dieta": "Hojas caídas en descomposición.",
+  "medidas": "Unos 1–2 cm de largo",
+  "curiosidades": [
+    "Se parece mucho a la cochinilla de la humedad, pero no son parientes: una es un milpiés y la otra un crustáceo.",
+    "Se distingue de la cochinilla por sus patas: tiene 17 pares, y la cochinilla solo 7."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Illacme",
+  "cientifico": "Illacme plenipes",
+  "grupo": "miriapodos",
+  "orden": "Siphonophorida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés finísimo y pálido, como un hilo, con cientos de patas. Representa a los sifonofóridos.",
+  "habitat": "Bajo rocas enterradas en una pequeña zona de California.",
+  "dieta": "Se cree que se alimenta de hongos.",
+  "medidas": "Alrededor de 3 cm de largo",
+  "curiosidades": [
+    "Puede tener hasta unas 750 patas: fue el animal con más patas conocido hasta 2021.",
+    "Vive tan escondido que pasó casi 80 años sin que nadie volviera a encontrarlo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

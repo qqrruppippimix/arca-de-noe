@@ -1,0 +1,17 @@
+{
+  "nombre": "Piojo del salmón",
+  "cientifico": "Lepeophtheirus salmonis",
+  "grupo": "crustaceos",
+  "orden": "Siphonostomatoida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo parásito y aplanado que vive pegado a la piel de los salmones. Representa a los sifonostomatoides.",
+  "habitat": "Mares del Atlántico norte y el Pacífico norte, sobre salmones y truchas.",
+  "dieta": "Piel, mucosidad y sangre de los peces.",
+  "medidas": "Unos 1–2 cm de largo",
+  "curiosidades": [
+    "Es uno de los mayores problemas de las piscifactorías de salmón.",
+    "Los salmones salvajes que pasan cerca de las granjas pueden infestarse."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

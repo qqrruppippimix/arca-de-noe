@@ -1,0 +1,17 @@
+{
+  "nombre": "Milpiés oxidado",
+  "cientifico": "Trigoniulus corallinus",
+  "grupo": "miriapodos",
+  "orden": "Spirobolida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés cilíndrico de color rojizo, como el óxido. Representa a los espirobólidos.",
+  "habitat": "Originario del sudeste asiático; hoy en jardines y bosques tropicales de muchos países.",
+  "dieta": "Hojas caídas, madera blanda y restos vegetales.",
+  "medidas": "Unos 5–7 cm de largo",
+  "curiosidades": [
+    "Ayuda a reciclar la hojarasca y a crear suelo fértil.",
+    "Si lo molestan se enrolla en espiral y segrega un líquido irritante."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

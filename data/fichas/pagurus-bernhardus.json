@@ -2,6 +2,7 @@
   "nombre": "Cangrejo ermitaño común",
   "cientifico": "Pagurus bernhardus",
   "grupo": "crustaceos",
+  "orden": "Decapoda",
   "lote": "Invertebrados esenciales",
   "descripcion": "Crustáceo de abdomen blando que se protege dentro de conchas vacías de caracoles marinos y las cambia por otras más grandes a medida que crece.",
   "habitat": "Costas rocosas y fondos arenosos del Atlántico nororiental.",

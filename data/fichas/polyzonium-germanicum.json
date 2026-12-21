@@ -1,0 +1,17 @@
+{
+  "nombre": "Polizonio alemán",
+  "cientifico": "Polyzonium germanicum",
+  "grupo": "miriapodos",
+  "orden": "Polyzoniida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés pequeño, aplanado y claro, con la cabeza diminuta. Representa a los polizónidos.",
+  "habitat": "Hojarasca y musgo de bosques de Europa central y del norte.",
+  "dieta": "Hongos que chupa con un pico formado por las piezas de la boca.",
+  "medidas": "Alrededor de 1–1,5 cm de largo",
+  "curiosidades": [
+    "En lugar de masticar, sorbe su comida con una especie de pico.",
+    "A su mismo orden pertenece el animal con más patas conocido, con más de 1.300."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

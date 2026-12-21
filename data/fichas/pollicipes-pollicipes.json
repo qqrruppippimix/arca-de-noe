@@ -1,0 +1,17 @@
+{
+  "nombre": "Percebe",
+  "cientifico": "Pollicipes pollicipes",
+  "grupo": "crustaceos",
+  "orden": "Pollicipedomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo con un pedúnculo carnoso y una 'uña' de placas, que crece en racimos sobre las rocas. Representa a los policipedomorfos.",
+  "habitat": "Rocas batidas por las olas del Atlántico nororiental, de Francia a Senegal.",
+  "dieta": "Plancton y partículas que arrastra el oleaje.",
+  "medidas": "Hasta unos 10 cm",
+  "curiosidades": [
+    "En Galicia es un manjar, y los percebeiros arriesgan la vida para cogerlos entre las olas.",
+    "Los mejores crecen donde el mar rompe con más fuerza."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

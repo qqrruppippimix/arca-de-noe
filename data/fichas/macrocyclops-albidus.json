@@ -1,0 +1,17 @@
+{
+  "nombre": "Cíclope blanco",
+  "cientifico": "Macrocyclops albidus",
+  "grupo": "crustaceos",
+  "orden": "Cyclopoida",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo microscópico con un único ojo en la frente, como el gigante de la mitología. Representa a los ciclopoides.",
+  "habitat": "Lagos, charcas y estanques de agua dulce de casi todo el mundo.",
+  "dieta": "Pequeños invertebrados, incluidas larvas de mosquito.",
+  "medidas": "Unos 1,5–2,5 mm de largo",
+  "curiosidades": [
+    "Se estudia para controlar mosquitos porque se come sus larvas.",
+    "La hembra lleva los huevos en dos sacos colgados a los lados."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

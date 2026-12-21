@@ -1,0 +1,17 @@
+{
+  "nombre": "Anatifa",
+  "cientifico": "Lepas anatifera",
+  "grupo": "crustaceos",
+  "orden": "Scalpellomorpha",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo con un largo pedúnculo y una concha de placas blancas, que se pega a objetos flotantes. Representa a los escalpelomorfos.",
+  "habitat": "Océanos de todo el mundo, sobre maderas, boyas y cascos de barcos.",
+  "dieta": "Plancton que atrapa con patas plumosas.",
+  "medidas": "Concha de unos 5 cm, más el pedúnculo",
+  "curiosidades": [
+    "En la Edad Media se creía que de ellas nacían los gansos, de ahí el nombre del ganso percebe.",
+    "Aparece en grandes grupos sobre los restos que el mar arrastra a las playas."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

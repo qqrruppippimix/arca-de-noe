@@ -1,0 +1,17 @@
+{
+  "nombre": "Pulga de agua espinosa",
+  "cientifico": "Bythotrephes longimanus",
+  "grupo": "crustaceos",
+  "orden": "Onychopoda",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo de agua dulce con un ojo enorme y una larga espina en la cola. Representa a los onicópodos.",
+  "habitat": "Lagos del norte de Europa y Asia; invasora en los Grandes Lagos de Norteamérica.",
+  "dieta": "Otras pulgas de agua y pequeños animales del plancton.",
+  "medidas": "Alrededor de 1 cm, la mayor parte de espina",
+  "curiosidades": [
+    "Su espina la protege: a muchos peces pequeños les cuesta tragársela.",
+    "Llegó a los Grandes Lagos en el agua de lastre de los barcos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

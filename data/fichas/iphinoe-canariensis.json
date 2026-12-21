@@ -1,0 +1,17 @@
+{
+  "nombre": "Cumáceo canario",
+  "cientifico": "Iphinoe canariensis",
+  "grupo": "crustaceos",
+  "orden": "Cumacea",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo diminuto de cabeza grande y cola fina, con forma de coma. Representa a los cumáceos.",
+  "habitat": "Fondos arenosos de las islas Canarias.",
+  "dieta": "Restos orgánicos y microorganismos que raspa de los granos de arena.",
+  "medidas": "Alrededor de 1 cm",
+  "curiosidades": [
+    "De día vive enterrado en la arena y de noche sube a nadar.",
+    "Por su forma, en inglés los llaman 'gambas coma'."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

@@ -1,0 +1,17 @@
+{
+  "nombre": "Calípodo apestoso",
+  "cientifico": "Callipus foetidissimus",
+  "grupo": "miriapodos",
+  "orden": "Callipodida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés largo y delgado de color pardo, con el cuerpo anillado. Representa a los calipódidos.",
+  "habitat": "Bosques y zonas rocosas del sur de Francia, los Alpes e Italia.",
+  "dieta": "Restos vegetales y también animales muertos.",
+  "medidas": "Varios centímetros de largo",
+  "curiosidades": [
+    "Su nombre científico significa 'el más apestoso', por el olor que suelta al defenderse.",
+    "A diferencia de la mayoría de milpiés, no le hace ascos a la carroña."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

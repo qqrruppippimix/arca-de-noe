@@ -1,0 +1,17 @@
+{
+  "nombre": "Litobio común",
+  "cientifico": "Lithobius forficatus",
+  "grupo": "miriapodos",
+  "orden": "Lithobiomorpha",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Ciempiés pardo rojizo y brillante, muy común bajo piedras y troncos. Representa a los litobiomorfos.",
+  "habitat": "Jardines, bosques y suelos húmedos de Europa; introducido en otras regiones.",
+  "dieta": "Insectos, arañas, gusanos y otros pequeños invertebrados.",
+  "medidas": "Unos 2–3 cm de largo",
+  "curiosidades": [
+    "De adulto tiene 15 pares de patas, pero nace con solo 7 y va sumando más en cada muda.",
+    "Inyecta veneno con un par de patas convertidas en colmillos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

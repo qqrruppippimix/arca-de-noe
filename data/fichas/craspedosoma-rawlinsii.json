@@ -1,0 +1,17 @@
+{
+  "nombre": "Craspedosoma",
+  "cientifico": "Craspedosoma rawlinsii",
+  "grupo": "miriapodos",
+  "orden": "Chordeumatida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés pequeño y pardo, con pequeñas quillas a los lados de cada segmento. Representa a los cordeumátidos.",
+  "habitat": "Bosques frescos y húmedos de Europa.",
+  "dieta": "Hongos y restos vegetales.",
+  "medidas": "Unos 1,5–2 cm de largo",
+  "curiosidades": [
+    "Fabrica seda con glándulas en la punta del cuerpo.",
+    "Usa esa seda para construir una cámara donde mudar la piel a salvo."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

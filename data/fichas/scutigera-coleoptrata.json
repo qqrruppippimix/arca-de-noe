@@ -1,0 +1,17 @@
+{
+  "nombre": "Escutígera",
+  "cientifico": "Scutigera coleoptrata",
+  "grupo": "miriapodos",
+  "orden": "Scutigeromorpha",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Ciempiés rapidísimo con 15 pares de patas larguísimas, frecuente dentro de las casas. Representa a los escutigeromorfos.",
+  "habitat": "Originaria del Mediterráneo; hoy vive en casas y sótanos de medio mundo.",
+  "dieta": "Cucarachas, moscas, pececillos de plata y otros insectos.",
+  "medidas": "Unos 2,5–3,5 cm de cuerpo, sin contar las patas",
+  "curiosidades": [
+    "Es inofensiva para las personas y ayuda a controlar plagas en casa.",
+    "A diferencia de otros ciempiés, tiene ojos grandes y compuestos, como los de los insectos."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

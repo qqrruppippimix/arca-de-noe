@@ -1,0 +1,17 @@
+{
+  "nombre": "Pulga de agua grande",
+  "cientifico": "Daphnia magna",
+  "grupo": "crustaceos",
+  "orden": "Anomopoda",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo diminuto y transparente que nada a saltitos. Representa a los anomópodos, las pulgas de agua.",
+  "habitat": "Charcas, estanques y lagunas de Europa, Asia, África y Norteamérica.",
+  "dieta": "Algas microscópicas y bacterias que filtra del agua.",
+  "medidas": "Unos 2–5 mm de largo",
+  "curiosidades": [
+    "Es tan transparente que se le ve latir el corazón.",
+    "Las hembras pueden tener crías sin machos durante muchas generaciones."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

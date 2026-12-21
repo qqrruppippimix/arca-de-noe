@@ -1,0 +1,17 @@
+{
+  "nombre": "Milpiés de patas cortas",
+  "cientifico": "Brachycybe producta",
+  "grupo": "miriapodos",
+  "orden": "Platydesmida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés aplanado de color rosado o anaranjado que vive en grupos. Representa a los platidésmidos.",
+  "habitat": "Bajo troncos podridos en bosques de California.",
+  "dieta": "Hongos que crecen en la madera muerta.",
+  "medidas": "Unos 2–3 cm de largo",
+  "curiosidades": [
+    "Los machos se enroscan sobre los huevos y los cuidan hasta que nacen.",
+    "Vive en colonias que se mueven juntas bajo la corteza."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

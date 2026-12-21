@@ -1,0 +1,17 @@
+{
+  "nombre": "Sida cristalina",
+  "cientifico": "Sida crystallina",
+  "grupo": "crustaceos",
+  "orden": "Ctenopoda",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Pulga de agua transparente y alargada. Representa a los ctenópodos.",
+  "habitat": "Lagos y estanques con vegetación de Europa, Asia y Norteamérica.",
+  "dieta": "Algas microscópicas que filtra del agua.",
+  "medidas": "Unos 3–4 mm de largo",
+  "curiosidades": [
+    "Se pega a las plantas acuáticas con un órgano adhesivo de la cabeza.",
+    "Es tan transparente que es difícil verla en el agua."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

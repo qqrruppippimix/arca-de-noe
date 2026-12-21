@@ -1,0 +1,17 @@
+{
+  "nombre": "Milpiés de manchas amarillas",
+  "cientifico": "Harpaphe haydeniana",
+  "grupo": "miriapodos",
+  "orden": "Polydesmida",
+  "lote": "Miriápodos del mundo · un representante por orden",
+  "descripcion": "Milpiés negro y brillante con manchas amarillas a los lados. Representa a los polidésmidos, el orden de milpiés con más especies.",
+  "habitat": "Bosques húmedos de la costa del Pacífico de Norteamérica.",
+  "dieta": "Hojas caídas y otros restos vegetales.",
+  "medidas": "Unos 4–5 cm de largo",
+  "curiosidades": [
+    "Para defenderse suelta cianuro, que huele a almendras amargas.",
+    "Sus colores vivos avisan a los depredadores de que es tóxico."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}

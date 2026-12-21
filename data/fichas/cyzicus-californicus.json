@@ -1,0 +1,17 @@
+{
+  "nombre": "Camarón almeja de California",
+  "cientifico": "Cyzicus californicus",
+  "grupo": "crustaceos",
+  "orden": "Spinicaudata",
+  "lote": "Crustáceos del mundo · un representante por orden",
+  "descripcion": "Crustáceo encerrado en un caparazón de dos valvas con anillos de crecimiento, como una almeja. Representa a los espinicaudados.",
+  "habitat": "Charcas temporales del oeste de Norteamérica.",
+  "dieta": "Algas, bacterias y restos del fondo.",
+  "medidas": "Alrededor de 1 cm",
+  "curiosidades": [
+    "Por fuera parece una almeja, pero dentro hay un crustáceo con muchas patas.",
+    "Sus huevos esperan en el barro seco hasta que vuelve a llover."
+  ],
+  "revisado": "2026-12-21",
+  "estado": "borrador"
+}
