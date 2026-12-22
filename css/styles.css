@@ -36,7 +36,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 600px) { .logo img { height: 42px; } }
 .search { position: relative; flex: 1 1 320px; display: flex; gap: 8px; }
 .search input { flex: 1; font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 999px; border: 0; background: #fff; color: #12201f; min-height: 44px; }
-.search button { font: 600 16px 'Source Sans 3', sans-serif; border: 0; border-radius: 999px; padding: 0 20px; background: rgb(255 107 74 / .82); color: #1c0700; cursor: pointer; min-height: 44px; backdrop-filter: blur(4px); transition: background .15s; }
+.search button { font: 600 16px 'Source Sans 3', sans-serif; border: 0; border-radius: 999px; padding: 0 20px; background: rgb(255 107 74 / .82); color: #fff; cursor: pointer; min-height: 44px; backdrop-filter: blur(4px); transition: background .15s; }
 .search button:hover { background: rgb(255 107 74 / .95); }
 .suggest { position: absolute; top: calc(100% + 6px); left: 0; right: 0; list-style: none; margin: 0; padding: 6px; background: var(--bg); color: var(--ink); border-radius: var(--radius); box-shadow: 0 12px 40px rgb(0 0 0 / .25); max-height: 70vh; overflow: auto; }
 .suggest li { display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 10px; cursor: pointer; min-height: 44px; }
