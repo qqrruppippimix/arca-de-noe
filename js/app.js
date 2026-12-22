@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261221v';
+import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261222d';
 
 // Iconos de los títulos de sección de la portada (dibujo de línea, toman el color del texto)
 const SEC_ICONS = {
@@ -13,12 +13,12 @@ const SEC_ICONS = {
     <path d="M16 16.5c2.5-2.2 5-3 8-3"/>
     <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
-import * as api from './api.js?v=20261221v';
-import { cacheClear } from './cache.js?v=20261221v';
+import * as api from './api.js?v=20261222d';
+import { cacheClear } from './cache.js?v=20261222d';
 import {
   esc, cap, num, isSpecies, rankEs, MAIN_RANKS, IUCN_SCALE, iucnFromCode, iucnFromTaxon,
   photoOk, bestPhoto, inatPhoto, debounce,
-} from './util.js?v=20261221v';
+} from './util.js?v=20261222d';
 
 const $ = sel => document.querySelector(sel);
 const main = $('#main');
@@ -77,21 +77,21 @@ async function homeView(t) {
   document.title = 'Arca de Noé · Todos los animales del planeta';
   main.innerHTML = `
   <section class="hero hero--${HERO}">
-    ${HEROES[HERO]?.photos ? `<div class="hero-collage" aria-hidden="true">${HEROES[HERO].photos.map(p => `<img src="https://images.unsplash.com/photo-${p.img}?auto=format&fit=crop&w=700&h=520&q=70" alt="" style="object-position:${p.pos}" decoding="async">`).join('')}</div>` : ''}
+    ${HEROES[HERO]?.photos ? `<div class="hero-collage" aria-hidden="true">${HEROES[HERO].photos.map(p => `<span><img src="https://images.unsplash.com/photo-${p.img}?auto=format&${p.recorte || 'fit=crop&w=700&h=520'}&q=70" alt="" style="object-position:${p.pos}" decoding="async"></span>`).join('')}</div>` : ''}
     <div class="wrap hero-in">
       <p class="eyebrow">Proyecto Arca de Noé</p>
       <h1>Todos los animales del planeta.</h1>
       <p class="motto">Un único planeta, un solo hogar.</p>
       <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas, organizadas como un gran catálogo.</p>
       <div class="hero-cta">
-        <a class="btn btn--coral" href="#/catalogo">Explorar el catálogo</a>
+        <button class="btn btn--coral" type="button" data-scroll-to="vertebrados">Explorar el catálogo</button>
         <button class="btn btn--ghost" type="button" data-open-drawer>Sobre el proyecto</button>
       </div>
     </div>
     ${HEROES[HERO]?.credit ? `<p class="hero-credit">${HEROES[HERO].credit}</p>` : ''}
   </section>
   ${SECTIONS.map((sec, i) => `
-  <section class="wrap groups-block ${i ? 'inv' : ''}">
+  <section class="wrap groups-block ${i ? 'inv' : ''}" id="sec-${sec.slug}" tabindex="-1">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">${SEC_ICONS[sec.slug] || ''}</span>
       <div><h2 class="sec-title">${esc(sec.name)}</h2><p class="sec-blurb">${esc(sec.blurb)}</p></div>
@@ -995,5 +995,13 @@ function toast(msg) {
 
 // Arranque: al final, cuando ya están definidas todas las funciones y constantes
 addEventListener('hashchange', route);
+// Botones que bajan a una sección de la misma página (data-scroll-to="slug de la sección")
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-scroll-to]');
+  const sec = b && document.getElementById('sec-' + b.dataset.scrollTo);
+  if (!sec) return;
+  sec.focus({ preventScroll: true });
+  sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
 setupSearch();
 route();
