@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS, TREE, FICHAS_TOTALES, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261222e';
+import { CONFIG, GROUPS, SECTIONS, TREE, FICHAS_TOTALES, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261222j';
 
 // Iconos de los títulos de sección de la portada (dibujo de línea, toman el color del texto)
 const SEC_ICONS = {
@@ -13,13 +13,14 @@ const SEC_ICONS = {
     <path d="M16 16.5c2.5-2.2 5-3 8-3"/>
     <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
-import { mountPlanet } from './planeta.js?v=20261222i';
-import * as api from './api.js?v=20261222e';
-import { cacheClear } from './cache.js?v=20261222e';
+import { mountPlanet } from './planeta.js?v=20261222j';
+import { mountOrbit } from './orbita.js?v=20261222j';
+import * as api from './api.js?v=20261222j';
+import { cacheClear } from './cache.js?v=20261222j';
 import {
   esc, cap, num, isSpecies, rankEs, MAIN_RANKS, IUCN_SCALE, iucnFromCode, iucnFromTaxon,
   photoOk, bestPhoto, inatPhoto, debounce,
-} from './util.js?v=20261222e';
+} from './util.js?v=20261222j';
 
 const $ = sel => document.querySelector(sel);
 const main = $('#main');
@@ -123,6 +124,7 @@ async function homeView(t) {
   </section>`;
 
   mountPlanet($('.planeta'));
+  mountOrbit($('.planeta'), 'dos'); // 'una' o 'dos' órbitas de animales
 
   // Foto de cada grupo: primero por id (una sola petición); si el id no coincide, por nombre.
   const first = GROUPS.map(g => g.taxa[0]);
@@ -571,6 +573,7 @@ function creditsView() {
       <li><b><a href="https://www.catalogueoflife.org" target="_blank" rel="noopener">Catalogue of Life</a></b> (licencia CC BY 4.0): la lista completa de especies de animales del catálogo A–Z.</li>
       <li><b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></b>: mapa base.</li>
       <li><b>NASA</b> (Blue Marble, dominio público): imagen de la Tierra del planeta de la portada. Las nubes son una recreación.</li>
+      <li><b><a href="https://pictogrammers.com/library/mdi/" target="_blank" rel="noopener">Material Design Icons</a></b> (Pictogrammers, licencia Apache 2.0): siluetas de los animales que giran alrededor del planeta.</li>
     </ul>
     <h2>Licencias de las fotografías</h2>
     <p>Solo se muestran fotos con licencias que permiten reutilizarlas: CC0, CC BY y CC BY-SA${CONFIG.allowNC ? ', además de CC BY-NC y CC BY-NC-SA (uso no comercial)' : ''}. Si una especie no tiene ninguna, la ficha lo indica en lugar de mostrar una imagen sin permiso.</p>

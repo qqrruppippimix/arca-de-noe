@@ -75,7 +75,9 @@ img { display: block; max-width: 100%; }
 .hero-collage span:nth-child(4n+3) img { animation-name: collage-c; animation-duration: 17s; }
 .hero-collage span:nth-child(4n+4) img { animation-name: collage-d; animation-duration: 21s; }
 /* Fila de abajo: más recorrido, porque el velo y el texto la tapan más */
-.hero-collage span:nth-child(5) img { animation-name: collage-rana; animation-duration: 12s; } /* casi llena el marco: vaivén corto para no cortarla */
+/* Rana: algo más pequeña y con vaivén corto, para que quepa entera; el fondo oscuro se funde por arriba */
+.hero-collage span:nth-child(5) { background: #0d1201; }
+.hero-collage span:nth-child(5) img { inset: auto 0 0; height: 84%; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); animation-name: collage-rana; animation-duration: 12s; }
 /* Tortuga: foto entera anclada abajo y volteada, para que la cara no quede detrás del texto */
 .hero-collage span:nth-child(6) { background: #0c648f; }
 .hero-collage span:nth-child(6) img { inset: auto 0 0; height: auto; aspect-ratio: 700 / 520; max-height: 100%; transform: scale(-1.1, 1.1); -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); animation-name: collage-tortuga; animation-duration: 15s; }
@@ -123,6 +125,12 @@ img { display: block; max-width: 100%; }
 .hero .lead { margin-inline: auto; }
 /* Planeta Tierra que gira debajo del título (js/planeta.js) */
 .planeta { display: block; width: 1.8em; height: 1.8em; margin: .1em auto -.05em; }
+/* Animales en órbita (js/orbita.js). --bicho = tamaño de cada silueta */
+.planeta-escena { --bicho: .46em; display: block; position: relative; isolation: isolate; width: 1.8em; height: 1.8em; margin: .22em auto .1em; }
+.planeta-escena .planeta { position: relative; z-index: 1; width: 100%; height: 100%; margin: 0; }
+.orbita { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; overflow: visible; fill: none; stroke: rgb(214 240 236 / .38); stroke-width: 1.6; stroke-dasharray: 2 7; stroke-linecap: round; z-index: 0; pointer-events: none; }
+.orbita--front { z-index: 2; }
+.orbita-animal { position: absolute; left: 50%; top: 50%; width: var(--bicho); height: var(--bicho); fill: #f2fbf9; filter: drop-shadow(0 1px 3px rgb(0 20 24 / .85)); pointer-events: none; will-change: transform; }
 .motto { margin: 4px 0 22px; font: italic 600 clamp(20px, 2.4vw, 28px) 'Source Sans 3', sans-serif; letter-spacing: .02em; color: #fff; text-shadow: 0 1px 0 rgb(0 0 0 / .5), 0 2px 0 rgb(0 0 0 / .4), 0 3px 2px rgb(0 0 0 / .45), 0 6px 10px rgb(0 0 0 / .6), 0 12px 30px rgb(0 0 0 / .7); }
 .motto::before, .motto::after { content: ''; display: inline-block; width: 28px; height: 2px; background: var(--coral); vertical-align: middle; margin: 0 14px; border-radius: 2px; }
 @media (max-width: 560px) { .motto::before, .motto::after { display: none; } }
