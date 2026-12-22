@@ -139,6 +139,8 @@ img { display: block; max-width: 100%; }
 .orbita { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; overflow: visible; fill: none; stroke: rgb(214 240 236 / .38); stroke-width: 1.6; stroke-dasharray: 2 7; stroke-linecap: round; z-index: 0; pointer-events: none; }
 .orbita--front { z-index: 2; }
 .orbita-animal { position: absolute; left: 50%; top: 50%; width: var(--bicho); height: var(--bicho); fill: #f2fbf9; filter: drop-shadow(0 1px 3px rgb(0 20 24 / .85)); pointer-events: none; will-change: transform; }
+.orbita-animal--coral { fill: var(--coral); }
+.orbita-animal--verde { fill: #7fdc93; }
 .motto { margin: 4px 0 22px; font: italic 600 clamp(20px, 2.4vw, 28px) 'Source Sans 3', sans-serif; letter-spacing: .02em; color: #fff; text-shadow: 0 1px 0 rgb(0 0 0 / .5), 0 2px 0 rgb(0 0 0 / .4), 0 3px 2px rgb(0 0 0 / .45), 0 6px 10px rgb(0 0 0 / .6), 0 12px 30px rgb(0 0 0 / .7); }
 .motto::before, .motto::after { content: ''; display: inline-block; width: 28px; height: 2px; background: var(--coral); vertical-align: middle; margin: 0 14px; border-radius: 2px; }
 @media (max-width: 560px) { .motto::before, .motto::after { display: none; } }

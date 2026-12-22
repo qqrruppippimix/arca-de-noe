@@ -32,7 +32,7 @@ export function mountOrbit(canvas, mode = 'una') {
     scene.append(svg);
   }
   for (const o of orbits) o.who.forEach((n, i) => {
-    const a = ANIMALS[n], svg = el('svg', { viewBox: '0 0 24 24', class: 'orbita-animal' });
+    const a = ANIMALS[n], svg = el('svg', { viewBox: '0 0 24 24', class: `orbita-animal orbita-animal--${['blanco', 'coral', 'verde'][n % 3]}` });
     svg.append(el('path', { d: a.d, transform: `rotate(${a.giro} 12 12)` }));
     scene.append(svg);
     items.push({ svg, o, phase: i / o.who.length + (o.shift || 0) });
