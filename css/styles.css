@@ -127,7 +127,15 @@ img { display: block; max-width: 100%; }
 .planeta { display: block; width: 1.8em; height: 1.8em; margin: .1em auto -.05em; }
 /* Animales en órbita (js/orbita.js). --bicho = tamaño de cada silueta */
 .planeta-escena { --bicho: .46em; display: block; position: relative; isolation: isolate; width: 1.8em; height: 1.8em; margin: .22em auto .1em; }
-.planeta-escena .planeta { position: relative; z-index: 1; width: 100%; height: 100%; margin: 0; }
+.planeta-escena { transition: scale .45s cubic-bezier(.2, .8, .3, 1.2); }
+.planeta-escena:has(.planeta:hover), .planeta-escena:has(.agarrado) { scale: 1.14; }
+.planeta-escena .planeta { position: absolute; z-index: 1; inset: -6.25%; width: 112.5%; height: 112.5%; margin: 0; border-radius: 50%; cursor: grab; touch-action: pan-y; opacity: 0; transition: filter .45s; }
+.planeta-escena .planeta:hover, .planeta-escena .agarrado { filter: brightness(1.16) drop-shadow(0 0 .16em rgb(118 212 210 / .75)); }
+.planeta-escena .agarrado { cursor: grabbing; }
+.lista .planeta { opacity: 1; animation: planeta-llega 1.9s cubic-bezier(.16, .8, .3, 1) both; }
+@keyframes planeta-llega { from { opacity: 0; scale: .04; translate: 0 -.5em; } 35% { opacity: 1; } to { opacity: 1; scale: 1; translate: 0 0; } }
+.lista .orbita { animation: orbita-aparece 1.4s 1.3s both; }
+@keyframes orbita-aparece { from { opacity: 0; } to { opacity: 1; } }
 .orbita { position: absolute; left: -40%; top: -40%; width: 180%; height: 180%; overflow: visible; fill: none; stroke: rgb(214 240 236 / .38); stroke-width: 1.6; stroke-dasharray: 2 7; stroke-linecap: round; z-index: 0; pointer-events: none; }
 .orbita--front { z-index: 2; }
 .orbita-animal { position: absolute; left: 50%; top: 50%; width: var(--bicho); height: var(--bicho); fill: #f2fbf9; filter: drop-shadow(0 1px 3px rgb(0 20 24 / .85)); pointer-events: none; will-change: transform; }

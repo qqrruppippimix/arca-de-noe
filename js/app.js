@@ -13,8 +13,8 @@ const SEC_ICONS = {
     <path d="M16 16.5c2.5-2.2 5-3 8-3"/>
     <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
-import { mountPlanet } from './planeta.js?v=20261222j';
-import { mountOrbit } from './orbita.js?v=20261222j';
+import { mountPlanet } from './planeta.js?v=20261222l';
+import { mountOrbit } from './orbita.js?v=20261222l';
 import * as api from './api.js?v=20261222j';
 import { cacheClear } from './cache.js?v=20261222j';
 import {
@@ -123,8 +123,8 @@ async function homeView(t) {
     <p class="progress-link"><a href="#/progreso"><b>${num(totalFichas)}</b> fichas para explorar · ver el progreso</a></p>
   </section>`;
 
-  mountPlanet($('.planeta'));
   mountOrbit($('.planeta'), 'dos'); // 'una' o 'dos' órbitas de animales
+  mountPlanet($('.planeta'));
 
   // Foto de cada grupo: primero por id (una sola petición); si el id no coincide, por nombre.
   const first = GROUPS.map(g => g.taxa[0]);
