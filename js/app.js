@@ -13,6 +13,7 @@ const SEC_ICONS = {
     <path d="M16 16.5c2.5-2.2 5-3 8-3"/>
     <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
+import { mountPlanet } from './planeta.js?v=20261222i';
 import * as api from './api.js?v=20261222e';
 import { cacheClear } from './cache.js?v=20261222e';
 import {
@@ -82,7 +83,7 @@ async function homeView(t) {
     ${HEROES[HERO]?.photos ? `<div class="hero-collage" aria-hidden="true">${HEROES[HERO].photos.map(p => `<span><img src="https://images.unsplash.com/photo-${p.img}?auto=format&${p.recorte || 'fit=crop&w=700&h=520'}&q=70" alt="" style="object-position:${p.pos}" decoding="async"></span>`).join('')}</div>` : ''}
     <div class="wrap hero-in">
       <p class="eyebrow">Proyecto Arca de Noé</p>
-      <h1>Todos los animales del planeta.</h1>
+      <h1>Todos los animales del planeta.<canvas class="planeta" width="260" height="260" aria-hidden="true"></canvas></h1>
       <p class="motto">Un único planeta, un solo hogar.</p>
       <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas y organizadas. Disfruta de la belleza de la vida.</p>
       <div class="hero-cta">
@@ -120,6 +121,8 @@ async function homeView(t) {
     </ol>
     <p class="progress-link"><a href="#/progreso"><b>${num(totalFichas)}</b> fichas para explorar · ver el progreso</a></p>
   </section>`;
+
+  mountPlanet($('.planeta'));
 
   // Foto de cada grupo: primero por id (una sola petición); si el id no coincide, por nombre.
   const first = GROUPS.map(g => g.taxa[0]);
@@ -567,6 +570,7 @@ function creditsView() {
       <li><b><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></b>: fotos de reserva cuando iNaturalist no tiene ninguna con licencia abierta, y fotos del catálogo A–Z (cada foto enlaza a su página con el autor y la licencia).</li>
       <li><b><a href="https://www.catalogueoflife.org" target="_blank" rel="noopener">Catalogue of Life</a></b> (licencia CC BY 4.0): la lista completa de especies de animales del catálogo A–Z.</li>
       <li><b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></b>: mapa base.</li>
+      <li><b>NASA</b> (Blue Marble, dominio público): imagen de la Tierra del planeta de la portada. Las nubes son una recreación.</li>
     </ul>
     <h2>Licencias de las fotografías</h2>
     <p>Solo se muestran fotos con licencias que permiten reutilizarlas: CC0, CC BY y CC BY-SA${CONFIG.allowNC ? ', además de CC BY-NC y CC BY-NC-SA (uso no comercial)' : ''}. Si una especie no tiene ninguna, la ficha lo indica en lugar de mostrar una imagen sin permiso.</p>
