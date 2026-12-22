@@ -84,7 +84,7 @@ async function homeView(t) {
       <p class="eyebrow">Proyecto Arca de Noé</p>
       <h1>Todos los animales del planeta.</h1>
       <p class="motto">Un único planeta, un solo hogar.</p>
-      <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas, organizadas como un gran catálogo.</p>
+      <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas y organizadas. Disfruta de la belleza de la vida.</p>
       <div class="hero-cta">
         <button class="btn btn--coral" type="button" data-scroll-to="vertebrados">Explorar el catálogo</button>
         <button class="btn btn--ghost" type="button" data-open-drawer>Sobre el proyecto</button>
