@@ -83,7 +83,6 @@ async function homeView(t) {
   <section class="hero hero--${HERO}">
     ${HEROES[HERO]?.photos ? `<div class="hero-collage" aria-hidden="true">${HEROES[HERO].photos.map(p => `<span><img src="https://images.unsplash.com/photo-${p.img}?auto=format&${p.recorte || 'fit=crop&w=700&h=520'}&q=70" alt="" style="object-position:${p.pos}" decoding="async"></span>`).join('')}</div>` : ''}
     <div class="wrap hero-in">
-      <p class="eyebrow">Proyecto Arca de Noé</p>
       <h1>Todos los animales del planeta.<canvas class="planeta" width="260" height="260" aria-hidden="true"></canvas></h1>
       <p class="motto">Un único planeta, un solo hogar.</p>
       <p class="lead">Un catálogo vivo con fotos, mapas y estado de conservación de cada especie, construido sobre datos científicos abiertos. De los vertebrados a los invertebrados: más de un millón de especies descritas y organizadas. Disfruta de la belleza de la vida.</p>
