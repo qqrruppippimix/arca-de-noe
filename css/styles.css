@@ -158,6 +158,8 @@ img { display: block; max-width: 100%; }
 .drawer-steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 800 13px 'Archivo', sans-serif; background: var(--panel); color: var(--ink); }
 .drawer-steps li.on { color: var(--ink); font-weight: 600; }
 .drawer-steps li.on::before { background: var(--coral); color: #1c0700; }
+.drawer section p + p { margin-top: 10px; }
+.drawer .drawer-mantra { font-style: italic; font-weight: 800; color: light-dark(#000, #fff); text-align: center; margin-top: 16px; }
 .drawer section:last-child { padding-bottom: 28px; }
 body.drawer-open { overflow: hidden; }
 .drawer .drawer-author { display: flex; flex-direction: column; color: var(--ink); }
