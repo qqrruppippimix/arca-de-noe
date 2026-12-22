@@ -1,5 +1,5 @@
 // Interfaz del Arca de Noé: rutas, vistas del catálogo, ficha de especie y buscador.
-import { CONFIG, GROUPS, SECTIONS, TREE, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261222d';
+import { CONFIG, GROUPS, SECTIONS, TREE, FICHAS_TOTALES, LETTER_INDEX, HERO, HEROES } from './config.js?v=20261222e';
 
 // Iconos de los títulos de sección de la portada (dibujo de línea, toman el color del texto)
 const SEC_ICONS = {
@@ -13,12 +13,12 @@ const SEC_ICONS = {
     <path d="M16 16.5c2.5-2.2 5-3 8-3"/>
     <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
-import * as api from './api.js?v=20261222d';
-import { cacheClear } from './cache.js?v=20261222d';
+import * as api from './api.js?v=20261222e';
+import { cacheClear } from './cache.js?v=20261222e';
 import {
   esc, cap, num, isSpecies, rankEs, MAIN_RANKS, IUCN_SCALE, iucnFromCode, iucnFromTaxon,
   photoOk, bestPhoto, inatPhoto, debounce,
-} from './util.js?v=20261222d';
+} from './util.js?v=20261222e';
 
 const $ = sel => document.querySelector(sel);
 const main = $('#main');
@@ -38,7 +38,8 @@ if (CONFIG.demo) {
 // #/especie/41641         ficha de especie
 // #/buscar/lobo           resultados de búsqueda
 // #/creditos              créditos y fuentes
-// #/progreso              fichas propias ya trabajadas
+// #/progreso              total de fichas que se pueden ver, por grupo
+// #/fichas-arca           control interno de las fichas con texto propio (sin enlaces desde la web)
 // #/nombre/Lynx pardinus  abre la ficha de una especie por su nombre científico
 // #/catalogo              catálogo total de animales, de la A a la Z (#/catalogo/M empieza en la M)
 let FICHAS = new Map();
@@ -61,7 +62,8 @@ async function route() {
       case 'especie': return await speciesView(parseInt(parts[1], 10), t);
       case 'buscar': return await searchView(parts.slice(1).join('/'), t);
       case 'creditos': return creditsView();
-      case 'progreso': return progressView();
+      case 'progreso': return await progressView(t);
+      case 'fichas-arca': return arcaView();
       case 'catalogo': return await catalogView(parts[1], t);
       case 'nombre': return await byNameView(parts.slice(1).join('/'), t);
       default: return await homeView(t);
@@ -116,7 +118,7 @@ async function homeView(t) {
       <li class="on"><b>Moluscos</b><span>Caracoles, almejas, pulpos y calamares</span></li>
       <li class="on"><b>Resto de invertebrados</b><span>Cnidarios, equinodermos, anélidos, esponjas…</span></li>
     </ol>
-    <p class="progress-link"><a href="#/progreso"><b>${num(new Set(FICHAS.values()).size)}</b> especies ya tienen ficha propia del Arca · ver el progreso</a></p>
+    <p class="progress-link"><a href="#/progreso"><b>${num(totalFichas)}</b> fichas para explorar · ver el progreso</a></p>
   </section>`;
 
   // Foto de cada grupo: primero por id (una sola petición); si el id no coincide, por nombre.
@@ -728,16 +730,65 @@ async function gbifSpeciesView(name, t) {
   })().catch(fail('#phys', 'No se pudieron cargar los datos físicos.'));
 }
 
-function progressView() {
+// Fichas = todas las que se pueden ver en la web. Fichas Arca = las que además llevan texto propio (#/fichas-arca).
+const totalFichas = Object.values(FICHAS_TOTALES).reduce((a, b) => a + b, 0);
+
+async function progressView(t) {
   document.title = 'Progreso del Arca · Arca de Noé';
+  const n = { ...FICHAS_TOTALES };
+  main.innerHTML = `
+  <section class="wrap thead">
+    <nav class="crumbs"><a href="#/">Inicio</a><span>Progreso del Arca</span></nav>
+    <h1><span id="ptotal"></span> fichas en el Arca</h1>
+    <p class="lead dark">Cada especie tiene su ficha, con los datos disponibles en fuentes científicas abiertas: fotos, mapa de distribución, estado de conservación y descripción. Pulsa en un grupo para explorarlo.</p>
+  </section>
+  <section class="wrap">
+    ${SECTIONS.map(sec => `
+    <h2 class="lote">${esc(sec.name)}: <span id="psec-${sec.slug}"></span> fichas</h2>
+    <div class="bars bars--total">${GROUPS.filter(g => g.section === sec.slug).map(g => `
+      <a class="bar-row" href="#/grupo/${g.slug}" id="pg-${g.slug}"><span class="bar-label">${esc(g.name)}</span>
+        <span class="bar-track"><span class="bar-fill"></span></span><b></b></a>`).join('')}
+    </div>`).join('')}
+    <p class="note">Recuento de especies en iNaturalist. El <a href="#/catalogo">catálogo A–Z</a> usa otra fuente, el Catalogue of Life, y por eso su total es distinto.</p>
+  </section>`;
+  const draw = () => {
+    const sum = gs => gs.reduce((a, g) => a + (n[g.slug] || 0), 0);
+    $('#ptotal').textContent = num(sum(GROUPS));
+    SECTIONS.forEach(sec => {
+      const gs = GROUPS.filter(g => g.section === sec.slug);
+      const max = Math.max(1, ...gs.map(g => n[g.slug] || 0));
+      $(`#psec-${sec.slug}`).textContent = num(sum(gs));
+      gs.forEach(g => {
+        $(`#pg-${g.slug} .bar-fill`).style.width = Math.max(1.5, (n[g.slug] || 0) / max * 100).toFixed(1) + '%';
+        $(`#pg-${g.slug} b`).textContent = num(n[g.slug] || 0);
+      });
+    });
+  };
+  draw();
+  // Actualización en vivo; si falla algún grupo, se queda la última cifra guardada.
+  for (const g of GROUPS) {
+    try {
+      const taxa = await api.resolveGroup(g);
+      const counts = [];
+      for (const x of taxa) counts.push(await api.countSpecies(x.id));
+      if (!alive(t)) return;
+      const total = counts.reduce((a, b) => a + (b || 0), 0);
+      if (taxa.length && counts.every(c => c != null) && total >= (FICHAS_TOTALES[g.slug] || 0) * .9) { n[g.slug] = total; draw(); }
+    } catch { if (!alive(t)) return; }
+  }
+}
+
+// ======================= FICHAS ARCA (control interno, sin enlaces desde la web) =======================
+function arcaView() {
+  document.title = 'Fichas Arca · Arca de Noé';
   const list = [...new Set(FICHAS.values())];
   const byGroup = GROUPS.map(g => ({ g, items: list.filter(x => x.grupo === g.slug) }));
   const lotes = [...new Set(list.map(x => x.lote))];
   main.innerHTML = `
   <section class="wrap thead">
-    <nav class="crumbs"><a href="#/">Inicio</a><span>Progreso del Arca</span></nav>
-    <h1>${num(list.length)} especies con ficha propia</h1>
-    <p class="lead dark">Todas las especies de vertebrados ya están en el Arca con datos en vivo. Estas, además, tienen una ficha escrita para el Arca, con descripción, hábitat, dieta y curiosidades. Las vamos añadiendo por lotes.</p>
+    <nav class="crumbs"><a href="#/">Inicio</a><span>Fichas Arca</span></nav>
+    <h1>${num(list.length)} fichas Arca</h1>
+    <p class="lead dark">Control de las fichas con texto escrito para el Arca: descripción, hábitat, dieta y curiosidades. Las vamos añadiendo por lotes.</p>
   </section>
   <section class="wrap">
     <div class="bars">${byGroup.map(({ g, items }) => `
@@ -747,7 +798,7 @@ function progressView() {
     </div>
     ${TREE.map(tr => {
       const done = tr.ordenes.filter(([o]) => list.some(x => x.orden === o)).length;
-      return `<h2 class="lote">${esc(tr.titulo)}: ${done} de ${tr.ordenes.length} con ficha</h2>
+      return `<h2 class="lote">${esc(tr.titulo)}: ${done} de ${tr.ordenes.length} con ficha Arca</h2>
       <ul class="tree">${tr.ordenes.map(([o, es]) => {
         const f = list.find(x => x.orden === o);
         return `<li class="${f ? 'ok' : ''}"><b>${esc(es)}</b> <i>${esc(o)}</i>${f ? ` · <a href="#/nombre/${encodeURIComponent(f.cientifico)}">${esc(f.nombre)}</a>` : ' · pendiente'}</li>`;

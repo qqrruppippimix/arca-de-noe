@@ -4,9 +4,9 @@
 // Fuentes: iNaturalist (taxonomía, nombres, fotos), GBIF (UICN, mapa, nombre con autor),
 // Wikipedia (descripción), Wikidata (datos físicos), Wikimedia Commons y GBIF (fotos de reserva).
 
-import { CONFIG } from './config.js?v=20261222d';
-import { cacheGet, cacheSet } from './cache.js?v=20261222d';
-import { sleep, licenseLabel, licenseUrl } from './util.js?v=20261222d';
+import { CONFIG } from './config.js?v=20261222e';
+import { cacheGet, cacheSet } from './cache.js?v=20261222e';
+import { sleep, licenseLabel, licenseUrl } from './util.js?v=20261222e';
 
 const INAT = 'https://api.inaturalist.org/v1';
 const GBIF = 'https://api.gbif.org/v1';

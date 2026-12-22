@@ -308,6 +308,9 @@ body.drawer-open { overflow: hidden; }
 .progress-link b { color: var(--coral); font-size: 22px; }
 .bars { display: grid; gap: 10px; margin: 8px 0 24px; max-width: 760px; }
 .bar-row { display: grid; grid-template-columns: 7em minmax(0, 1fr) 3em; gap: 12px; align-items: center; }
+.bars--total .bar-row { grid-template-columns: 7.5em minmax(0, 1fr) 4.5em; min-height: 36px; text-decoration: none; border-radius: 8px; }
+.bars--total .bar-row:hover .bar-label { text-decoration: underline; }
+.bars--total b { text-align: right; font-variant-numeric: tabular-nums; }
 .bar-track { height: 14px; background: var(--panel); border-radius: 999px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--coral); border-radius: 999px; }
 .lote { margin-top: 28px; }

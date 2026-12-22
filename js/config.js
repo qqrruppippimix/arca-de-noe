@@ -122,6 +122,14 @@ export const GROUPS = [
   },
 ];
 
+// Fichas que se pueden ver en cada grupo (especies en iNaturalist, 22-12-2026). Se muestran al momento
+// en la portada y en Progreso; la página de Progreso las actualiza después en vivo.
+export const FICHAS_TOTALES = {
+  mamiferos: 6880, aves: 11387, reptiles: 12687, anfibios: 9034, peces: 37318,
+  insectos: 518576, aracnidos: 69940, crustaceos: 21509, miriapodos: 5598, moluscos: 50996,
+  cnidarios: 4442, equinodermos: 7094, anelidos: 5055, esponjas: 2380,
+};
+
 // Órdenes de mamíferos vivos, para seguir qué partes del árbol de la vida tienen ya ficha propia.
 export const TREE = [
   {

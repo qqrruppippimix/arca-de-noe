@@ -50,6 +50,8 @@ Después abre http://localhost:8000
 - `#/taxon/40151?todas=1` todas las especies de ese grupo
 - `#/especie/41641` ficha de especie
 - `#/buscar/lobo` búsqueda
+- `#/progreso` total de fichas que se pueden ver, por grupo
+- `#/fichas-arca` control interno de las fichas Arca (con texto propio); no está enlazada desde la web
 - `#/creditos` créditos y fuentes
 
 ## Decisiones que conviene revisar
