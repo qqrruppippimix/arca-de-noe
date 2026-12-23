@@ -1,6 +1,7 @@
 // Colibrí del Arca: vive posado en una ramita anclada abajo a la derecha y de vez en cuando sale a revolotear.
 // Todo se dibuja con código (sin imágenes). No intercepta clics.
 // El pájaro es un volumen: cada pluma ocupa un sitio en 3D y se proyecta en cada cuadro, así gira de verdad y la luz le cambia.
+import { crearRama, RAMA } from './rama.js?v=20261223f';
 const { PI, sin, cos, abs, min, max, random, hypot, exp, round, sqrt, atan2 } = Math;
 const TAU = PI * 2, G = PI / 180;
 const entre = (a, b) => a + random() * (b - a);
@@ -62,7 +63,7 @@ function plumon(perfil, ancho, x0, x1, paso, largo, color) {
       let N = cruz(t, v); if (N[1] * -cos(f) + N[2] * sin(f) + N[0] * (x > (x0 + x1) / 2 ? .2 : -.2) < 0) N = N.map(k => -k);
       t = uni(t); N = uni(N); const w = uni(cruz(N, t)), r = azEntre(-.16, .16), T = t.map((k, j) => k * cos(r) + w[j] * sin(r)), S = w.map((k, j) => k * cos(r) - t[j] * sin(r));
       const c = color(P[0], P[1], P[2]), m = azEntre(.88, 1.13);
-      fuera.push({ P, N, T: T.map(k => k * largo * 1.25), S: S.map(k => k * largo * .8), c: c.rgb.map(k => k * m), iris: c.iris || 0 });
+      fuera.push({ P, N, T: T.map(k => k * largo * 1.5), S: S.map(k => k * largo * .72), c: c.rgb.map(k => k * m), iris: c.iris || 0, d: az() });
     }
   }
   return fuera; // de la cola al pico: las de delante solapan a las de atrás
@@ -71,15 +72,15 @@ const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[
 const uni = a => { const l = hypot(...a) || 1; return a.map(v => v / l); };
 const OJO = [33.4, -7.9];
 
-function crearAve() {
-  const cuerpo = plumon(CUERPO, .9, -44, 29.5, 2.9, 2.9, (x, y) => {
+function crearAve(fino) {
+  const cuerpo = plumon(CUERPO, .9, -44, 29.5, fino ? 2.35 : 2.9, fino ? 2.5 : 2.9, (x, y) => {
     const lomo = -15 + abs(x + 2) * .16, t = (y - lomo) / 27; // 0 lomo, 1 vientre
     let c = mix(mix(AZULADO, VERDE, (x + 42) / 30), VERDE_LUZ, (1 - abs(t - .3) * 3.6) * lim((x + 34) / 24, 0, 1)), verde = 1 - lim((t - .5) * 3.4, 0, 1);
     c = mix(c, AMARILLO, (t - .46) * 4); c = mix(c, LIMON, (t - .8) * 3);
     if (x > 10 && t > .45) c = mix(c, NARANJA, (x - 10) / 12);
     return { rgb: c, iris: verde > .4 ? 1 : 0 };
   });
-  const cabeza = plumon(CABEZA, .84, 7.6, 44.8, 2, 2, (x, y, z) => {
+  const cabeza = plumon(CABEZA, .84, 7.6, 44.8, fino ? 1.75 : 2, fino ? 1.8 : 2, (x, y, z) => {
     const linea = -3.6 + (45 - x) * .14, ojo = hypot((x - OJO[0]) * .72, y - OJO[1]); // la línea separa corona y garganta
     if (hypot((x - 27) * .8, y + 7.4) < 1.7) return { rgb: [250, 250, 240] };
     if (y > linea) { const t = (y - linea) / 13, s = lim((14 - x) / 5 + max(0, t - .8) * 2, 0, 1); return { rgb: mix(mix(mix(NARANJA, ROJO, t * 3.4), MAGENTA, (t - .62) * 1.6), AMARILLO, s), iris: s < .4 ? 2 : 0 }; }
@@ -132,9 +133,10 @@ function dibujar(g, L, p) {
       let f = (q.iris ? .66 : .8) + .5 * luz + .08 * N[2], c = q.c; // el plumón claro recoge más luz
       if (q.iris === 2) { const b = max(0, N[2] * .8 + N[0] * -.3 + N[1] * -.12 + .12 * p.brillo), k = lim((b - .3) * 2.1, 0, 1); c = mix([128, 4, 34], c, k); f = .8 + .36 * k + (b > .82 ? (b - .82) * 2 : 0); } // garganta: granate de lado, rojo encendido de frente a la luz
       else if (q.iris) c = mix(c, brillo > .8 ? [214, 255, 120] : [0, 84, 206], brillo > .8 ? (brillo - .8) * 1.8 : (.62 - brillo) * .7);
+      if (q.iris && q.d > .78 && brillo > .7) f += (brillo - .7) * 1.7; // plumas sueltas que destellan como metal
       const e = foco(O[2]);
       g.setTransform(base); g.transform(T[0], T[1], S[0], S[1], O[0] * e, O[1] * e);
-      g.fillStyle = rgb(c, f * .72); g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill();
+      g.fillStyle = rgb(c, f * (q.iris ? .76 : .9)); g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill();
       g.fillStyle = rgb(c, f); g.beginPath(); g.arc(-.17, 0, .82, 0, TAU); g.fill();
     }
   };
@@ -206,47 +208,20 @@ function dibujar(g, L, p) {
   g.setTransform(base);
 }
 
-// ---------- Ramita con flores ----------
-const RAMA = { w: 230, h: 190, px: 118, py: 96, flores: [{ x: 46, y: 128, pico: -.12 }, { x: 34, y: 69, pico: .3 }] }; // p = donde se posa; flores = bocas y ángulo con que entra el pico
-function crearRama() {
-  const hoja = (g, x, y, a, l, c) => {
-    g.save(); g.translate(x, y); g.rotate(a);
-    const d = g.createLinearGradient(0, -l * .25, 0, l * .25); d.addColorStop(0, rgb(c, 1.3)); d.addColorStop(.5, rgb(c)); d.addColorStop(.52, rgb(c, .8)); d.addColorStop(1, rgb(c, .6));
-    g.fillStyle = d; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(l * .3, -l * .34, l * .75, -l * .24, l, 0); g.bezierCurveTo(l * .7, l * .26, l * .28, l * .28, 0, 0); g.fill();
-    g.strokeStyle = 'rgba(220,245,200,.5)'; g.lineWidth = .7; g.beginPath(); g.moveTo(0, 0); g.lineTo(l * .94, 0);
-    for (let i = 1; i < 6; i++) { const q = l * i / 7; g.moveTo(q, 0); g.lineTo(q + l * .12, -l * .13 * sin(i / 7 * PI + .3)); g.moveTo(q, 0); g.lineTo(q + l * .12, l * .13 * sin(i / 7 * PI + .3)); }
-    g.stroke(); g.restore();
-  };
-  const flor = (g, x, y, a, l) => { // flor tubular; boca hacia +x
-    g.save(); g.translate(x, y); g.rotate(a);
-    g.fillStyle = '#4c7a3a'; g.beginPath(); g.ellipse(2, 0, 5, 3.4, 0, 0, TAU); g.fill();
-    g.strokeStyle = '#ffd98a'; g.lineWidth = .9; for (const q of [-3, 0, 3]) { g.beginPath(); g.moveTo(l * .8, q * .3); g.quadraticCurveTo(l * 1.05, q * .6, l * 1.18, q); g.stroke(); g.fillStyle = '#ffe9a8'; g.beginPath(); g.arc(l * 1.18, q, 1.2, 0, TAU); g.fill(); }
-    const d = g.createLinearGradient(0, -7, 0, 7); d.addColorStop(0, '#ff9a72'); d.addColorStop(.5, '#f2603f'); d.addColorStop(1, '#b93328');
-    g.fillStyle = d; g.beginPath(); g.moveTo(3, -2.6); g.bezierCurveTo(l * .5, -4.5, l * .75, -5, l * .92, -10); g.quadraticCurveTo(l * 1.02, -7, l * .96, -4); g.quadraticCurveTo(l * 1.1, 0, l * .96, 4); g.quadraticCurveTo(l * 1.02, 7, l * .92, 10); g.bezierCurveTo(l * .75, 5, l * .5, 4.5, 3, 2.6); g.closePath(); g.fill();
-    g.fillStyle = 'rgba(90,10,20,.5)'; g.beginPath(); g.ellipse(l * .93, 0, 1.8, 4, 0, 0, TAU); g.fill();
-    g.strokeStyle = 'rgba(255,225,200,.45)'; g.lineWidth = .7; g.beginPath(); g.moveTo(6, -1); g.quadraticCurveTo(l * .5, -2.2, l * .82, -4); g.stroke();
-    g.restore();
-  };
-  const c = document.createElement('canvas'); c.width = RAMA.w * 2; c.height = RAMA.h * 2; c.className = 'colibri-rama';
-  const g = c.getContext('2d'); g.scale(2, 2); g.lineCap = 'round';
-  const V = [70, 138, 74], V2 = [44, 108, 84];
-  hoja(g, 196, 110, 2.2, 50, V2); hoja(g, 172, 100, -2.0, 40, V2);
-  // rama
-  const tramo = (pts, a0, a1) => { const n = 60; for (let i = 0; i < n; i++) { const t = i / n, u = 1 - t, X = u ** 3 * pts[0] + 3 * u * u * t * pts[2] + 3 * u * t * t * pts[4] + t ** 3 * pts[6], Y = u ** 3 * pts[1] + 3 * u * u * t * pts[3] + 3 * u * t * t * pts[5] + t ** 3 * pts[7], r = mezcla(a0, a1, t);
-    const d = g.createLinearGradient(0, Y - r, 0, Y + r); d.addColorStop(0, '#a98663'); d.addColorStop(.45, '#7b5b41'); d.addColorStop(1, '#412d22'); g.fillStyle = d; g.beginPath(); g.arc(X, Y, r, 0, TAU); g.fill(); } };
-  tramo([236, 132, 190, 104, 150, 102, 112, 100], 5.4, 3.3); tramo([116, 100, 90, 98, 72, 92, 58, 80], 3.3, 1.5); tramo([84, 96, 74, 98, 68, 100, 64, 106], 1.5, 1);
-  g.strokeStyle = 'rgba(40,25,18,.5)'; g.lineWidth = .6; for (const x of [212, 196, 176, 158, 140, 96]) { g.beginPath(); g.moveTo(x, 100 + (x - 118) * .13); g.lineTo(x - 5, 103 + (x - 118) * .16); g.stroke(); }
-  hoja(g, 60, 81, -2.7, 30, V); hoja(g, 82, 93, -1.9, 26, V); hoja(g, 208, 116, -1.3, 44, V); hoja(g, 150, 104, 1.5, 34, V);
-  flor(g, 64, 106, 2.25, 27); flor(g, 58, 80, 3.6, 24);
-  // sombra suave de la rama sobre la página, ya incluida en el dibujo
-  const f = document.createElement('canvas'); f.width = c.width; f.height = c.height; f.className = c.className;
-  const q = f.getContext('2d'); q.shadowColor = 'rgba(4,22,26,.42)'; q.shadowBlur = 16; q.shadowOffsetX = 10; q.shadowOffsetY = 16; q.drawImage(c, 0, 0);
-  return f;
-}
-
 // ---------- Vida ----------
 const CLAVE = 'arca-colibri';
 const recordado = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
+// Lo que cuenta el colibrí y la ficha a la que lleva
+const TROQ = '#/taxon/5562', DATOS = [
+  ['En pleno vuelo, mi corazón puede pasar de 1.200 latidos por minuto.', TROQ, 'Conoce a mi familia'],
+  ['Los colibríes somos las únicas aves capaces de volar marcha atrás de forma sostenida.', TROQ, 'Conoce a mi familia'],
+  ['El ave más pequeña del mundo es de mi familia: el zunzuncito, de Cuba, pesa unos 2 gramos.', '#/especie/6425', 'Ver la ficha del zunzuncito'],
+  ['El colibrí picoespada es la única ave con el pico más largo que el cuerpo, sin contar la cola.', '#/especie/6458', 'Ver la ficha del picoespada'],
+  ['El colibrí garganta rubí cruza el golfo de México de un tirón: unos 800 kilómetros sin parar.', '#/especie/6432', 'Ver su ficha'],
+  ['Para ahorrar energía por la noche entro en letargo: mi corazón baja hasta unos 50 latidos por minuto.', TROQ, 'Conoce a mi familia'],
+  ['Somos más de 360 especies de colibríes, y todas vivimos en América.', TROQ, 'Conócelas'],
+  ['También los hay grandes: el colibrí gigante ronda los 20 gramos, diez veces más que el zunzuncito.', '#/especie/6255', 'Ver la ficha del gigante'],
+];
 const recordar = v => { try { localStorage.setItem(CLAVE, v); } catch { /* sin almacenamiento: vale para esta visita */ } };
 
 export function mountColibri() {
@@ -254,7 +229,9 @@ export function mountColibri() {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const caja = document.createElement('div'); caja.className = 'colibri'; caja.setAttribute('aria-hidden', 'true');
   const boton = document.createElement('button'); boton.type = 'button'; boton.className = 'colibri-boton';
-  document.body.append(caja, boton);
+  const toque = document.createElement('button'); toque.type = 'button'; toque.className = 'colibri-toque'; toque.setAttribute('aria-label', 'Colibrí: cuéntame una curiosidad');
+  const globo = document.createElement('div'); globo.className = 'colibri-globo'; globo.setAttribute('role', 'status'); globo.hidden = true;
+  document.body.append(caja, toque, globo, boton);
 
   const LADO = 270, POSADO = -54 * G, SOMBRA = 4, DER = .3, IZQ = PI - .3, FRENTE = PI / 2;
   let L, rama, lienzo, sombra, g, gs, W, H, k, dpr, visible = false, bucle = 0, antes = 0, T = 0;
@@ -262,19 +239,22 @@ export function mountColibri() {
   let x = 0, y = 0, vx = 0, vy = 0, vGiro = 0, vaiven = 0, vVaiven = 0; // posición, velocidad de giro y balanceo de la rama
   let estado = 'posado', sale = entre(5, 8), guinada = 2.3;
   let mira = { a: 0, c: 0, l: 0, t: 0 }, gesto = null, proxGesto = 1.6, proxParpadeo = 1.5, parpadeo = 0;
-  let tramos = [], tramo = null, prox = { x: -999, y: -999 }, susto = 0;
+  let tramos = [], tramo = null, prox = { x: -999, y: -999 }, apoyo = null; // apoyo: tarjeta en la que está posado (null = su rama)
+  let movido = -9, sustos = 0, manso = quieto, avisado = quieto, huyo = -9, regreso = 0, cierra = 0, dato = random() * DATOS.length | 0, listo = null;
 
   const medir = () => {
     W = document.documentElement.clientWidth; H = innerHeight; k = W < 700 ? .68 : 1; dpr = min(2, devicePixelRatio || 1);
     lienzo.width = lienzo.height = LADO * dpr; lienzo.style.width = lienzo.style.height = LADO + 'px';
     sombra.width = sombra.height = LADO / SOMBRA; sombra.style.width = sombra.style.height = LADO + 'px';
-    rama.style.width = RAMA.w * k + 'px';
+    rama.nodo.style.width = RAMA.w * k + 'px'; rama.nodo.style.height = RAMA.h * k + 'px';
   };
   const enRama = (X, Y) => { // punto de la rama en pantalla, con balanceo (gira desde el borde derecho)
-    const cx = RAMA.w, cy = 130, s = sin(vaiven), c = cos(vaiven), dx = X - cx, dy = Y - cy;
+    const cx = RAMA.w, cy = 150, s = sin(vaiven), c = cos(vaiven), dx = X - cx, dy = Y - cy;
     return { x: W - (RAMA.w - (cx + dx * c - dy * s)) * k, y: H - (RAMA.h - (cy + dx * s + dy * c)) * k };
   };
-  const percha = () => { const q = enRama(RAMA.px, RAMA.py), a = marco(p.guinada, POSADO, 0)([-7, 20.6, 0]); return { x: q.x - a[0] * k, y: q.y - a[1] * k }; }; // las patas no se mueven de la rama aunque gire
+  const enTarjeta = () => { const r = apoyo.el.getBoundingClientRect(); return { x: r.left + r.width * apoyo.fx, y: r.top + 1 }; };
+  const sirve = el => { const r = el.getBoundingClientRect(); return el.isConnected && r.width > 110 && r.top > 170 * k && r.top < H - 90 && r.left < W - 60 && r.right > 60; };
+  const percha = () => { const q = apoyo ? enTarjeta() : enRama(RAMA.px, RAMA.py), a = marco(p.guinada, POSADO, 0)([-7, 20.6, 0]); return { x: q.x - a[0] * k, y: q.y - a[1] * k }; }; // las patas no se mueven de la rama aunque gire
   const LIBANDO = -34 * G;
   const enFlor = i => () => { // centro del cuerpo para que el pico entre en la flor, volando a su izquierda
     const f = RAMA.flores[i], q = enRama(f.x, f.y), a = f.pico, cx = 20 * cos(LIBANDO) + sin(LIBANDO), cy = 20 * sin(LIBANDO) - cos(LIBANDO);
@@ -282,12 +262,35 @@ export function mountColibri() {
   };
   const ir = (meta, espera, extra = {}) => ({ meta, espera, ...extra });
   const volver = () => tramos.push(ir(() => { const q = percha(); return { x: q.x - 8, y: q.y - 50 * k }; }, .2, { mira: 2.3 }), ir(percha, 0, { posa: true, mira: 2.3 }));
-  function despegar() {
+  const alzar = () => { estado = 'vuela'; gesto = null; tramos = []; tramo = null; if (!apoyo) vVaiven += .5; };
+  function visitar(el) { // vuela hasta una tarjeta, la mira y se posa en el borde
+    const r = el.getBoundingClientRect(), fx = lim(entre(.25, .75), 50 / r.width, 1 - 50 / r.width);
+    alzar(); apoyo = { el, fx };
+    tramos.push(ir({ x: x - entre(20, 60) * k, y: y - entre(60, 110) * k }, .2), ir(() => { const q = enTarjeta(); return { x: q.x - 70 * k, y: q.y + 26 * k }; }, entre(.6, 1), { mira: DER })); volver();
+  }
+  function huir() { // sale disparado en dirección contraria al ratón
+    const a = atan2(y - prox.y, x - prox.x) + entre(-.5, .5), d = entre(210, 330) * k; let hx = x + cos(a) * d, hy = y + sin(a) * d;
+    if (hx < 70 || hx > W - 70) hx = prox.x + (prox.x > W / 2 ? -1 : 1) * d; if (hy < 110 || hy > H - 70) hy = prox.y + (prox.y > H / 2 ? -1 : 1) * d * .8;
+    callar(); alzar(); apoyo = null; huyo = T; sustos++;
+    tramos.push(ir({ x: lim(hx, 70, W - 70), y: lim(hy, 110, H - 70) }, .75, { rapido: true })); volver();
+  }
+  function marcharse() { // se va de la web un rato y vuelve solo
+    alzar(); apoyo = null; const lado = random() < .5 ? -1 : 1;
+    tramos.push(ir({ x: x - 50 * k, y: y - 110 * k }, .4), ir({ x: entre(W * .4, W * .7), y: entre(H * .25, H * .45) }, .6, { mira: FRENTE }), ir({ x: lado < 0 ? -190 : W + 190, y: entre(60, H * .4) }, 0, { fuera: true }));
+  }
+  function volverDeFuera() {
+    estado = 'vuela'; tramo = null; x = random() < .5 ? -170 : W + 170; y = entre(80, H * .4); vx = vy = 0; p.vuelo = p.altura = 1; tramos = [ir({ x: entre(W * .35, W * .75), y: entre(H * .2, H * .5) }, .6, { mira: FRENTE })]; volver();
+  }
+  function despegar(plan) {
     if (estado !== 'posado') return;
-    estado = 'vuela'; gesto = null; tramos = []; tramo = null; vVaiven += .5;
+    if (plan === undefined) plan = apoyo ? 'casa' : T > 45 && random() < .17 ? 'fuera' : random() < .5 ? 'tarjeta' : 'paseo';
+    if (plan === 'fuera') return marcharse();
+    if (plan === 'tarjeta') { const t = [...document.querySelectorAll('#main .group, #main .card:not(.sk-card), #main .ccard, #main .gallery .main')].filter(sirve); if (t.length) return visitar(t[random() * t.length | 0]); }
+    alzar(); const deTarjeta = apoyo; apoyo = null;
     const izq = W < 700 ? .14 : .42, alto = () => entre(H * .2, H * .62), lejos = () => entre(W * izq, W - 100 * k);
     let px = x - entre(30, 90) * k;
     tramos.push(ir({ x: px, y: y - entre(80, 130) * k }, entre(.25, .5)));
+    if (deTarjeta && random() < .5) return volver();
     if (random() < .45) tramos.push(ir({ x: px + entre(-14, 14), y: max(H * .14, y - entre(200, 330) * k) }, entre(.3, .7), { mira: random() < .5 ? FRENTE : undefined })); // subida en vertical
     for (let i = 0, n = 1 + (random() * 3 | 0); i < n; i++) tramos.push(ir({ x: px = lejos(), y: alto() }, entre(.3, 1.1), { mira: random() < .35 ? FRENTE : undefined }));
     if (random() < .4) tramos.push(ir({ x: lejos(), y: entre(H * .35, H * .6) }, entre(.9, 1.5), { mira: FRENTE, cerca: 1.28 })); // se acerca a mirarte
@@ -299,6 +302,19 @@ export function mountColibri() {
     volver();
   }
   const atras = i => ir(() => { const q = enFlor(i)(); return { x: q.x - 62 * k, y: q.y - 12 }; }, .22, { mira: .02, recula: true }); // sale de la flor marcha atrás
+  // ---------- Conversación ----------
+  function decir(html, dura) { globo.innerHTML = html; globo.hidden = false; cierra = T + dura; situar(); }
+  function callar() { globo.hidden = true; }
+  function contar() {
+    const [t, href, enlace] = DATOS[dato = (dato + 1) % DATOS.length];
+    decir(`<p>${t}</p><p class="colibri-acciones"><a href="${href}">${enlace}</a><button type="button" data-otro>Otro dato</button></p><button type="button" class="colibri-cerrar" aria-label="Cerrar">×</button>`, 16);
+    if (!quieto) { gesto = { tipo: 'pia', t: 0, d: .8 }; guinada = FRENTE + (guinada < FRENTE ? -.35 : .35); }
+  }
+  function situar() { const w = globo.offsetWidth, h = globo.offsetHeight, arriba = y - 62 * k - h; globo.style.transform = `translate3d(${lim(x - w * .72, 12, W - w - 12).toFixed(1)}px,${(arriba > 84 ? arriba : min(H - h - 12, y + 70 * k)).toFixed(1)}px,0)`; }
+  globo.addEventListener('click', e => { if (e.target.closest('[data-otro]')) contar(); else if (e.target.closest('a, .colibri-cerrar')) { callar(); if (!e.target.closest('a')) toque.focus({ preventScroll: true }); } });
+  toque.addEventListener('click', e => { if (e.detail && !manso) { prox = { x: e.clientX, y: e.clientY }; huir(); } else globo.hidden || !globo.querySelector('a') ? contar() : callar(); });
+  addEventListener('hashchange', () => { callar(); if (!quieto) setTimeout(() => { // a veces acompaña al abrir una ficha
+    if (visible && estado === 'posado' && /^#\/(especie|nombre|taxon)/.test(location.hash) && random() < .65) { const f = document.querySelector('#main .gallery .main') || document.querySelector('#main .card:not(.sk-card)'); if (f && sirve(f)) visitar(f); } }, 2200); });
   const punto = m => typeof m === 'function' ? m() : m;
 
   function vivir(dt) {
@@ -310,19 +326,23 @@ export function mountColibri() {
     p.respira = sin(T * 7.5); p.brillo = sin(T * .8);
     const sigue = (campo, meta, vel) => { p[campo] += (meta - p[campo]) * (1 - exp(-vel * dt)); };
     const gira = w => { vGiro += (w * w * (guinada - p.guinada) - 1.5 * w * vGiro) * dt; p.guinada += vGiro * dt; }; // gira con un pequeño rebote
-    const dRaton = hypot(prox.x - x, prox.y - y);
+    const dRaton = hypot(prox.x - x, prox.y - y), hablando = !globo.hidden;
+    if (hablando && T > cierra && !globo.matches(':hover, :focus-within')) callar();
+    if (estado === 'fuera') { if ((regreso -= dt) < 0) volverDeFuera(); return; }
+    if (!manso && dRaton < 66 * k && T - movido < .35 && T - huyo > .55 && !caja.classList.contains('se-va')) huir(); // al principio no se deja tocar
 
     if (estado === 'posado') {
       // cabeza: movimientos rápidos y secos, como los pájaros de verdad
-      if ((mira.t -= dt) < 0) { mira = { a: entre(-.4, .3), c: entre(-1.05, 1.05), l: random() < .3 ? entre(-.4, .4) : 0, t: entre(.25, 1.7) }; if (random() < .12) guinada = [.75, 1.25, 1.9, 2.3, 2.6][random() * 5 | 0]; }
+      if ((mira.t -= dt) < 0) { mira = { a: entre(-.4, .3), c: entre(-1.05, 1.05), l: random() < .3 ? entre(-.4, .4) : 0, t: entre(.25, 1.7) }; if (apoyo && random() < .55) mira = { a: entre(.35, .8), c: entre(-.5, .5), l: 0, t: entre(.5, 1.4) }; if (random() < .12 && !hablando) guinada = [.75, 1.25, 1.9, 2.3, 2.6][random() * 5 | 0]; }
       let a = mira.a, c = mira.c, l = mira.l, vel = 22;
       if (dRaton < 330 && !gesto) { // curiosidad: sigue al ratón con la mirada
         const dx = prox.x - x, dy = prox.y - (y - 22 * k), z = 120;
         c = lim(atan2(z, dx) - p.guinada, -1.5, 1.5); a = lim(atan2(dy, hypot(dx, z)), -.9, .8); l = 0;
-        if (abs(atan2(z, dx) - guinada) > 1.3) guinada = lim(atan2(z, dx), .75, 2.5);
+        if (!hablando && abs(atan2(z, dx) - guinada) > 1.3) guinada = lim(atan2(z, dx), .75, 2.5);
       }
+      if (hablando && !gesto) { a = -.05 + sin(T * 2.1) * .08; c = FRENTE - p.guinada + sin(T * 1.3) * .2; l = sin(T * 1.1) * .22; }
       if (!gesto && (proxGesto -= dt) < 0) {
-        const tipo = ['ahueca', 'acicala', 'estira', 'pia', 'cola', 'aletea'][random() * 6 | 0];
+        const tipo = (hablando ? ['pia', 'cola', 'ahueca'] : ['ahueca', 'acicala', 'estira', 'pia', 'cola', 'aletea'])[random() * (hablando ? 3 : 6) | 0];
         gesto = { tipo, t: 0, d: { ahueca: 1, acicala: 2.1, estira: 1.5, pia: .8, cola: .7, aletea: .55 }[tipo] };
       }
       let hueco = 0, estira = 0, pico = 0, cola = 0, abanico = .045, vuelo = 0, giro = POSADO, lengua = 0;
@@ -339,13 +359,15 @@ export function mountColibri() {
       sigue('cabeza', a, vel); sigue('cuello', c, vel); sigue('ladeo', l, 16); sigue('hueco', hueco, 14); sigue('estira', estira, 12); sigue('pico', pico, 30); sigue('lengua', lengua, 25);
       sigue('cola', cola, 18); sigue('abanico', abanico, 12); sigue('vuelo', vuelo, 24); sigue('giro', giro, 14); sigue('alabeo', 0, 14); sigue('empuje', 0, 10); sigue('cerca', 1, 8); sigue('altura', 0, 8); gira(15);
       ({ x, y } = percha());
-      sale -= dt; susto = dRaton < 42 * k ? susto + dt : 0;
-      if (sale < 0 || susto > .12) despegar();
+      if (apoyo && !sirve(apoyo.el)) sale = min(sale, 0); // la tarjeta se ha ido de la pantalla
+      if (!hablando) sale -= dt; else if (apoyo && !sirve(apoyo.el)) callar();
+      if (sustos >= 3 && !manso) { manso = true; if (!avisado) { avisado = true; decir('<p>Vale, me fío de ti. Púlsame y te cuento algo.</p>', 7); } }
+      if (sale < 0) despegar(manso && random() < .1 ? 'tarjeta' : undefined);
     } else {
       if (!tramo) {
         tramo = tramos.shift();
         const m = punto(tramo.meta), d = hypot(m.x - x, m.y - y);
-        Object.assign(tramo, { t: 0, x0: x, y0: y, dur: tramo.posa ? .6 : tramo.recula ? .34 : lim(.2 + d / 950, .28, .95), cx: tramo.recula ? 0 : entre(-.14, .14) * d, cy: -entre(.02, .2) * d * (tramo.posa || tramo.recula ? 0 : 1) });
+        Object.assign(tramo, { t: 0, x0: x, y0: y, dur: tramo.posa ? .6 : tramo.rapido ? .3 : tramo.recula ? .34 : lim(.2 + d / 950, .28, .95), cx: tramo.recula ? 0 : entre(-.14, .14) * d, cy: -entre(.02, .2) * d * (tramo.posa || tramo.recula ? 0 : 1) });
       }
       tramo.t += dt;
       const liba = tramo.liba !== undefined && tramo.t >= tramo.dur;
@@ -370,8 +392,9 @@ export function mountColibri() {
       sigue('abanico', .06 + .15 * freno + (u >= 1 ? .04 + .03 * sin(T * 3) : 0), 16); sigue('cola', .1 * sin(T * 4) + lim(-vy / 1600, -.3, .3) + (u >= 1 ? .22 : 0), 10);
       if (liba) vVaiven += sin(T * 9) * .25 * dt;
       if (tramo.t > tramo.dur + tramo.espera) {
-        if (tramo.posa) { estado = 'posado'; vVaiven -= .55; sale = entre(9, 20); proxGesto = .5; vx = vy = 0; mira.t = 0; }
+        if (tramo.posa) { estado = 'posado'; if (!apoyo) vVaiven -= .55; sale = apoyo ? entre(6, 11) : entre(9, 20); proxGesto = .5; vx = vy = 0; mira.t = 0; }
         if (tramo.fin) { parar(); return; }
+        if (tramo.fuera) { estado = 'fuera'; regreso = entre(15, 35); x = -500; tramo = null; return; }
         tramo = null;
       }
     }
@@ -380,7 +403,8 @@ export function mountColibri() {
 
   function pintar() {
     lienzo.style.transform = `translate3d(${(x - LADO / 2).toFixed(1)}px,${(y - LADO / 2).toFixed(1)}px,0)`;
-    rama.style.transform = `rotate(${vaiven.toFixed(4)}rad)`;
+    rama.nodo.style.transform = `rotate(${vaiven.toFixed(4)}rad)`; rama.mecer(T, lim(vVaiven * .22, -.3, .3));
+    toque.style.transform = `translate3d(${(x - 38 * k).toFixed(1)}px,${(y - 48 * k).toFixed(1)}px,0) scale(${k})`; toque.style.pointerEvents = estado === 'posado' ? 'auto' : 'none'; if (!globo.hidden) situar();
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, lienzo.width, lienzo.height);
     const e = dpr * k * p.cerca; g.setTransform(e, 0, 0, e, lienzo.width / 2, lienzo.height / 2); g.imageSmoothingQuality = 'high';
     dibujar(g, L, p);
@@ -391,22 +415,25 @@ export function mountColibri() {
   }
 
   const cuadro = ahora => { bucle = requestAnimationFrame(cuadro); const dt = min(.05, max(0, ahora - antes) / 1000); antes = ahora; T += dt; vivir(dt); if (visible) pintar(); };
-  const parar = () => { cancelAnimationFrame(bucle); bucle = 0; visible = false; caja.hidden = true; };
-  function arrancar(entrando) {
-    if (!L) { // se dibuja la primera vez que hace falta
-      L = crearAve(); rama = crearRama(); lienzo = document.createElement('canvas'); sombra = document.createElement('canvas');
-      lienzo.className = 'colibri-ave'; sombra.className = 'colibri-sombra'; caja.append(rama, sombra, lienzo); g = lienzo.getContext('2d'); gs = sombra.getContext('2d');
-      medir(); addEventListener('resize', () => { medir(); if (visible && (quieto || estado === 'posado')) { ({ x, y } = percha()); pintar(); } });
-      addEventListener('pointermove', e => { prox = { x: e.clientX, y: e.clientY }; }, { passive: true });
-    }
-    caja.hidden = false; visible = true; void caja.offsetWidth; caja.classList.remove('se-va');
-    p.guinada = guinada = 2.3; vGiro = 0; vx = vy = 0; gesto = null; tramo = null; tramos = []; estado = 'posado'; ({ x, y } = percha());
+  const parar = () => { cancelAnimationFrame(bucle); bucle = 0; visible = false; caja.hidden = toque.hidden = true; callar(); };
+  async function preparar() { // se dibuja la primera vez que hace falta
+    L = crearAve(document.documentElement.clientWidth >= 700); rama = await crearRama(); lienzo = document.createElement('canvas'); sombra = document.createElement('canvas');
+    lienzo.className = 'colibri-ave'; sombra.className = 'colibri-sombra'; caja.append(rama.nodo, sombra, lienzo); g = lienzo.getContext('2d'); gs = sombra.getContext('2d');
+    medir(); addEventListener('resize', () => { medir(); if (visible && (quieto || estado === 'posado')) { ({ x, y } = percha()); pintar(); } });
+    const raton = e => { if (hypot(e.clientX - prox.x, e.clientY - prox.y) > 1.5) movido = T; prox = { x: e.clientX, y: e.clientY }; };
+    addEventListener('pointermove', raton, { passive: true });
+  }
+  async function arrancar(entrando) {
+    visible = true; caja.hidden = true; await (listo ||= preparar()); if (!visible) return;
+    caja.hidden = toque.hidden = false; void caja.offsetWidth; caja.classList.remove('se-va');
+    p.guinada = guinada = 2.3; vGiro = 0; vx = vy = 0; gesto = null; tramo = null; tramos = []; apoyo = null; estado = 'posado'; ({ x, y } = percha());
     if (quieto) { p.cabeza = -.05; p.cuello = -.3; pintar(); return; }
     if (entrando) { estado = 'vuela'; x = W * .6; y = -120; p.vuelo = p.altura = 1; volver(); }
     if (!bucle) { antes = performance.now(); bucle = requestAnimationFrame(cuadro); }
   }
   function irse() {
-    if (quieto || !bucle) { parar(); return; }
+    callar(); toque.hidden = true; if (quieto || !bucle || estado === 'fuera') { parar(); return; }
+    apoyo = null;
     caja.classList.add('se-va'); estado = 'vuela'; gesto = null; tramo = null; vVaiven += .5;
     tramos = [ir({ x: x - 40, y: y - 90 }, .1), ir({ x: x - W * .25, y: -170 }, 0, { fin: true })];
   }
@@ -414,7 +441,7 @@ export function mountColibri() {
   boton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="aspa" d="M6 6l12 12M18 6L6 18"/><path class="ave" d="M2 8l8 1.6C10.600 7.500 12.800 6.700 14.500 7.800L20 3.500C20.800 8 18.800 11.500 16 13c-1.500 3.500-4 5.500-7.500 8 .3-3.500.8-6 1.700-8.600"/></svg>';
   boton.addEventListener('click', () => { const oculta = visible && !caja.classList.contains('se-va'); recordar(oculta ? 'no' : 'si'); if (oculta) { irse(); visible = false; rotular(); visible = !!bucle; } else { arrancar(true); rotular(); } });
   if (recordado() !== 'no') arrancar(false);
-  else caja.hidden = true;
+  else caja.hidden = toque.hidden = true;
   rotular();
-  caja.__colibri = { despegar, p, get estado() { return estado + (tramo?.liba !== undefined ? ' liba' : tramo?.posa ? ' posa' : tramo?.recula ? ' recula' : tramo?.mira === FRENTE ? ' frente' : ''); } };
+  caja.__colibri = { despegar, contar, huir, p, get sustos() { return sustos; }, get manso() { return manso; }, get apoyo() { return apoyo?.el.className; }, get pos() { return { x, y }; }, get estado() { return estado + (tramo?.liba !== undefined ? ' liba' : tramo?.posa ? ' posa' : tramo?.recula ? ' recula' : tramo?.rapido ? ' huye' : tramo?.mira === FRENTE ? ' frente' : ''); } };
 }

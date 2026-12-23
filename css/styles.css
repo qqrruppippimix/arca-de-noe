@@ -389,7 +389,8 @@ body.drawer-open { overflow: hidden; }
 /* Colibrí anclado abajo a la derecha (js/colibri.js) */
 .colibri { position: fixed; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; }
 .colibri[hidden] { display: none; }
-.colibri-rama { position: absolute; right: 0; bottom: 0; transform-origin: 100% 68.4%; transition: opacity .5s; }
+.colibri-rama { position: absolute; right: 0; bottom: 0; transform-origin: 100% 75%; transition: opacity .5s; }
+.colibri-rama canvas { position: absolute; will-change: transform; }
 .colibri.se-va .colibri-rama { opacity: 0; }
 .colibri-ave, .colibri-sombra { position: absolute; left: 0; top: 0; will-change: transform; }
 .colibri-sombra { filter: blur(5px); }
@@ -398,5 +399,12 @@ body.drawer-open { overflow: hidden; }
 .colibri-boton svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .colibri-boton .ave, .colibri-boton.oculto .aspa { display: none; }
 .colibri-boton.oculto .ave { display: inline; }
+.colibri-toque { position: fixed; left: 0; top: 0; z-index: 16; width: 76px; height: 96px; padding: 0; border: 0; border-radius: 38px; background: none; cursor: pointer; transform-origin: 0 0; }
+.colibri-toque[hidden], .colibri-globo[hidden] { display: none; }
+.colibri-globo { position: fixed; left: 0; top: 0; z-index: 17; width: max-content; max-width: min(290px, calc(100vw - 24px)); padding: 14px 38px 14px 16px; border-radius: 16px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 34px rgb(4 22 26 / .32); font-size: 16px; line-height: 1.4; }
+.colibri-globo p { margin: 0; }
+.colibri-globo .colibri-acciones { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+.colibri-globo a, .colibri-globo [data-otro] { padding: 4px 0; font: inherit; font-weight: 600; color: inherit; background: none; border: 0; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+.colibri-cerrar { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--soft); font-size: 22px; line-height: 1; cursor: pointer; }
 @media (pointer: coarse) { .colibri-boton { width: 44px; height: 44px; } }
-@media print { .colibri, .colibri-boton { display: none; } }
+@media print { .colibri, .colibri-boton, .colibri-toque, .colibri-globo { display: none; } }
