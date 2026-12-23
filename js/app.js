@@ -14,7 +14,7 @@ const SEC_ICONS = {
     <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
 import { mountPlanet } from './planeta.js?v=20261222l';
-import { mountColibri } from './colibri.js?v=20261223f';
+import { mountColibri } from './colibri.js?v=20261223g';
 import { mountOrbit } from './orbita.js?v=20261222m';
 import * as api from './api.js?v=20261222j';
 import { cacheClear } from './cache.js?v=20261222j';
