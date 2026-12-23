@@ -126,9 +126,9 @@ img { display: block; max-width: 100%; }
 .hero .motto { margin: 0 0 clamp(8px, 1.8svh, 18px); line-height: 1.25; }
 .hero .hero-cta { margin-top: clamp(14px, 2.6svh, 26px); }
 /* Planeta Tierra que gira debajo del título (js/planeta.js) */
-.planeta { display: block; width: 1.8em; height: 1.8em; margin: .1em auto -.05em; }
+.planeta { display: block; width: 2.4em; height: 2.4em; margin: .1em auto -.05em; }
 /* Animales en órbita (js/orbita.js). --bicho = tamaño de cada silueta */
-.planeta-escena { --bicho: .46em; display: block; position: relative; isolation: isolate; width: 1.8em; height: 1.8em; margin: .22em auto .1em; }
+.planeta-escena { --bicho: .54em; display: block; position: relative; isolation: isolate; width: 2.4em; height: 2.4em; margin: .26em auto .14em; }
 .planeta-escena { transition: scale .45s cubic-bezier(.2, .8, .3, 1.2); }
 .planeta-escena:has(.planeta:hover), .planeta-escena:has(.agarrado) { scale: 1.14; }
 .planeta-escena .planeta { position: absolute; z-index: 1; inset: -6.25%; width: 112.5%; height: 112.5%; margin: 0; border-radius: 50%; cursor: grab; touch-action: pan-y; opacity: 0; transition: filter .45s; }
