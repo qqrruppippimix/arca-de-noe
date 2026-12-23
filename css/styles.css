@@ -403,6 +403,10 @@ body.drawer-open { overflow: hidden; }
 .colibri-toque[hidden], .colibri-globo[hidden] { display: none; }
 .colibri-globo { position: fixed; left: 0; top: 0; z-index: 17; width: max-content; max-width: min(290px, calc(100vw - 24px)); padding: 14px 38px 14px 16px; border-radius: 16px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 12px 34px rgb(4 22 26 / .32); font-size: 16px; line-height: 1.4; }
 .colibri-globo p { margin: 0; }
+.colibri-globo .colibri-titulo { margin-bottom: 4px; font-size: 17px; }
+.colibri-globo .colibri-titulo i { color: var(--soft); font-size: 15px; }
+.colibri-globo .colibri-fuente { margin-top: 6px; color: var(--soft); font-size: 13px; }
+.colibri-globo .colibri-fuente a { padding: 0; font-weight: 400; text-decoration-thickness: 1px; }
 .colibri-globo .colibri-acciones { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
 .colibri-globo a, .colibri-globo [data-otro] { padding: 4px 0; font: inherit; font-weight: 600; color: inherit; background: none; border: 0; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
 .colibri-cerrar { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--soft); font-size: 22px; line-height: 1; cursor: pointer; }
