@@ -224,7 +224,7 @@ const TROQ = '#/taxon/5562', DATOS = [
 ];
 const recordar = v => { try { localStorage.setItem(CLAVE, v); } catch { /* sin almacenamiento: vale para esta visita */ } };
 
-export function mountColibri() {
+export function mountColibri(diseno) {
   if (document.querySelector('.colibri')) return;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const caja = document.createElement('div'); caja.className = 'colibri'; caja.setAttribute('aria-hidden', 'true');
@@ -417,7 +417,7 @@ export function mountColibri() {
   const cuadro = ahora => { bucle = requestAnimationFrame(cuadro); const dt = min(.05, max(0, ahora - antes) / 1000); antes = ahora; T += dt; vivir(dt); if (visible) pintar(); };
   const parar = () => { cancelAnimationFrame(bucle); bucle = 0; visible = false; caja.hidden = toque.hidden = true; callar(); };
   async function preparar() { // se dibuja la primera vez que hace falta
-    L = crearAve(document.documentElement.clientWidth >= 700); rama = await crearRama(); lienzo = document.createElement('canvas'); sombra = document.createElement('canvas');
+    L = crearAve(document.documentElement.clientWidth >= 700); rama = await crearRama(diseno); lienzo = document.createElement('canvas'); sombra = document.createElement('canvas');
     lienzo.className = 'colibri-ave'; sombra.className = 'colibri-sombra'; caja.append(rama.nodo, sombra, lienzo); g = lienzo.getContext('2d'); gs = sombra.getContext('2d');
     medir(); addEventListener('resize', () => { medir(); if (visible && (quieto || estado === 'posado')) { ({ x, y } = percha()); pintar(); } });
     const raton = e => { if (hypot(e.clientX - prox.x, e.clientY - prox.y) > 1.5) movido = T; prox = { x: e.clientX, y: e.clientY }; };
@@ -443,5 +443,5 @@ export function mountColibri() {
   if (recordado() !== 'no') arrancar(false);
   else caja.hidden = toque.hidden = true;
   rotular();
-  caja.__colibri = { despegar, contar, huir, p, get sustos() { return sustos; }, get manso() { return manso; }, get apoyo() { return apoyo?.el.className; }, get pos() { return { x, y }; }, get estado() { return estado + (tramo?.liba !== undefined ? ' liba' : tramo?.posa ? ' posa' : tramo?.recula ? ' recula' : tramo?.rapido ? ' huye' : tramo?.mira === FRENTE ? ' frente' : ''); } };
+  caja.__colibri = { async cambiarRama(d) { const n = await crearRama(d); rama.nodo.replaceWith(n.nodo); rama = n; medir(); }, despegar, contar, huir, p, get sustos() { return sustos; }, get manso() { return manso; }, get apoyo() { return apoyo?.el.className; }, get pos() { return { x, y }; }, get estado() { return estado + (tramo?.liba !== undefined ? ' liba' : tramo?.posa ? ' posa' : tramo?.recula ? ' recula' : tramo?.rapido ? ' huye' : tramo?.mira === FRENTE ? ' frente' : ''); } };
 }

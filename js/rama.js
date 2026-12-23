@@ -60,8 +60,24 @@ const corteza = largo => (u, v) => {
 };
 const verdoso = (u, v) => ({ c: mx([128, 142, 70], [104, 92, 60], .5 + .5 * sin(u * 9 + v * 6) * ruido(u * 9, v * 5)), h: 0, brillo: .12, dureza: 18 });
 
+// ---------- Colores: petróleo, turquesa, verde y coral de la web ----------
+const HOJAS = {
+  verde: { o: [34, 84, 32], c: [82, 138, 48], f: [22, 60, 28], n: [158, 186, 98], e: [190, 206, 128], t: [150, 176, 62], r: [138, 168, 110] },
+  petroleo: { o: [12, 66, 72], c: [30, 116, 112], f: [8, 44, 52], n: [118, 184, 170], e: [170, 214, 196], t: [96, 170, 130], r: [112, 166, 158] },
+  esmeralda: { o: [16, 86, 66], c: [58, 150, 98], f: [10, 56, 48], n: [146, 206, 150], e: [196, 224, 170], t: [150, 200, 96], r: [140, 190, 150] },
+  menta: { o: [66, 146, 122], c: [142, 206, 164], f: [40, 108, 98], n: [206, 236, 206], e: [230, 244, 220], t: [214, 222, 130], r: [190, 226, 200] },
+  coral: { o: [168, 52, 40], c: [240, 112, 82], f: [116, 30, 34], n: [255, 184, 150], e: [255, 208, 176], t: [250, 160, 96], r: [246, 160, 134] },
+};
+const FLORES = { // a: base del tubo, b: tubo, p: pétalo, q: borde, n: nervios, g: garganta por dentro
+  trompeta: { a: [250, 168, 66], b: [238, 84, 34], p: [236, 48, 30], q: [255, 132, 84], n: [176, 22, 26], g: [255, 204, 92], d: [240, 70, 34], i: [226, 40, 30] },
+  coral: { a: [255, 190, 130], b: [255, 128, 92], p: [255, 107, 74], q: [255, 178, 150], n: [206, 58, 48], g: [255, 222, 140], d: [255, 140, 100], i: [255, 112, 82] },
+  blanca: { a: [214, 222, 150], b: [250, 246, 230], p: [255, 252, 246], q: [255, 250, 244], n: [246, 214, 200], g: [255, 107, 74], d: [255, 176, 146], i: [255, 250, 244] },
+  turquesa: { a: [180, 220, 190], b: [70, 180, 180], p: [36, 156, 170], q: [150, 222, 214], n: [12, 88, 106], g: [255, 226, 150], d: [130, 210, 200], i: [54, 172, 182] },
+};
+
 // hoja: nace en (x, y) hacia el ángulo a; dobla = caída de la punta, giro = cuánto se ladea hacia la luz
-function hoja({ x, y, a, l, ancho = .27, dobla = .2, giro = .3, tinte = 0, semilla = 1, tallo = 7 }) {
+function hoja({ x, y, a, l, ancho = .27, dobla = .2, giro = .3, tinte = 0, semilla = 1, tallo = 7, color = 'verde' }) {
+  const K = HOJAS[color];
   const ca = cos(a), sa = sin(a), px = x + ca * tallo, py = y + sa * tallo, cg = cos(giro), sg = sin(giro);
   const medio = u => l * ancho * 1.62 * (max(0, u) ** .62) * (max(0, 1 - u) ** .86) * (1 + .1 * sin(u * 5));
   const f = (u, v) => {
@@ -71,15 +87,16 @@ function hoja({ x, y, a, l, ancho = .27, dobla = .2, giro = .3, tinte = 0, semil
   };
   const tono = (u, v) => {
     const s = v * 2 - 1, m = abs(s), q = u * 9.5 - m * 2.3 * (1 - u * .35), i = q - floor(q), nervio = suave(.09, .0, min(i, 1 - i)) * suave(1.02, .75, m) * suave(0, .08, u), eje = suave(.075, .015, m * (1.1 - u * .4)), fina = fbm(u * 60 + semilla * 9, s * 26), mancha = fbm(u * 5 + semilla * 13, s * 3 + semilla);
-    let c = mx([34, 84, 32], [82, 138, 48], mancha * 1.3 - .2 + (s < 0 ? .08 : 0)); c = mx(c, [150, 176, 62], tinte * (.35 + mancha * .6)); c = mx(c, [22, 60, 28], (.5 - fina) * .8);
-    c = mx(c, [158, 186, 98], nervio * .5); c = mx(c, [190, 206, 128], eje * .85); c = mx(c, [128, 92, 44], suave(.93, 1, m) * .5 + suave(.95, 1, u) * .8 + suave(.77, .84, ruido(u * 9 + semilla * 31, s * 4)) * .55 * tinte);
-    return { c, rev: mx(c, [138, 168, 110], .5), h: sin(i * PI) * .8 * (1 - eje) - nervio * .3 + eje * .5 + fina * .12, brillo: .3, dureza: 22, luz: .5, ru: .018, rv: .03 };
+    let c = mx(K.o, K.c, mancha * 1.3 - .2 + (s < 0 ? .08 : 0)); c = mx(c, K.t, tinte * (.35 + mancha * .6)); c = mx(c, K.f, (.5 - fina) * .8);
+    c = mx(c, K.n, nervio * .5); c = mx(c, K.e, eje * .85); c = mx(c, [128, 92, 44], suave(.93, 1, m) * .5 + suave(.95, 1, u) * .8 + suave(.77, .84, ruido(u * 9 + semilla * 31, s * 4)) * .55 * tinte);
+    return { c, rev: mx(c, K.r, .5), h: sin(i * PI) * .8 * (1 - eje) - nervio * .3 + eje * .5 + fina * .12, brillo: .3, dureza: 22, luz: .5, ru: .018, rv: .03 };
   };
   return { eje: [x, y], piezas: [{ f, nu: 64, nv: 22, tono, relieve: 1.15 }, tubo([[x, y, 0, .95], [mz(x, px, .5), mz(y, py, .5) - .6, .6, .7], [px + ca * 1.5, py + sa * 1.5, .3, .6]], verdoso, { nu: 10, nv: 8 })] };
 }
 
 // flor de trompeta: base en (x, y), eje en el ángulo a y algo vuelta hacia quien mira (cara)
-function flor({ x, y, a, l, cara = .5, abre = 1, tallo, semilla = 1 }) {
+function flor({ x, y, a, l, cara = .5, abre = 1, tallo, semilla = 1, color = 'trompeta' }) {
+  const K = FLORES[color];
   const e = [cos(a) * cos(cara), sin(a) * cos(cara), sin(cara)], n = uni(cruz(e, [0, 0, 1])), w = cruz(n, e);
   const en = (s, r, k) => [0, 1, 2].map(i => [x, y, 0][i] + e[i] * s + (n[i] * cos(k) + w[i] * sin(k)) * r);
   const f = (u, v) => {
@@ -89,8 +106,8 @@ function flor({ x, y, a, l, cara = .5, abre = 1, tallo, semilla = 1 }) {
   };
   const tono = (u, v) => {
     const k = v * TAU, t = lim((u - .62) / .38), lob = abs(cos(2.5 * k + semilla)), raya = fbm(k * 9 + semilla, u * 2.5), nerv = suave(.5, .95, abs(cos(k * 12.5))) * (1 - lob * .3), g = fbm(u * 30, k * 14);
-    let c = mx([250, 168, 66], [238, 84, 34], suave(.02, .6, u) + (raya - .5) * .5); c = mx(c, [236, 48, 30], t * .75 + (raya - .5) * .4); c = mx(c, [255, 132, 84], suave(.9, 1, u) * .55); c = mx(c, [176, 22, 26], nerv * (.18 + t * .22)); c = c.map(q => q * (.93 + g * .14));
-    let rev = mx([255, 204, 92], [240, 70, 34], suave(.6, .82, u)); rev = mx(rev, [170, 16, 28], nerv * suave(.95, .6, u) * .6); rev = mx(rev, [226, 40, 30], t * .5 + (raya - .5) * .4); const hondo = suave(.35, .74, u); rev = rev.map(q => q * (.32 + .68 * hondo));
+    let c = mx(K.a, K.b, suave(.02, .6, u) + (raya - .5) * .5); c = mx(c, K.p, t * .75 + (raya - .5) * .4); c = mx(c, K.q, suave(.9, 1, u) * .55); c = mx(c, K.n, nerv * (.18 + t * .22)); c = c.map(q => q * (.93 + g * .14));
+    let rev = mx(K.g, K.d, suave(.6, .82, u)); rev = mx(rev, K.n, nerv * suave(.95, .6, u) * .6); rev = mx(rev, K.i, t * .5 + (raya - .5) * .4); const hondo = suave(.35, .74, u); rev = rev.map(q => q * (.32 + .68 * hondo));
     return { c, rev, h: raya * .8 + nerv * .25 + g * .1, brillo: .1, dureza: 12, luz: .75, ru: .03, rv: .02 };
   };
   const piezas = [{ f, nu: 54, nv: 100, tono, relieve: 1.1 }];
@@ -105,12 +122,44 @@ function flor({ x, y, a, l, cara = .5, abre = 1, tallo, semilla = 1 }) {
   return { eje: tallo ? tallo[0] : [x, y], piezas, boca: [x + e[0] * l * .84, y + e[1] * l * .84] };
 }
 
+// racimo de bayas redondas colgando de un tallo
+function bayas({ x, y, n = 5, color = [255, 107, 74], semilla = 1, r = 3.6, largo = 20 }) {
+  const piezas = []; let bx = x, by = y + largo;
+  for (let i = 0; i < n; i++) {
+    const k = i * 2.4 + semilla, X = x + cos(k) * (2.5 + i * .9) + 1, Y = by - largo * .45 + i * 2.6 + sin(k) * 3, Zz = 2 + sin(k * 1.7) * 3, q = r * (.82 + .3 * azar(i, semilla));
+    piezas.push(tubo([[x, y, 0, .7], [mz(x, X, .4), mz(y, Y, .55), 1, .55], [X, Y - q * .8, Zz, .45]], verdoso, { nu: 12, nv: 6 }));
+    piezas.push({ nu: 18, nv: 26, tono: (u, v) => ({ c: mx(mx(color, [255, 214, 170], suave(.35, 0, u) * .5), color.map(z => z * .55), suave(.6, 1, u) + (u > .93 ? 1 : 0)), h: 0, brillo: .75, dureza: 50, luz: .35 }), f: (u, v) => { const t = u * PI, o = v * TAU; return [X + sin(t) * cos(o) * q, Y - cos(t) * q * 1.06, Zz + sin(t) * sin(o) * q]; } });
+  }
+  return { eje: [x, y], piezas };
+}
+
 export const RAMA = { w: 260, h: 200, px: 140, py: 106.6, flores: [] }; // p = donde se posa; flores = boca y ángulo con que entra el pico
 const F1 = { x: 80, y: 118, a: 2.12, l: 37, cara: .42, semilla: .6, tallo: [[104, 108.5], [93, 109]] }, F2 = { x: 70, y: 84, a: 3.42, l: 36, cara: .5, semilla: 2.1, tallo: [[92, 105], [82, 95]] };
+const CAP = { x: 62, y: 104, a: 2.75, l: 19, cara: .1, abre: .06, semilla: 1, tallo: [[82, 98.5], [71, 101]] };
+const h = (x, y, a, l, color, semilla, extra) => ({ x, y, a, l, color, semilla, giro: sin(semilla * 2.7) * .55, dobla: .08 + .2 * azar(semilla, 3), tinte: azar(semilla, 9) * .35, ...extra });
+// follaje común a las ramas frondosas; c(i) elige el color de cada hoja
+const follaje = c => ({
+  detras: [h(232, 134, -1.0, 58, c(0), 3), h(212, 124, -1.6, 50, c(1), 12), h(196, 104, -.35, 50, c(2), 13), h(182, 82, -2.35, 42, c(3), 5), h(180, 78, -1.0, 40, c(4), 14), h(160, 112, -1.95, 34, c(5), 15, { tallo: 4 }), h(94, 106, -1.35, 30, c(6), 8, { tallo: 4 }), h(116, 109, -1.8, 26, c(7), 16, { tallo: 3 }), h(226, 130, 1.5, 52, c(8), 17), h(188, 117, 1.75, 50, c(9), 18), h(150, 111, 1.8, 40, c(10), 19)],
+  delante: [h(188, 92, -.75, 44, c(11), 1, { giro: -.35 }), h(218, 127, 2.15, 60, c(12), 2, { giro: .5 }), h(178, 79, -1.55, 27, c(13), 6, { tallo: 3 }), h(171, 115, 1.35, 42, c(14), 7, { giro: -.55 }), h(248, 142, 2.3, 48, c(15), 9), h(204, 121, .95, 46, c(16), 20), h(236, 137, -.2, 34, c(17), 21), h(128, 110.5, 1.95, 32, c(18), 22, { tallo: 5 }), h(106, 109, 1.2, 26, c(19), 23, { tallo: 4 })],
+});
+const de = (...l) => i => l[i % l.length];
+export const DISENOS = {
+  actual: { detras: [{ x: 224, y: 130, a: -1.15, l: 52, giro: -.5, dobla: .1, semilla: 3 }, { x: 180, y: 80, a: -2.25, l: 38, giro: .5, dobla: .05, semilla: 5, tinte: .3 }, { x: 94, y: 106, a: -1.35, l: 27, giro: -.5, semilla: 8, tinte: .65, tallo: 4 }],
+    delante: [{ x: 186, y: 90, a: -.62, l: 41, giro: -.35, dobla: .35, semilla: 1, tinte: .15 }, { x: 216, y: 127, a: 2.0, l: 56, giro: .5, dobla: .12, semilla: 2 }, { x: 178, y: 79, a: -1.3, l: 25, giro: .3, semilla: 6, tinte: .85, tallo: 3 }, { x: 171, y: 115, a: 1.45, l: 37, giro: -.55, dobla: .1, semilla: 7, tinte: .25 }, { x: 246, y: 142, a: 2.35, l: 40, giro: .3, dobla: .2, semilla: 9, tinte: .1 }], f1: 'trompeta', f2: 'trompeta' },
+  // 1. bosque de petróleo y esmeralda con flores coral
+  arrecife: { ...follaje(de('petroleo', 'esmeralda', 'petroleo', 'verde', 'esmeralda')), f1: 'coral', f2: 'coral', mas: [{ x: 196, y: 74, a: -1.9, l: 27, cara: .75, semilla: 3, color: 'coral', tallo: [[187, 92], [192, 82]] }, { x: 228, y: 110, a: -1.35, l: 29, cara: .7, semilla: 4.2, color: 'coral', tallo: [[222, 128], [226, 118]] }] },
+  // 2. flores blancas de garganta coral sobre hojas petróleo y menta
+  jazmin: { ...follaje(de('petroleo', 'petroleo', 'menta', 'esmeralda', 'petroleo', 'menta', 'esmeralda')), f1: 'blanca', f2: 'blanca', mas: [{ x: 197, y: 72, a: -1.8, l: 28, cara: .8, semilla: 3, color: 'blanca', tallo: [[187, 92], [192, 82]] }, { x: 230, y: 108, a: -1.3, l: 30, cara: .8, semilla: 5, color: 'blanca', tallo: [[222, 128], [227, 118]] }, { x: 201, y: 146, a: 1.9, l: 27, cara: .8, semilla: 1.4, color: 'blanca', tallo: [[196, 118], [200, 132]] }] },
+  // 3. otoño marino: hojas petróleo con brotes coral y bayas
+  otono: { ...follaje(de('petroleo', 'coral', 'petroleo', 'esmeralda', 'coral', 'petroleo', 'coral')), f1: 'trompeta', f2: 'trompeta', bayas: [{ x: 160, y: 125, n: 6, semilla: 2 }, { x: 212, y: 128, n: 7, semilla: 5, largo: 26 }, { x: 120, y: 111, n: 4, semilla: 3, largo: 15, r: 3.2 }] },
+  // 4. mezcla tropical: todos los tonos, con flores turquesa y coral
+  tropical: { ...follaje(de('esmeralda', 'petroleo', 'menta', 'verde', 'petroleo', 'coral', 'esmeralda', 'menta')), f1: 'coral', f2: 'turquesa', mas: [{ x: 197, y: 72, a: -1.8, l: 28, cara: .8, semilla: 3, color: 'turquesa', tallo: [[187, 92], [192, 82]] }, { x: 230, y: 108, a: -1.3, l: 30, cara: .8, semilla: 5, color: 'coral', tallo: [[222, 128], [227, 118]] }, { x: 201, y: 148, a: 1.9, l: 26, cara: .8, semilla: 1.4, color: 'turquesa', tallo: [[196, 118], [200, 132]] }] },
+};
 
 const respiro = () => new Promise(r => setTimeout(r)); // entre pieza y pieza, para no frenar la página
 
-export async function crearRama() {
+export async function crearRama(diseno = 'actual') {
+  const X = DISENOS[diseno];
   const vaina = (u, l0 = 6) => exp(-(((u % .23) - .115) ** 2) * 900) * .5;
   const madera = [
     tubo([[272, 158, 0, 7], [240, 138, 0, 6.2], [205, 121, 1, 5.3], [172, 113, 1, 4.5], [140, 111, 0, 4], [112, 109.5, 0, 3], [92, 105, 0, 2.2], [74, 93, 0, 1.2]], corteza(215), { nu: 240, nv: 34, relieve: 1.6, bulto: (u, v) => vaina(u) + (fbm(u * 26, v * 5) - .5) * 1.1 }),
@@ -118,9 +167,7 @@ export async function crearRama() {
     tubo([[166, 113, 0, 2.4], [160, 120, 4, 2], [157, 125, 6, 1.8]], corteza(16), { nu: 24, nv: 16, relieve: 1.4 }),
     tubo([[157, 124.6, 6, 1.7], [156.6, 125.6, 6.2, .1]], () => ({ c: [206, 178, 134], h: 0 }), { nu: 6, nv: 14 }),
   ];
-  const detras = [hoja({ x: 224, y: 130, a: -1.15, l: 52, giro: -.5, dobla: .1, semilla: 3 }), hoja({ x: 180, y: 80, a: -2.25, l: 38, giro: .5, dobla: .05, semilla: 5, tinte: .3 }), hoja({ x: 94, y: 106, a: -1.35, l: 27, giro: -.5, semilla: 8, tinte: .65, tallo: 4 })];
-  const delante = [hoja({ x: 186, y: 90, a: -.62, l: 41, giro: -.35, dobla: .35, semilla: 1, tinte: .15 }), hoja({ x: 216, y: 127, a: 2.0, l: 56, giro: .5, dobla: .12, semilla: 2 }), hoja({ x: 178, y: 79, a: -1.3, l: 25, giro: .3, semilla: 6, tinte: .85, tallo: 3 }), hoja({ x: 171, y: 115, a: 1.45, l: 37, giro: -.55, dobla: .1, semilla: 7, tinte: .25 }), hoja({ x: 246, y: 142, a: 2.35, l: 40, giro: .3, dobla: .2, semilla: 9, tinte: .1 })];
-  const f1 = flor(F1), f2 = flor(F2), capullo = flor({ x: 62, y: 104, a: 2.75, l: 19, cara: .1, abre: .06, semilla: 1, tallo: [[82, 98.5], [71, 101]] });
+  const detras = X.detras.map(hoja), delante = X.delante.map(hoja), f1 = flor({ ...F1, color: X.f1 }), f2 = flor({ ...F2, color: X.f2 }), capullo = flor({ ...CAP, color: X.f1 });
   RAMA.flores = [{ x: f1.boca[0], y: f1.boca[1], pico: -.24 }, { x: f2.boca[0], y: f2.boca[1], pico: .2 }];
 
   const nodo = document.createElement('div'); nodo.className = 'colibri-rama'; const moviles = [];
@@ -137,5 +184,6 @@ export async function crearRama() {
   for (const [h, q] of [[capullo, .7], [f2, .5], [f1, .5]]) { poner(h.piezas, h.eje, q); await respiro(); }
   poner(madera, null, 0); await respiro();
   for (const h of delante) { poner(h.piezas, h.eje, 1); await respiro(); }
+  for (const m of [...(X.mas || []).map(flor), ...(X.bayas || []).map(bayas)]) { poner(m.piezas, m.eje, .6); await respiro(); }
   return { nodo, mecer(T, sacude) { for (const m of moviles) m.l.style.transform = `rotate(${((sin(T * 1.3 + m.fase) * .028 + sin(T * 2.9 + m.fase * 2.3) * .016 + sin(T * .37 + m.fase) * .02) * m.fuerza - sacude * .5 * m.fuerza + sin(T * 17 + m.fase) * sacude * .35).toFixed(4)}rad)`; } };
 }
