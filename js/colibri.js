@@ -1,6 +1,7 @@
 // Colibrí del Arca: vive posado en una ramita anclada abajo a la derecha y de vez en cuando sale a revolotear.
 // Todo se dibuja con código (sin imágenes). No intercepta clics.
-const { PI, sin, cos, abs, min, max, random, hypot, exp, round } = Math;
+// El pájaro es un volumen: cada pluma ocupa un sitio en 3D y se proyecta en cada cuadro, así gira de verdad y la luz le cambia.
+const { PI, sin, cos, abs, min, max, random, hypot, exp, round, sqrt, atan2 } = Math;
 const TAU = PI * 2, G = PI / 180;
 const entre = (a, b) => a + random() * (b - a);
 const mezcla = (a, b, t) => a + (b - a) * t;
@@ -34,60 +35,56 @@ function pluma(g, x, y, ang, l, a, color) {
   g.beginPath(); g.moveTo(-l * .7, 0); g.lineTo(l * .55, 0); g.stroke();
   g.restore();
 }
-function emplumar(g, trazo, caja, paso, tam, color, giro) {
-  g.save(); trazo(g); g.clip();
-  g.fillStyle = '#1d5b45'; g.fillRect(caja[0], caja[1], caja[2] - caja[0], caja[3] - caja[1]);
-  let fila = 0;
-  for (let x = caja[0]; x <= caja[2]; x += paso, fila++)
-    for (let y = caja[1] - (fila % 2) * paso * .55; y <= caja[3]; y += paso * 1.1) {
-      const px = x + azEntre(-.4, .4), py = y + azEntre(-.4, .4);
-      const c = color(px, py).map(v => v * azEntre(.86, 1.16));
-      pluma(g, px, py, PI + giro(px, py) + azEntre(-.14, .14), tam * 1.25, tam * .74, c);
-    }
-  g.restore();
-}
-const VERDE = [22, 138, 92], VERDE_LUZ = [92, 190, 92], AZULADO = [16, 120, 128], CREMA = [232, 228, 212], GRIS = [150, 164, 146];
+const VERDE = [22, 138, 92], VERDE_LUZ = [92, 190, 92], AZULADO = [16, 120, 128], CREMA = [240, 236, 222], GRIS = [176, 186, 168];
 const RUBI = [226, 32, 92], FUEGO = [255, 120, 60], VIOLETA = [150, 22, 120];
 
-const trazoCuerpo = g => { g.beginPath(); g.moveTo(27, -10); g.bezierCurveTo(12, -16, -8, -15, -28, -6); g.bezierCurveTo(-37, -2, -43, 0, -45, 2.5); g.bezierCurveTo(-39, 7, -31, 9, -22, 12.5); g.bezierCurveTo(-6, 19, 15, 18, 26, 9); g.bezierCurveTo(32, 3, 32, -6, 27, -10); g.closePath(); };
-const trazoCabeza = g => { g.beginPath(); g.moveTo(45, -4.6); g.bezierCurveTo(41.5, -13, 36, -18, 28, -17.6); g.bezierCurveTo(18, -17, 10, -12, 7, -7); g.bezierCurveTo(7, 3, 11, 11, 19, 12.6); g.bezierCurveTo(30, 13, 39, 5, 45, -2.4); g.closePath(); };
 
-function volumen(g, trazo, luz, sombra) { // luz arriba, sombra abajo
-  g.save(); trazo(g); g.clip();
-  const l = g.createRadialGradient(...luz); l.addColorStop(0, 'rgba(255,255,225,.38)'); l.addColorStop(1, 'rgba(255,255,225,0)');
-  g.fillStyle = l; g.fillRect(-60, -40, 130, 80);
-  const s = g.createLinearGradient(...sombra); s.addColorStop(0, 'rgba(6,30,40,0)'); s.addColorStop(1, 'rgba(6,30,40,.42)');
-  g.fillStyle = s; g.fillRect(-60, -40, 130, 80);
-  g.restore();
+// ---------- Volumen ----------
+// Ejes del cuerpo: x hacia el pico, y hacia abajo, z hacia quien mira. Perfil (arriba, abajo) en cada x y anchura relativa.
+const curva = (pts, n = 14) => { // polilínea a partir de tramos Bézier encadenados
+  const r = [pts[0]];
+  for (let i = 1; i < pts.length; i += 3) { const [a, b, c, d] = [pts[i - 1], pts[i], pts[i + 1], pts[i + 2]];
+    for (let j = 1; j <= n; j++) { const t = j / n, u = 1 - t; r.push([0, 1].map(k => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k])); } }
+  return r;
+};
+const CUERPO = curva([[27, -10], [12, -16], [-8, -15], [-28, -6], [-37, -2], [-43, 0], [-45, 2.5], [-39, 7], [-31, 9], [-22, 12.5], [-6, 19], [15, 18], [26, 9], [32, 3], [32, -6], [27, -10]]);
+const CABEZA = curva([[45, -4.6], [41.5, -13], [36, -18], [28, -17.6], [18, -17], [10, -12], [7, -7], [7, 3], [11, 11], [19, 12.6], [30, 13], [39, 5], [45, -2.4], [45.2, -3], [45.2, -4], [45, -4.6]]);
+function plumon(perfil, ancho, x0, x1, paso, largo, color) {
+  const corte = x => { let a = 99, b = -99; for (let i = 1; i < perfil.length; i++) { const [p, q] = [perfil[i - 1], perfil[i]]; if ((p[0] - x) * (q[0] - x) <= 0 && p[0] !== q[0]) { const y = p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]); a = min(a, y); b = max(b, y); } } return [(a + b) / 2, max(.2, (b - a) / 2)]; };
+  const en = (x, f) => { const [c, h] = corte(x); return [x, c - h * cos(f), h * ancho * sin(f)]; };
+  const fuera = []; let fila = 0;
+  for (let x = x0; x <= x1; x += paso, fila++) {
+    const h = corte(x)[1], n = max(5, round(TAU * h * .95 / paso));
+    for (let i = 0; i < n; i++) {
+      const f = (i + (fila % 2) / 2) / n * TAU + azEntre(-.03, .03), q = x + azEntre(-.3, .3), e = .35;
+      const P = en(lim(q, x0, x1), f), A = en(lim(q - e, x0, x1), f), B = en(lim(q + e, x0, x1), f), D = en(lim(q, x0, x1), f + .05);
+      let t = [A[0] - B[0], A[1] - B[1], A[2] - B[2]], v = [D[0] - P[0], D[1] - P[1], D[2] - P[2]];
+      let N = cruz(t, v); if (N[1] * -cos(f) + N[2] * sin(f) + N[0] * (x > (x0 + x1) / 2 ? .2 : -.2) < 0) N = N.map(k => -k);
+      t = uni(t); N = uni(N); const w = uni(cruz(N, t)), r = azEntre(-.16, .16), T = t.map((k, j) => k * cos(r) + w[j] * sin(r)), S = w.map((k, j) => k * cos(r) - t[j] * sin(r));
+      const c = color(P[0], P[1], P[2]), m = azEntre(.88, 1.13);
+      fuera.push({ P, N, T: T.map(k => k * largo * 1.25), S: S.map(k => k * largo * .8), c: c.rgb.map(k => k * m), iris: c.iris || 0 });
+    }
+  }
+  return fuera; // de la cola al pico: las de delante solapan a las de atrás
 }
+const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const uni = a => { const l = hypot(...a) || 1; return a.map(v => v / l); };
+const OJO = [33.4, -7.9];
 
-function crearLaminas() {
-  const cuerpo = lamina(-48, -20, 84, 42, g => {
-    emplumar(g, trazoCuerpo, [-47, -18, 35, 20], 1.9, 2.5, (x, y) => {
-      const lomo = -15 + abs(x + 2) * .16, t = (y - lomo) / 27; // 0 lomo, 1 vientre
-      let c = mix(mix(AZULADO, VERDE, (x + 45) / 30), VERDE_LUZ, 1 - abs(t - .22) * 4);
-      c = mix(c, GRIS, (t - .5) * 3.4);
-      c = mix(c, CREMA, (t - .68) * 4.2);
-      if (x > 14) c = mix(c, CREMA, (x - 14) / 9 * (t > .45 ? 1 : 0));
-      return c;
-    }, (x, y) => (y - 1) * .018);
-    volumen(g, trazoCuerpo, [2, -11, 1, 2, -8, 24], [0, 2, -3, 21]);
+function crearAve() {
+  const cuerpo = plumon(CUERPO, .9, -44, 29.5, 2.9, 2.9, (x, y) => {
+    const lomo = -15 + abs(x + 2) * .16, t = (y - lomo) / 27; // 0 lomo, 1 vientre
+    let c = mix(mix(AZULADO, VERDE, (x + 45) / 30), VERDE_LUZ, 1 - abs(t - .22) * 4), verde = 1 - lim((t - .5) * 3.4, 0, 1);
+    c = mix(c, GRIS, (t - .5) * 3.4); c = mix(c, CREMA, (t - .68) * 4.2);
+    if (x > 14) c = mix(c, CREMA, (x - 14) / 9 * (t > .45 ? 1 : 0));
+    return { rgb: c, iris: verde > .4 ? 1 : 0 };
   });
-  const cabeza = lamina(4, -21, 44, 36, g => {
-    emplumar(g, trazoCabeza, [6, -19, 46, 14], 1.4, 1.7, (x, y) => {
-      const linea = -3.6 + (45 - x) * .14; // separa corona y garganta
-      if (y > linea) {
-        const t = (y - linea) / 13;
-        let c = mix(FUEGO, RUBI, t * 2.6); c = mix(c, VIOLETA, (t - .5) * 1.5);
-        return mix(c, CREMA, (14 - x) / 5 + max(0, t - .8) * 2);
-      }
-      return mix(mix(VERDE, VERDE_LUZ, 1 - abs(y + 13) / 7), AZULADO, (x - 34) / 14);
-    }, (x, y) => (y + 4) * .035);
-    volumen(g, trazoCabeza, [27, -14, .5, 27, -12, 13], [30, 2, 25, 15]);
-    // antifaz oscuro y mota blanca tras el ojo
-    const m = g.createRadialGradient(33.5, -7.6, 1, 33.5, -7.6, 6.4); m.addColorStop(0, 'rgba(8,24,24,.95)'); m.addColorStop(1, 'rgba(8,24,24,0)');
-    g.save(); trazoCabeza(g); g.clip(); g.fillStyle = m; g.beginPath(); g.ellipse(34.5, -7.4, 8, 4.6, .1, 0, TAU); g.fill(); g.restore();
-    g.fillStyle = 'rgba(255,255,248,.92)'; g.beginPath(); g.ellipse(27.4, -7.6, 1.7, 1, -.3, 0, TAU); g.fill();
+  const cabeza = plumon(CABEZA, .84, 7.6, 44.8, 2, 2, (x, y, z) => {
+    const linea = -3.6 + (45 - x) * .14, ojo = hypot((x - OJO[0]) * .72, y - OJO[1]); // la línea separa corona y garganta
+    if (hypot((x - 27) * .8, y + 7.4) < 1.7) return { rgb: [250, 250, 240] };
+    if (y > linea) { const t = (y - linea) / 13, s = lim((14 - x) / 5 + max(0, t - .8) * 2, 0, 1); return { rgb: mix(mix(mix(FUEGO, RUBI, t * 2.6), VIOLETA, (t - .5) * 1.5), CREMA, s), iris: s < .4 ? 2 : 0 }; }
+    const c = mix(mix(VERDE, VERDE_LUZ, 1 - abs(y + 13) / 7), AZULADO, (x - 34) / 14);
+    return ojo < 5.6 ? { rgb: mix([10, 26, 26], c, (ojo - 3.6) / 2) } : { rgb: c, iris: 1 };
   });
   const remera = (g, l, a, curva, oscuro) => { // pluma larga de ala o cola, hacia +x
     const d = g.createLinearGradient(0, -a, 0, a); d.addColorStop(0, rgb([138, 146, 152], oscuro)); d.addColorStop(.45, rgb([92, 96, 108], oscuro)); d.addColorStop(1, rgb([48, 52, 64], oscuro));
@@ -113,59 +110,104 @@ function crearLaminas() {
   return { cuerpo, cabeza, alaAbierta, alaPlegada, timonera };
 }
 
-// ---------- Dibujo del pájaro (mirando a +x; origen en el centro del cuerpo) ----------
+// Giro: alabeo (eje del cuerpo), cabeceo (nariz arriba o abajo) y guiñada (0 mira a la derecha, 90° de frente, 180° a la izquierda).
+function marco(guinada, cabeceo, alabeo) {
+  const c = cos(cabeceo), s = sin(cabeceo), C = cos(guinada), S = sin(guinada), r = cos(alabeo), q = sin(alabeo);
+  return ([x, y, z]) => { const y1 = y * r - z * q, z1 = y * q + z * r, x2 = x * c - y1 * s, y2 = x * s + y1 * c; return [x2 * C - z1 * S, y2, x2 * S + z1 * C]; };
+}
+const LUZ = [-.42, -.74, .52], MEDIO = uni([-.42, -.74, 1.52]);
+const FUGA = 520, foco = z => 1 + z / FUGA;
+
+// ---------- Dibujo del pájaro (origen en el centro del cuerpo) ----------
 function dibujar(g, L, p) {
-  g.save(); g.scale(p.dir, 1); g.rotate(p.giro);
-  const ala = (fase, lejos, alfa) => {
-    // el ala barre de atrás-arriba a delante-abajo; se corrige con el giro para que el barrido no dependa del cuerpo
-    const a = (-78 + 60 * sin(fase) + (lejos ? 16 : 0)) * G - p.giro * .75, gira = cos(fase);
-    g.save(); g.translate(lejos ? 15 : 11, lejos ? -8 : -6); g.rotate(a);
-    g.scale((lejos ? .9 : 1) * (.86 + .14 * abs(sin(fase + .6))), (gira > 0 ? -1 : 1) * (.45 + .5 * abs(gira)));
-    g.globalAlpha = alfa; L.alaAbierta(g); g.restore();
+  const base = g.getTransform(), giro = marco(p.guinada, p.giro, p.alabeo), vCab = giro([20, -1, 0]);
+  const cab = marco(p.guinada + p.cuello, p.cabeza, p.alabeo * .25 + p.ladeo);
+  const deCuerpo = v => giro(v), deCabeza = ([x, y, z]) => cab([x - 20, y + 1, z]).map((v, i) => v + vCab[i]);
+  const plano = (o, u, v) => { const f = foco(o[2]); g.setTransform(base); g.transform(u[0] * f, u[1] * f, v[0] * f, v[1] * f, o[0] * f, o[1] * f); }; // textura plana en el espacio
+  const plumas = (lista, sitio, gira, hx, hy) => {
+    for (const q of lista) {
+      const N = gira(q.N); if (N[2] < -.12) continue;
+      const O = sitio([q.P[0] * hx, q.P[1] * hy, q.P[2] * hy]), T = gira(q.T), S = gira(q.S);
+      const luz = max(0, N[0] * LUZ[0] + N[1] * LUZ[1] + N[2] * LUZ[2]), brillo = max(0, N[0] * MEDIO[0] + N[1] * MEDIO[1] + N[2] * MEDIO[2]);
+      let f = (q.iris ? .5 : .74) + .6 * luz + .08 * N[2], c = q.c; // el plumón claro recoge más luz
+      if (q.iris === 2) { const b = max(0, N[2] * .8 + N[0] * -.3 + N[1] * -.12 + .12 * p.brillo), k = lim((b - .3) * 2.1, 0, 1); c = mix([62, 8, 34], c, k); f = .74 + .5 * k + (b > .82 ? (b - .82) * 2 : 0); } // garganta: casi negra de lado, rubí de frente a la luz
+      else if (q.iris) c = mix(c, brillo > .8 ? [150, 214, 96] : [10, 104, 122], brillo > .8 ? (brillo - .8) * 2.6 : (.62 - brillo) * .8);
+      const e = foco(O[2]);
+      g.setTransform(base); g.transform(T[0], T[1], S[0], S[1], O[0] * e, O[1] * e);
+      g.fillStyle = rgb(c, f * .72); g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill();
+      g.fillStyle = rgb(c, f); g.beginPath(); g.arc(-.17, 0, .82, 0, TAU); g.fill();
+    }
   };
-  const alas = lejos => {
-    const n = 15; for (let i = 0; i < n; i++) ala(p.fase - i * .2, lejos, (lejos ? .06 : .085) * p.vuelo);
-    for (let i = 0; i < 3; i++) ala(p.fase - i * .07, lejos, (lejos ? .16 : .26) * p.vuelo);
-  };
-  if (p.vuelo > .02) alas(true);
-  // cola
-  g.save(); g.translate(-37, 2); g.rotate(p.cola);
-  for (const i of [-3, 3, -2, 2, -1, 1, 0]) { g.save(); g.rotate(PI + i * p.abanico); L.timonera[abs(i) > 1 ? 1 : 0](g); g.restore(); }
-  g.restore();
-  // patas
-  g.strokeStyle = '#3b3230'; g.lineCap = 'round';
-  for (const d of [0, 5]) {
-    const lx = -7 + d, l = mezcla(5.4, 2, p.vuelo);
-    g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx, 13); g.lineTo(lx - 1, 13 + l); g.stroke();
-    if (p.vuelo < .5) { g.save(); g.translate(lx - 1, 13 + l); g.rotate(-p.giro); g.lineWidth = 1.3; for (const q of [-2.6, 0, 2.6]) { g.beginPath(); g.moveTo(q * .4, 0); g.quadraticCurveTo(q + 1, 0, q, 3.4); g.stroke(); } g.restore(); }
+  const detras = [], delante = [];
+
+  // alas batiendo: el plano del batido se inclina con el vuelo y el ala se voltea al final de cada pasada
+  if (p.vuelo > .02) {
+    const inc = (52 - 20 * p.empuje) * G - p.giro * .55, U = [cos(inc), sin(inc), 0], M = [sin(inc), -cos(inc), 0]; // U: atrás-arriba → delante-abajo
+    const golpe = (fase, lado, alfa) => {
+      const a = (4 + 66 * sin(fase)) * G, v = cos(fase), sa = sin(a), ca = cos(a) * lado, q = .30;
+      const largo = [U[0] * sa + M[0] * q, U[1] * sa + M[1] * q, ca], av = -v * .8, ab = -sqrt(max(.12, 1 - av * av)) * .75;
+      const cuerda = [U[0] * cos(a) * av + M[0] * ab, U[1] * cos(a) * av + M[1] * ab, -sa * lado * av];
+      const u = giro(largo), w = giro(cuerda), o = giro([12, -7, lado * 9]);
+      (o[2] + u[2] * 34 > 2 ? delante : detras).push(() => { plano(o, u, w); g.globalAlpha = alfa * p.vuelo; L.alaAbierta(g); g.globalAlpha = 1; });
+    };
+    for (const lado of [-1, 1]) { for (let i = 0; i < 15; i++) golpe(p.fase - i * .2, lado, .07); for (let i = 0; i < 3; i++) golpe(p.fase - i * .07, lado, .2); }
   }
-  // cuerpo: respira y se ahueca
-  g.save(); g.scale(1 + p.hueco * .03, 1 + p.respira * .022 + p.hueco * .13); L.cuerpo(g); g.restore();
-  // cabeza
-  g.save(); g.translate(20, -1); g.rotate(p.cabeza); g.scale(1 - p.lado * .14, 1 + p.hueco * .06); g.translate(-20, 1);
-  const pico = (y0, ab) => { g.save(); g.translate(43, -3.4); g.rotate(ab); g.beginPath(); g.moveTo(-2, y0 - 1.5); g.quadraticCurveTo(14, y0 - .9 , 31, .9); g.quadraticCurveTo(14, y0 + 1, -2, y0 + 1.3); g.closePath(); g.fill(); g.restore(); };
-  if (p.lengua > .02) { g.strokeStyle = 'rgba(250,190,190,.95)'; g.lineWidth = .7; g.beginPath(); g.moveTo(70, -2.6); g.lineTo(72 + 11 * p.lengua, -2.3); g.stroke(); }
-  g.fillStyle = '#15181b'; pico(.7, p.pico * .16); g.fillStyle = '#2b3034'; pico(-.4, -p.pico * .1);
-  L.cabeza(g);
-  // brillo irisado de la garganta: cambia con el ángulo
-  g.save(); trazoCabeza(g); g.clip(); g.globalCompositeOperation = 'overlay';
-  const bx = 28 + 14 * sin(p.cabeza * 3 + p.giro * 2 + p.brillo), b = g.createRadialGradient(bx, 4, 0, bx, 4, 11);
-  b.addColorStop(0, 'rgba(255,240,190,.85)'); b.addColorStop(1, 'rgba(255,200,160,0)'); g.fillStyle = b; g.beginPath(); g.ellipse(27, 5, 19, 8, -.25, 0, TAU); g.fill(); g.restore();
-  // ojo
-  g.fillStyle = '#0b0d0e'; g.beginPath(); g.arc(33.4, -7.9, 2.9, 0, TAU); g.fill();
-  g.fillStyle = 'rgba(120,80,50,.55)'; g.beginPath(); g.arc(33.4, -7.2, 1.9, 0, PI); g.fill();
-  g.fillStyle = '#fff'; g.beginPath(); g.arc(34.4, -9, .95, 0, TAU); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.arc(32.4, -6.7, .45, 0, TAU); g.fill();
-  if (p.parpado > .02) { g.save(); g.beginPath(); g.arc(33.4, -7.9, 3.15, 0, TAU); g.clip(); g.fillStyle = '#3f7a5e'; g.fillRect(30, -11.2, 7, 6.6 * p.parpado); g.restore(); }
-  g.restore();
-  // ala cercana
-  if (p.vuelo < .98) { g.save(); g.globalAlpha = 1 - p.vuelo; g.translate(13, -4); g.rotate(p.estira * .75); g.scale(1, 1 + p.hueco * .1 + p.estira * .5); L.alaPlegada(g); g.restore(); }
-  if (p.vuelo > .02) alas(false);
-  g.restore();
+  // alas plegadas sobre los costados
+  if (p.vuelo < .98) for (const lado of [-1, 1]) {
+    const e = p.estira * (lado > 0 ? 1 : 0), ce = cos(e * .75), se = sin(e * .75);
+    const u0 = uni([1, 0, lado * .15]), w0 = uni([0, .9, lado * .38]), u = giro([0, 1, 2].map(i => u0[i] * ce + w0[i] * se)), w = giro([0, 1, 2].map(i => (w0[i] * ce - u0[i] * se) * (1 + p.hueco * .1 + e * .5)));
+    const o = giro([13, -4, lado * (10.5 + p.hueco * 1.5 + e * 2)]), cara = giro([-.12, -.3, lado]);
+    (cara[2] > .02 ? delante : detras).push(() => { plano(o, u, w); g.globalAlpha = 1 - p.vuelo; L.alaPlegada(g); g.globalAlpha = 1; });
+  }
+  // cola en abanico, con los lados algo caídos
+  const cola = () => {
+    const c0 = cos(p.cola), s0 = sin(p.cola), gc = v => giro([-37 + v[0] * c0 - v[1] * s0, 2 + v[0] * s0 + v[1] * c0, v[2]]), vc = v => giro([v[0] * c0 - v[1] * s0, v[0] * s0 + v[1] * c0, v[2]]);
+    for (const i of [-3, 3, -2, 2, -1, 1, 0]) { const a = i * p.abanico * 1.5, u = uni([-cos(a), abs(sin(a)) * .7 + .02, sin(a)]), w = uni([-sin(a) * .9, .62, (i < 0 ? -1 : 1) * .78]); plano(gc([0, abs(i) * .4, i * .5]), vc(u), vc(w)); L.timonera[abs(i) > 1 ? 1 : 0](g); }
+  };
+  const trazo = (ancho, color, ...pts) => { g.setTransform(base); g.lineWidth = ancho; g.strokeStyle = color; g.lineCap = g.lineJoin = 'round'; g.beginPath(); pts.forEach((q, i) => { const f = foco(q[2]); g[i ? 'lineTo' : 'moveTo'](q[0] * f, q[1] * f); }); g.stroke(); };
+  const patas = () => {
+    for (const lado of [-1, 1]) {
+      const l = mezcla(5.4, 2, p.vuelo), a = deCuerpo([-6, 12, lado * 3.4]), b = deCuerpo([-7, 13 + l, lado * 3.4]); trazo(1.5, '#3b3230', a, b);
+      if (p.vuelo < .5) for (const q of [-2.4, 0, 2.4]) trazo(1.3, '#3b3230', b, [b[0] + q, b[1] + .6, b[2]], [b[0] + q, b[1] + 3.6, b[2]]);
+    }
+  };
+  const frente = cab([1, 0, 0]);
+  const pico = () => {
+    const tira = (y0, ab, color) => { // dos bordes que se estrechan hacia la punta
+      const pts = [0, .25, .5, .75, 1].map(t => deCabeza([42 + 32 * t, -3.4 + y0 * (1 - t) + ab * 32 * t + 1.1 * sin(t * PI) * -.5 + t * .6, 0]));
+      g.setTransform(base); g.fillStyle = color; const izq = [], der = [];
+      pts.forEach((q, i) => { const s = pts[min(4, i + 1)], r = pts[max(0, i - 1)], dx = s[0] - r[0], dy = s[1] - r[1], l = hypot(dx, dy) || 1, a = mezcla(1.5, .35, i / 4), f = foco(q[2]); izq.push([q[0] * f - dy / l * a, q[1] * f + dx / l * a]); der.unshift([q[0] * f + dy / l * a, q[1] * f - dx / l * a]); });
+      g.beginPath(); [...izq, ...der].forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0], q[1])); g.closePath(); g.fill();
+      for (const [i, r] of [[0, 1.6], [4, .5]]) { const f = foco(pts[i][2]); g.beginPath(); g.arc(pts[i][0] * f, pts[i][1] * f, r, 0, TAU); g.fill(); }
+    };
+    if (p.lengua > .02) trazo(.7, 'rgba(250,190,190,.95)', deCabeza([68, -2.7, 0]), deCabeza([73 + 11 * p.lengua, -2.4, 0]));
+    tira(.7, p.pico * .16, '#15181b'); tira(-.4, -p.pico * .1, '#30363b');
+  };
+  const ojos = () => {
+    for (const lado of [-1, 1]) {
+      const N = uni([.34, -.3, lado * .9]), n = cab(N); if (n[2] < .04) continue;
+      const u = uni(cruz([0, 1, 0], N)), v = uni(cruz(N, u)), o = deCabeza([OJO[0], OJO[1], lado * 10.2]), q = plano;
+      q(o, cab(u), cab(v)); g.fillStyle = '#0b0d0e'; g.beginPath(); g.arc(0, 0, 3, 0, TAU); g.fill();
+      g.fillStyle = 'rgba(120,80,50,.55)'; g.beginPath(); g.arc(0, .6, 1.9, 0, PI); g.fill();
+      if (p.parpado > .02) { g.save(); g.beginPath(); g.arc(0, 0, 3.2, 0, TAU); g.clip(); g.fillStyle = '#3f7a5e'; g.fillRect(-3.4, -3.4, 6.8, 6.8 * p.parpado); g.restore(); }
+      if (p.parpado < .5) { g.setTransform(base); const f = foco(o[2]), x = o[0] * f - .7 * n[2], y = o[1] * f - 1.1; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, .95 * sqrt(n[2]), 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(x + 1.5 * n[2], y + 2.3, .45, 0, TAU); g.fill(); }
+    }
+  };
+  const cabeza = () => { if (frente[2] <= .12) pico(); plumas(L.cabeza, v => deCabeza(v), cab, 1, 1 + p.hueco * .05); ojos(); if (frente[2] > .12) pico(); };
+
+  const atras = vCab[2] < -9; // la cabeza queda detrás del cuerpo cuando mira hacia el fondo
+  if (atras) cabeza();
+  detras.forEach(f => f());
+  if (!atras) cola();
+  patas(); plumas(L.cuerpo, deCuerpo, giro, 1 + p.hueco * .03, 1 + p.respira * .022 + p.hueco * .13);
+  if (atras) cola();
+  const deFrente = vCab[2] > 11; // de frente, las alas nacen detrás de la cabeza
+  if (deFrente) { delante.forEach(f => f()); cabeza(); } else { if (!atras) cabeza(); delante.forEach(f => f()); }
+  g.setTransform(base);
 }
 
 // ---------- Ramita con flores ----------
-const RAMA = { w: 230, h: 190, px: 118, py: 96, fx: 46, fy: 128 }; // p = donde se posa; f = boca de la flor
+const RAMA = { w: 230, h: 190, px: 118, py: 96, flores: [{ x: 46, y: 128, pico: -.12 }, { x: 34, y: 69, pico: .3 }] }; // p = donde se posa; flores = bocas y ángulo con que entra el pico
 function crearRama() {
   const hoja = (g, x, y, a, l, c) => {
     g.save(); g.translate(x, y); g.rotate(a);
@@ -196,80 +238,88 @@ function crearRama() {
   g.strokeStyle = 'rgba(40,25,18,.5)'; g.lineWidth = .6; for (const x of [212, 196, 176, 158, 140, 96]) { g.beginPath(); g.moveTo(x, 100 + (x - 118) * .13); g.lineTo(x - 5, 103 + (x - 118) * .16); g.stroke(); }
   hoja(g, 60, 81, -2.7, 30, V); hoja(g, 82, 93, -1.9, 26, V); hoja(g, 208, 116, -1.3, 44, V); hoja(g, 150, 104, 1.5, 34, V);
   flor(g, 64, 106, 2.25, 27); flor(g, 58, 80, 3.6, 24);
-  return c;
+  // sombra suave de la rama sobre la página, ya incluida en el dibujo
+  const f = document.createElement('canvas'); f.width = c.width; f.height = c.height; f.className = c.className;
+  const q = f.getContext('2d'); q.shadowColor = 'rgba(4,22,26,.42)'; q.shadowBlur = 16; q.shadowOffsetX = 10; q.shadowOffsetY = 16; q.drawImage(c, 0, 0);
+  return f;
 }
 
 // ---------- Vida ----------
+const CLAVE = 'arca-colibri';
+const recordado = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
+const recordar = v => { try { localStorage.setItem(CLAVE, v); } catch { /* sin almacenamiento: vale para esta visita */ } };
+
 export function mountColibri() {
   if (document.querySelector('.colibri')) return;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const L = crearLaminas(), rama = crearRama(), lienzo = document.createElement('canvas');
   const caja = document.createElement('div'); caja.className = 'colibri'; caja.setAttribute('aria-hidden', 'true');
-  lienzo.className = 'colibri-ave'; caja.append(rama, lienzo); document.body.append(caja);
-  const g = lienzo.getContext('2d'), LADO = 230;
-  let W, H, k, dpr;
+  const boton = document.createElement('button'); boton.type = 'button'; boton.className = 'colibri-boton';
+  document.body.append(caja, boton);
+
+  const LADO = 270, POSADO = -54 * G, SOMBRA = 4, DER = .3, IZQ = PI - .3, FRENTE = PI / 2;
+  let L, rama, lienzo, sombra, g, gs, W, H, k, dpr, visible = false, bucle = 0, antes = 0, T = 0;
+  const p = { guinada: IZQ, giro: POSADO, alabeo: 0, fase: 0, vuelo: 0, empuje: 0, cola: 0, abanico: .05, respira: 0, hueco: 0, cabeza: -.1, cuello: 0, ladeo: 0, pico: 0, lengua: 0, parpado: 0, estira: 0, brillo: 0, cerca: 1, altura: 0 };
+  let x = 0, y = 0, vx = 0, vy = 0, vGiro = 0, vaiven = 0, vVaiven = 0; // posición, velocidad de giro y balanceo de la rama
+  let estado = 'posado', sale = entre(5, 8), guinada = 2.3;
+  let mira = { a: 0, c: 0, l: 0, t: 0 }, gesto = null, proxGesto = 1.6, proxParpadeo = 1.5, parpadeo = 0;
+  let tramos = [], tramo = null, prox = { x: -999, y: -999 }, susto = 0;
+
   const medir = () => {
     W = document.documentElement.clientWidth; H = innerHeight; k = W < 700 ? .68 : 1; dpr = min(2, devicePixelRatio || 1);
     lienzo.width = lienzo.height = LADO * dpr; lienzo.style.width = lienzo.style.height = LADO + 'px';
+    sombra.width = sombra.height = LADO / SOMBRA; sombra.style.width = sombra.style.height = LADO + 'px';
     rama.style.width = RAMA.w * k + 'px';
   };
-  medir(); addEventListener('resize', medir);
-
-  const POSADO = -54 * G;
-  const p = { dir: -1, giro: POSADO, fase: 0, vuelo: 0, cola: 0, abanico: .05, respira: 0, hueco: 0, cabeza: .8, lado: 0, pico: 0, lengua: 0, parpado: 0, estira: 0, brillo: 0 };
-  let x, y, vx = 0, vy = 0, vaiven = 0, vVaiven = 0;          // posición y balanceo de la rama
-  let estado = 'posado', reloj = 0, sale = entre(5, 8), dirMeta = -1;
-  let mira = { a: .85, lado: 0, t: 0 }, gesto = null, proxGesto = 1.6, proxParpadeo = 1.5, parpadeo = 0;
-  let tramos = [], tramo = null, prox = { x: -999, y: -999 }, susto = 0;
-  addEventListener('pointermove', e => { prox = { x: e.clientX, y: e.clientY }; }, { passive: true });
-
   const enRama = (X, Y) => { // punto de la rama en pantalla, con balanceo (gira desde el borde derecho)
     const cx = RAMA.w, cy = 130, s = sin(vaiven), c = cos(vaiven), dx = X - cx, dy = Y - cy;
     return { x: W - (RAMA.w - (cx + dx * c - dy * s)) * k, y: H - (RAMA.h - (cy + dx * s + dy * c)) * k };
   };
-  // del punto donde agarran las patas al centro del cuerpo
-  const PATA = { x: -5.5, y: 20.6 };
-  const percha = dir => { const q = enRama(RAMA.px, RAMA.py), c = cos(POSADO), s = sin(POSADO); return { x: q.x - dir * (PATA.x * c - PATA.y * s) * k, y: q.y - (PATA.x * s + PATA.y * c) * k }; };
-  const LIBANDO = -30 * G;
-  const enFlor = () => { // centro del cuerpo para que el pico entre en la flor, volando a su izquierda y mirando a la derecha
-    const q = enRama(RAMA.fx, RAMA.fy), a = LIBANDO + .42, cx = 20 * cos(LIBANDO) + sin(LIBANDO), cy = 20 * sin(LIBANDO) - cos(LIBANDO);
-    return { x: q.x - (cx + 47 * cos(a)) * k, y: q.y - (cy + 47 * sin(a)) * k };
+  const percha = () => { const q = enRama(RAMA.px, RAMA.py), a = marco(p.guinada, POSADO, 0)([-7, 20.6, 0]); return { x: q.x - a[0] * k, y: q.y - a[1] * k }; }; // las patas no se mueven de la rama aunque gire
+  const LIBANDO = -34 * G;
+  const enFlor = i => () => { // centro del cuerpo para que el pico entre en la flor, volando a su izquierda
+    const f = RAMA.flores[i], q = enRama(f.x, f.y), a = f.pico, cx = 20 * cos(LIBANDO) + sin(LIBANDO), cy = 20 * sin(LIBANDO) - cos(LIBANDO);
+    return { x: q.x - (cx + 49 * cos(a)) * k, y: q.y - (cy + 49 * sin(a)) * k };
   };
-  ({ x, y } = percha(-1));
-
   const ir = (meta, espera, extra = {}) => ({ meta, espera, ...extra });
+  const volver = () => tramos.push(ir(() => { const q = percha(); return { x: q.x - 8, y: q.y - 50 * k }; }, .2, { mira: 2.3 }), ir(percha, 0, { posa: true, mira: 2.3 }));
   function despegar() {
     if (estado !== 'posado') return;
-    estado = 'vuela'; gesto = null; tramos = []; vVaiven += .5;
-    const n = 2 + (random() * 3 | 0), izq = W < 700 ? .12 : .42;
-    tramos.push(ir({ x: x - entre(30, 80) * k, y: y - entre(70, 120) }, entre(.3, .6)));
-    for (let i = 0; i < n; i++) tramos.push(ir({ x: entre(W * izq, W - 90 * k), y: entre(H * .2, H * .68) }, entre(.35, 1.3)));
-    if (random() < .75) tramos.push(ir(enFlor, entre(1.8, 3), { liba: true }));
-    tramos.push(ir(() => { const q = percha(-1); return { x: q.x - 6, y: q.y - 46 * k }; }, .25, { mira: -1 }));
-    tramos.push(ir(() => percha(-1), 0, { posa: true, mira: -1 }));
-    tramo = null;
+    estado = 'vuela'; gesto = null; tramos = []; tramo = null; vVaiven += .5;
+    const izq = W < 700 ? .14 : .42, alto = () => entre(H * .2, H * .62), lejos = () => entre(W * izq, W - 100 * k);
+    let px = x - entre(30, 90) * k;
+    tramos.push(ir({ x: px, y: y - entre(80, 130) * k }, entre(.25, .5)));
+    if (random() < .45) tramos.push(ir({ x: px + entre(-14, 14), y: max(H * .14, y - entre(200, 330) * k) }, entre(.3, .7), { mira: random() < .5 ? FRENTE : undefined })); // subida en vertical
+    for (let i = 0, n = 1 + (random() * 3 | 0); i < n; i++) tramos.push(ir({ x: px = lejos(), y: alto() }, entre(.3, 1.1), { mira: random() < .35 ? FRENTE : undefined }));
+    if (random() < .4) tramos.push(ir({ x: lejos(), y: entre(H * .35, H * .6) }, entre(.9, 1.5), { mira: FRENTE, cerca: 1.28 })); // se acerca a mirarte
+    if (random() < .8) {
+      const i = random() * 2 | 0;
+      tramos.push(ir(enFlor(i), entre(1.1, 1.9), { liba: i }), atras(i));
+      if (random() < .5) tramos.push(ir(enFlor(1 - i), entre(.9, 1.6), { liba: 1 - i }), atras(1 - i));
+    }
+    volver();
   }
+  const atras = i => ir(() => { const q = enFlor(i)(); return { x: q.x - 62 * k, y: q.y - 12 }; }, .22, { mira: .02, recula: true }); // sale de la flor marcha atrás
   const punto = m => typeof m === 'function' ? m() : m;
 
-  function vivir(dt, T) {
-    reloj += dt;
+  function vivir(dt) {
     // rama: muelle con brisa
     vVaiven += (-60 * (vaiven - .012 * sin(T * .9)) - 3.4 * vVaiven) * dt; vaiven += vVaiven * dt;
     // parpadeo
     if ((proxParpadeo -= dt) < 0) { parpadeo = .16; proxParpadeo = random() < .2 ? .25 : entre(1.4, 4.5); }
     parpadeo = max(0, parpadeo - dt); p.parpado = sin(parpadeo / .16 * PI);
-    p.respira = sin(T * 7.5); p.brillo = .5 * sin(T * .8);
+    p.respira = sin(T * 7.5); p.brillo = sin(T * .8);
     const sigue = (campo, meta, vel) => { p[campo] += (meta - p[campo]) * (1 - exp(-vel * dt)); };
+    const gira = w => { vGiro += (w * w * (guinada - p.guinada) - 1.5 * w * vGiro) * dt; p.guinada += vGiro * dt; }; // gira con un pequeño rebote
     const dRaton = hypot(prox.x - x, prox.y - y);
 
     if (estado === 'posado') {
-      const q = percha(p.dir > 0 ? 1 : -1); x = q.x; y = q.y;
       // cabeza: movimientos rápidos y secos, como los pájaros de verdad
-      if ((mira.t -= dt) < 0) { mira = { a: .9 + entre(-.5, .42), lado: random() < .3 ? 1 : random() * .4, t: entre(.25, 1.7) }; if (random() < .13) dirMeta = -dirMeta; }
-      let a = mira.a, lado = mira.lado, velCabeza = 22;
+      if ((mira.t -= dt) < 0) { mira = { a: entre(-.4, .3), c: entre(-1.05, 1.05), l: random() < .3 ? entre(-.4, .4) : 0, t: entre(.25, 1.7) }; if (random() < .12) guinada = [.75, 1.25, 1.9, 2.3, 2.6][random() * 5 | 0]; }
+      let a = mira.a, c = mira.c, l = mira.l, vel = 22;
       if (dRaton < 330 && !gesto) { // curiosidad: sigue al ratón con la mirada
-        dirMeta = prox.x < x ? -1 : 1; lado = 0;
-        a = lim(Math.atan2(prox.y - (y - 22 * k), abs(prox.x - x)) - POSADO, .25, 1.55);
+        const dx = prox.x - x, dy = prox.y - (y - 22 * k), z = 120;
+        c = lim(atan2(z, dx) - p.guinada, -1.5, 1.5); a = lim(atan2(dy, hypot(dx, z)), -.9, .8); l = 0;
+        if (abs(atan2(z, dx) - guinada) > 1.3) guinada = lim(atan2(z, dx), .75, 2.5);
       }
       if (!gesto && (proxGesto -= dt) < 0) {
         const tipo = ['ahueca', 'acicala', 'estira', 'pia', 'cola', 'aletea'][random() * 6 | 0];
@@ -278,43 +328,50 @@ export function mountColibri() {
       let hueco = 0, estira = 0, pico = 0, cola = 0, abanico = .045, vuelo = 0, giro = POSADO, lengua = 0;
       if (gesto) {
         const u = (gesto.t += dt) / gesto.d, onda = sin(lim(u, 0, 1) * PI);
-        if (gesto.tipo === 'ahueca') { hueco = onda; giro += sin(T * 70) * .05 * onda; a += sin(T * 62) * .16 * onda; abanico = .045 + .08 * onda; }
-        if (gesto.tipo === 'acicala') { a = 2.15 + sin(T * 24) * .1; lado = .5; hueco = .45 * onda; pico = .3 + .3 * sin(T * 24); velCabeza = 11; }
+        if (gesto.tipo === 'ahueca') { hueco = onda; giro += sin(T * 70) * .05 * onda; c += sin(T * 62) * .3 * onda; abanico = .045 + .08 * onda; }
+        if (gesto.tipo === 'acicala') { a = 1.05 + sin(T * 24) * .1; c = p.guinada > FRENTE ? -.75 : .75; l = .3; hueco = .45 * onda; pico = .3 + .3 * sin(T * 24); vel = 11; }
         if (gesto.tipo === 'estira') { estira = onda; abanico = .045 + .13 * onda; cola = .15 * onda; giro += .16 * onda; }
         if (gesto.tipo === 'pia') { pico = max(0, sin(u * TAU * 3)) * 1.3; a -= .16; hueco = .3 * onda; }
         if (gesto.tipo === 'cola') { cola = sin(u * TAU * 2) * .22; abanico = .045 + .1 * onda; }
         if (gesto.tipo === 'aletea') { vuelo = onda * .9; giro += .1 * onda; }
         if (u >= 1) { gesto = null; proxGesto = entre(1, 3.4); }
       } else if (sin(T * .7) > .97) lengua = max(0, sin(T * 20));
-      sigue('cabeza', a, velCabeza); sigue('lado', lado, 16); sigue('hueco', hueco, 14); sigue('estira', estira, 12); sigue('pico', pico, 30); sigue('lengua', lengua, 25);
-      sigue('cola', cola, 18); sigue('abanico', abanico, 12); sigue('vuelo', vuelo, 24); sigue('giro', giro, 14); sigue('dir', dirMeta, 20);
+      sigue('cabeza', a, vel); sigue('cuello', c, vel); sigue('ladeo', l, 16); sigue('hueco', hueco, 14); sigue('estira', estira, 12); sigue('pico', pico, 30); sigue('lengua', lengua, 25);
+      sigue('cola', cola, 18); sigue('abanico', abanico, 12); sigue('vuelo', vuelo, 24); sigue('giro', giro, 14); sigue('alabeo', 0, 14); sigue('empuje', 0, 10); sigue('cerca', 1, 8); sigue('altura', 0, 8); gira(15);
+      ({ x, y } = percha());
       sale -= dt; susto = dRaton < 42 * k ? susto + dt : 0;
       if (sale < 0 || susto > .12) despegar();
     } else {
       if (!tramo) {
         tramo = tramos.shift();
         const m = punto(tramo.meta), d = hypot(m.x - x, m.y - y);
-        Object.assign(tramo, { t: 0, x0: x, y0: y, dur: tramo.posa ? .6 : lim(.38 + d / 620, .45, 1.35), cx: entre(-.22, .22) * d, cy: -entre(.05, .28) * d * (tramo.posa ? 0 : 1) });
+        Object.assign(tramo, { t: 0, x0: x, y0: y, dur: tramo.posa ? .6 : tramo.recula ? .34 : lim(.2 + d / 950, .28, .95), cx: tramo.recula ? 0 : entre(-.14, .14) * d, cy: -entre(.02, .2) * d * (tramo.posa || tramo.recula ? 0 : 1) });
       }
       tramo.t += dt;
-      const u = lim(tramo.t / tramo.dur, 0, 1), e = u * u * u * (u * (6 * u - 15) + 10), arco = sin(e * PI), m = punto(tramo.meta);
-      const enSitio = 1 - (tramo.posa ? e : 0), liba = tramo.liba && u >= 1;
-      const bx = (sin(T * 5.1) * 3 + sin(T * 8.7) * 1.6) * enSitio * (liba ? .25 : 1), by = (sin(T * 6.3) * 4 + sin(T * 11) * 1.4) * enSitio * (liba ? .3 : 1);
-      const nx = mezcla(tramo.x0, m.x, e) + tramo.cx * arco + bx, ny = mezcla(tramo.y0, m.y, e) + tramo.cy * arco + by;
-      vx = mezcla(vx, (nx - x) / max(dt, .004), .25); vy = mezcla(vy, (ny - y) / max(dt, .004), .25); x = nx; y = ny;
-      if (tramo.mira) dirMeta = tramo.mira; else if (tramo.liba && u > .55) dirMeta = 1; else if (abs(vx) > 110) dirMeta = vx > 0 ? 1 : -1;
-      const avance = lim(vx * dirMeta / 520, -1, 1);
-      let giro = (-40 + 34 * max(0, avance) + 16 * min(0, avance)) * G + lim(vy / 1500, -.22, .3);
+      const liba = tramo.liba !== undefined && tramo.t >= tramo.dur;
+      const u = lim(tramo.t / tramo.dur, 0, 1), w = tramo.posa ? u : u ** .82, e = w * w * w * (w * (6 * w - 15) + 10), arco = sin(e * PI), m = punto(tramo.meta), enSitio = 1 - (tramo.posa ? e : 0); // arranca de golpe
+      const bx = (sin(T * 5.1) * 3 + sin(T * 8.7) * 1.6) * enSitio * (liba ? .2 : 1), by = (sin(T * 6.3) * 4 + sin(T * 11) * 1.4) * enSitio * (liba ? .25 : 1);
+      const nx = mezcla(tramo.x0, m.x, e) + tramo.cx * arco + bx, ny = mezcla(tramo.y0, m.y, e) + tramo.cy * arco + by, ax = vx;
+      const f = 1 - exp(-20 * dt); vx = mezcla(vx, (nx - x) / max(dt, .004), f); vy = mezcla(vy, (ny - y) / max(dt, .004), f); x = nx; y = ny;
+      if (tramo.liba !== undefined) { if (u > .4) guinada = .02; }
+      else if (tramo.mira !== undefined && (u > .55 || tramo.recula)) guinada = tramo.mira;
+      else if (abs(vx) > 150 && !tramo.recula) guinada = vx > 0 ? DER : IZQ;
+      const rumbo = cos(p.guinada), avance = lim(vx * rumbo / 620, -1, 1), acel = lim((vx - ax) / max(dt, .004) / 9000, -1, 1);
+      let giro = (-42 + 40 * max(0, avance) + 14 * min(0, avance)) * G + lim(vy / 1700, -.3, .3) - acel * -rumbo * -.35; // al frenar levanta el pecho
       if (liba) giro = LIBANDO; if (tramo.posa) giro = mezcla(giro, POSADO, e);
-      if ((mira.t -= dt) < 0) mira = { a: entre(-.18, .2), lado: random() * .3, t: entre(.25, .8) };
-      sigue('giro', giro, 11); sigue('cabeza', liba ? .42 + sin(T * 9) * .03 : -p.giro * .85 + mira.a, 16); sigue('dir', dirMeta, 17);
-      sigue('vuelo', tramo.posa && u > .82 ? 0 : 1, 26); sigue('lengua', liba ? .6 + .4 * sin(T * 26) : 0, 20); sigue('lado', liba ? 0 : mira.lado, 14);
+      if ((mira.t -= dt) < 0) mira = { a: entre(-.18, .2), c: entre(-.4, .4), l: 0, t: entre(.25, .8) };
+      const enFrente = tramo.mira === FRENTE && u >= 1, pf = liba ? RAMA.flores[tramo.liba].pico : 0;
+      sigue('giro', giro, 13); sigue('cabeza', tramo.liba !== undefined && u > .5 ? RAMA.flores[tramo.liba].pico + sin(T * 9) * .03 * (pf ? 1 : 0) : enFrente ? .08 : mira.a, 16);
+      sigue('cuello', tramo.liba !== undefined || tramo.recula ? 0 : enFrente ? sin(T * 2.3) * .35 : mira.c, 16); sigue('ladeo', enFrente ? sin(T * 1.7) * .3 : 0, 10); gira(tramo.posa ? 16 : 21);
+      sigue('alabeo', lim(vGiro * .045, -.55, .55) + (u >= 1 && !liba ? sin(T * 3.1) * .08 : 0), 12); sigue('empuje', max(0, avance), 10);
+      sigue('vuelo', tramo.posa && u > .82 ? 0 : 1, 26); sigue('lengua', liba ? .6 + .4 * sin(T * 26) : 0, 20); sigue('cerca', tramo.cerca || 1, 6); sigue('altura', tramo.posa ? 1 - e : tramo.liba !== undefined ? .45 : 1, 6);
       sigue('hueco', 0, 12); sigue('estira', 0, 20); sigue('pico', 0, 20);
-      const freno = tramo.posa ? sin(u * PI) : max(0, -avance);
-      sigue('abanico', .06 + .13 * freno + (u >= 1 ? .035 + .03 * sin(T * 3) : 0), 14); sigue('cola', .1 * sin(T * 4) + lim(-vy / 1600, -.3, .3) + (u >= 1 ? .22 : 0), 10);
+      const freno = tramo.posa ? sin(u * PI) : max(0, -acel * rumbo, -avance);
+      sigue('abanico', .06 + .15 * freno + (u >= 1 ? .04 + .03 * sin(T * 3) : 0), 16); sigue('cola', .1 * sin(T * 4) + lim(-vy / 1600, -.3, .3) + (u >= 1 ? .22 : 0), 10);
       if (liba) vVaiven += sin(T * 9) * .25 * dt;
       if (tramo.t > tramo.dur + tramo.espera) {
         if (tramo.posa) { estado = 'posado'; vVaiven -= .55; sale = entre(9, 20); proxGesto = .5; vx = vy = 0; mira.t = 0; }
+        if (tramo.fin) { parar(); return; }
         tramo = null;
       }
     }
@@ -325,12 +382,39 @@ export function mountColibri() {
     lienzo.style.transform = `translate3d(${(x - LADO / 2).toFixed(1)}px,${(y - LADO / 2).toFixed(1)}px,0)`;
     rama.style.transform = `rotate(${vaiven.toFixed(4)}rad)`;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, lienzo.width, lienzo.height);
-    g.setTransform(dpr * k, 0, 0, dpr * k, lienzo.width / 2, lienzo.height / 2); g.imageSmoothingQuality = 'high';
-    const real = p.dir; if (abs(p.dir) < .12) p.dir = p.dir < 0 ? -.12 : .12; dibujar(g, L, p); p.dir = real;
+    const e = dpr * k * p.cerca; g.setTransform(e, 0, 0, e, lienzo.width / 2, lienzo.height / 2); g.imageSmoothingQuality = 'high';
+    dibujar(g, L, p);
+    // sombra sobre la página: más lejana y tenue cuanto más se separa
+    sombra.style.transform = `translate3d(${(x - LADO / 2 + 8 + 26 * p.altura * p.cerca).toFixed(1)}px,${(y - LADO / 2 + 10 + 40 * p.altura * p.cerca).toFixed(1)}px,0)`;
+    sombra.style.opacity = (.34 - .1 * p.altura).toFixed(3);
+    gs.globalCompositeOperation = 'copy'; gs.drawImage(lienzo, 0, 0, sombra.width, sombra.height); gs.globalCompositeOperation = 'source-in'; gs.fillStyle = '#04161a'; gs.fillRect(0, 0, sombra.width, sombra.height);
   }
-  if (quieto) { p.cabeza = .85; pintar(); addEventListener('resize', () => { ({ x, y } = percha(-1)); pintar(); }); return; }
-  let antes = performance.now(), T = 0;
-  const cuadro = ahora => { const dt = min(.05, (ahora - antes) / 1000); antes = ahora; T += dt; vivir(dt, T); pintar(); requestAnimationFrame(cuadro); };
-  requestAnimationFrame(cuadro);
-  caja.__colibri = { despegar, p, get estado() { return estado + (tramo?.liba ? ' liba' : tramo?.posa ? ' posa' : ''); } };
+
+  const cuadro = ahora => { bucle = requestAnimationFrame(cuadro); const dt = min(.05, max(0, ahora - antes) / 1000); antes = ahora; T += dt; vivir(dt); if (visible) pintar(); };
+  const parar = () => { cancelAnimationFrame(bucle); bucle = 0; visible = false; caja.hidden = true; };
+  function arrancar(entrando) {
+    if (!L) { // se dibuja la primera vez que hace falta
+      L = crearAve(); rama = crearRama(); lienzo = document.createElement('canvas'); sombra = document.createElement('canvas');
+      lienzo.className = 'colibri-ave'; sombra.className = 'colibri-sombra'; caja.append(rama, sombra, lienzo); g = lienzo.getContext('2d'); gs = sombra.getContext('2d');
+      medir(); addEventListener('resize', () => { medir(); if (visible && (quieto || estado === 'posado')) { ({ x, y } = percha()); pintar(); } });
+      addEventListener('pointermove', e => { prox = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    }
+    caja.hidden = false; visible = true; void caja.offsetWidth; caja.classList.remove('se-va');
+    p.guinada = guinada = 2.3; vGiro = 0; vx = vy = 0; gesto = null; tramo = null; tramos = []; estado = 'posado'; ({ x, y } = percha());
+    if (quieto) { p.cabeza = -.05; p.cuello = -.3; pintar(); return; }
+    if (entrando) { estado = 'vuela'; x = W * .6; y = -120; p.vuelo = p.altura = 1; volver(); }
+    if (!bucle) { antes = performance.now(); bucle = requestAnimationFrame(cuadro); }
+  }
+  function irse() {
+    if (quieto || !bucle) { parar(); return; }
+    caja.classList.add('se-va'); estado = 'vuela'; gesto = null; tramo = null; vVaiven += .5;
+    tramos = [ir({ x: x - 40, y: y - 90 }, .1), ir({ x: x - W * .25, y: -170 }, 0, { fin: true })];
+  }
+  const rotular = () => { const t = visible ? 'Ocultar el colibrí' : 'Mostrar el colibrí'; boton.setAttribute('aria-label', t); boton.title = t; boton.classList.toggle('oculto', !visible); };
+  boton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="aspa" d="M6 6l12 12M18 6L6 18"/><path class="ave" d="M2 8l8 1.6C10.600 7.500 12.800 6.700 14.500 7.800L20 3.500C20.800 8 18.800 11.500 16 13c-1.500 3.500-4 5.500-7.500 8 .3-3.500.8-6 1.700-8.600"/></svg>';
+  boton.addEventListener('click', () => { const oculta = visible && !caja.classList.contains('se-va'); recordar(oculta ? 'no' : 'si'); if (oculta) { irse(); visible = false; rotular(); visible = !!bucle; } else { arrancar(true); rotular(); } });
+  if (recordado() !== 'no') arrancar(false);
+  else caja.hidden = true;
+  rotular();
+  caja.__colibri = { despegar, p, get estado() { return estado + (tramo?.liba !== undefined ? ' liba' : tramo?.posa ? ' posa' : tramo?.recula ? ' recula' : tramo?.mira === FRENTE ? ' frente' : ''); } };
 }

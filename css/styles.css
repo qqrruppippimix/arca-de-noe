@@ -388,5 +388,15 @@ body.drawer-open { overflow: hidden; }
 .silhouette .nophoto svg { width: 96px; height: 96px; opacity: .45; margin: 0 auto; }
 /* Colibrí anclado abajo a la derecha (js/colibri.js) */
 .colibri { position: fixed; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; }
-.colibri-rama { position: absolute; right: 0; bottom: 0; transform-origin: 100% 68.4%; }
-.colibri-ave { position: absolute; left: 0; top: 0; will-change: transform; }
+.colibri[hidden] { display: none; }
+.colibri-rama { position: absolute; right: 0; bottom: 0; transform-origin: 100% 68.4%; transition: opacity .5s; }
+.colibri.se-va .colibri-rama { opacity: 0; }
+.colibri-ave, .colibri-sombra { position: absolute; left: 0; top: 0; will-change: transform; }
+.colibri-sombra { filter: blur(5px); }
+.colibri-boton { position: fixed; right: 8px; bottom: 8px; z-index: 16; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .35); border-radius: 50%; background: rgb(14 59 67 / .82); color: #fff; opacity: .6; cursor: pointer; transition: opacity .2s; }
+.colibri-boton:hover, .colibri-boton:focus-visible { opacity: 1; }
+.colibri-boton svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.colibri-boton .ave, .colibri-boton.oculto .aspa { display: none; }
+.colibri-boton.oculto .ave { display: inline; }
+@media (pointer: coarse) { .colibri-boton { width: 44px; height: 44px; } }
+@media print { .colibri, .colibri-boton { display: none; } }
