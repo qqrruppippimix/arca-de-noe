@@ -262,7 +262,7 @@ export function mountColibri() {
   };
   const ir = (meta, espera, extra = {}) => ({ meta, espera, ...extra });
   const volver = () => tramos.push(ir(() => { const q = percha(); return { x: q.x - 8, y: q.y - 50 * k }; }, .2, { mira: 2.3 }), ir(percha, 0, { posa: true, mira: 2.3 }));
-  const alzar = () => { estado = 'vuela'; gesto = null; tramos = []; tramo = null; if (!apoyo) vVaiven += .5; };
+  const alzar = () => { callar(); estado = 'vuela'; gesto = null; tramos = []; tramo = null; if (!apoyo) vVaiven += .5; };
   function visitar(el) { // vuela hasta una tarjeta, la mira y se posa en el borde
     const r = el.getBoundingClientRect(), fx = lim(entre(.25, .75), 50 / r.width, 1 - 50 / r.width);
     alzar(); apoyo = { el, fx };
