@@ -35,8 +35,8 @@ function pluma(g, x, y, ang, l, a, color) {
   g.beginPath(); g.moveTo(-l * .7, 0); g.lineTo(l * .55, 0); g.stroke();
   g.restore();
 }
-const VERDE = [22, 138, 92], VERDE_LUZ = [92, 190, 92], AZULADO = [16, 120, 128], CREMA = [240, 236, 222], GRIS = [176, 186, 168];
-const RUBI = [226, 32, 92], FUEGO = [255, 120, 60], VIOLETA = [150, 22, 120];
+const VERDE = [0, 186, 104], VERDE_LUZ = [150, 232, 40], AZULADO = [0, 112, 240], TURQUESA = [0, 200, 226], AMARILLO = [255, 214, 36], LIMON = [255, 240, 140];
+const ROJO = [255, 24, 40], NARANJA = [255, 138, 20], MAGENTA = [214, 10, 96];
 
 
 // ---------- Volumen ----------
@@ -74,20 +74,20 @@ const OJO = [33.4, -7.9];
 function crearAve() {
   const cuerpo = plumon(CUERPO, .9, -44, 29.5, 2.9, 2.9, (x, y) => {
     const lomo = -15 + abs(x + 2) * .16, t = (y - lomo) / 27; // 0 lomo, 1 vientre
-    let c = mix(mix(AZULADO, VERDE, (x + 45) / 30), VERDE_LUZ, 1 - abs(t - .22) * 4), verde = 1 - lim((t - .5) * 3.4, 0, 1);
-    c = mix(c, GRIS, (t - .5) * 3.4); c = mix(c, CREMA, (t - .68) * 4.2);
-    if (x > 14) c = mix(c, CREMA, (x - 14) / 9 * (t > .45 ? 1 : 0));
+    let c = mix(mix(AZULADO, VERDE, (x + 42) / 30), VERDE_LUZ, (1 - abs(t - .3) * 3.6) * lim((x + 34) / 24, 0, 1)), verde = 1 - lim((t - .5) * 3.4, 0, 1);
+    c = mix(c, AMARILLO, (t - .46) * 4); c = mix(c, LIMON, (t - .8) * 3);
+    if (x > 10 && t > .45) c = mix(c, NARANJA, (x - 10) / 12);
     return { rgb: c, iris: verde > .4 ? 1 : 0 };
   });
   const cabeza = plumon(CABEZA, .84, 7.6, 44.8, 2, 2, (x, y, z) => {
     const linea = -3.6 + (45 - x) * .14, ojo = hypot((x - OJO[0]) * .72, y - OJO[1]); // la línea separa corona y garganta
     if (hypot((x - 27) * .8, y + 7.4) < 1.7) return { rgb: [250, 250, 240] };
-    if (y > linea) { const t = (y - linea) / 13, s = lim((14 - x) / 5 + max(0, t - .8) * 2, 0, 1); return { rgb: mix(mix(mix(FUEGO, RUBI, t * 2.6), VIOLETA, (t - .5) * 1.5), CREMA, s), iris: s < .4 ? 2 : 0 }; }
-    const c = mix(mix(VERDE, VERDE_LUZ, 1 - abs(y + 13) / 7), AZULADO, (x - 34) / 14);
+    if (y > linea) { const t = (y - linea) / 13, s = lim((14 - x) / 5 + max(0, t - .8) * 2, 0, 1); return { rgb: mix(mix(mix(NARANJA, ROJO, t * 3.4), MAGENTA, (t - .62) * 1.6), AMARILLO, s), iris: s < .4 ? 2 : 0 }; }
+    const c = mix(mix(TURQUESA, VERDE, (17 - x) / 9), AZULADO, (x - 20) / 12);
     return ojo < 5.6 ? { rgb: mix([10, 26, 26], c, (ojo - 3.6) / 2) } : { rgb: c, iris: 1 };
   });
   const remera = (g, l, a, curva, oscuro) => { // pluma larga de ala o cola, hacia +x
-    const d = g.createLinearGradient(0, -a, 0, a); d.addColorStop(0, rgb([138, 146, 152], oscuro)); d.addColorStop(.45, rgb([92, 96, 108], oscuro)); d.addColorStop(1, rgb([48, 52, 64], oscuro));
+    const d = g.createLinearGradient(0, -a, 0, a); d.addColorStop(0, rgb([150, 200, 240], oscuro)); d.addColorStop(.45, rgb([72, 132, 204], oscuro)); d.addColorStop(1, rgb([34, 70, 150], oscuro));
     g.fillStyle = d; g.beginPath(); g.moveTo(0, -a * .4);
     g.bezierCurveTo(l * .4, -a * 1.1, l * .85, -a + curva * .6, l, curva); g.bezierCurveTo(l * .8, a + curva * .8, l * .3, a, 0, a * .5); g.closePath(); g.fill();
     g.strokeStyle = 'rgba(215,222,225,.35)'; g.lineWidth = .28; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l * .6, -a * .2, l * .97, curva); g.stroke();
@@ -103,7 +103,7 @@ function crearAve() {
   });
   const timonera = [0, 1].map(blanca => lamina(-2, -7, 44, 14, g => {
     remera(g, 37, 4.2, .4, blanca ? .8 : 1.05);
-    const v = g.createLinearGradient(0, 0, 26, 0); v.addColorStop(0, 'rgba(30,140,100,.9)'); v.addColorStop(1, 'rgba(30,120,110,0)');
+    const v = g.createLinearGradient(0, 0, 26, 0); v.addColorStop(0, 'rgba(0,190,210,.95)'); v.addColorStop(1, 'rgba(0,120,240,0)');
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = v; g.fillRect(-2, -7, 44, 14);
     if (blanca) { const b = g.createLinearGradient(26, 0, 33, 0); b.addColorStop(0, 'rgba(250,250,240,0)'); b.addColorStop(1, 'rgba(250,250,240,.95)'); g.fillStyle = b; g.fillRect(24, -7, 18, 14); }
   }));
@@ -129,9 +129,9 @@ function dibujar(g, L, p) {
       const N = gira(q.N); if (N[2] < -.12) continue;
       const O = sitio([q.P[0] * hx, q.P[1] * hy, q.P[2] * hy]), T = gira(q.T), S = gira(q.S);
       const luz = max(0, N[0] * LUZ[0] + N[1] * LUZ[1] + N[2] * LUZ[2]), brillo = max(0, N[0] * MEDIO[0] + N[1] * MEDIO[1] + N[2] * MEDIO[2]);
-      let f = (q.iris ? .5 : .74) + .6 * luz + .08 * N[2], c = q.c; // el plumón claro recoge más luz
-      if (q.iris === 2) { const b = max(0, N[2] * .8 + N[0] * -.3 + N[1] * -.12 + .12 * p.brillo), k = lim((b - .3) * 2.1, 0, 1); c = mix([62, 8, 34], c, k); f = .74 + .5 * k + (b > .82 ? (b - .82) * 2 : 0); } // garganta: casi negra de lado, rubí de frente a la luz
-      else if (q.iris) c = mix(c, brillo > .8 ? [150, 214, 96] : [10, 104, 122], brillo > .8 ? (brillo - .8) * 2.6 : (.62 - brillo) * .8);
+      let f = (q.iris ? .66 : .8) + .5 * luz + .08 * N[2], c = q.c; // el plumón claro recoge más luz
+      if (q.iris === 2) { const b = max(0, N[2] * .8 + N[0] * -.3 + N[1] * -.12 + .12 * p.brillo), k = lim((b - .3) * 2.1, 0, 1); c = mix([128, 4, 34], c, k); f = .8 + .36 * k + (b > .82 ? (b - .82) * 2 : 0); } // garganta: granate de lado, rojo encendido de frente a la luz
+      else if (q.iris) c = mix(c, brillo > .8 ? [214, 255, 120] : [0, 84, 206], brillo > .8 ? (brillo - .8) * 1.8 : (.62 - brillo) * .7);
       const e = foco(O[2]);
       g.setTransform(base); g.transform(T[0], T[1], S[0], S[1], O[0] * e, O[1] * e);
       g.fillStyle = rgb(c, f * .72); g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill();
@@ -150,7 +150,7 @@ function dibujar(g, L, p) {
       const u = giro(largo), w = giro(cuerda), o = giro([12, -7, lado * 9]);
       (o[2] + u[2] * 34 > 2 ? delante : detras).push(() => { plano(o, u, w); g.globalAlpha = alfa * p.vuelo; L.alaAbierta(g); g.globalAlpha = 1; });
     };
-    for (const lado of [-1, 1]) { for (let i = 0; i < 15; i++) golpe(p.fase - i * .2, lado, .07); for (let i = 0; i < 3; i++) golpe(p.fase - i * .07, lado, .2); }
+    for (const lado of [-1, 1]) { for (let i = 0; i < 15; i++) golpe(p.fase - i * .2, lado, .09); for (let i = 0; i < 3; i++) golpe(p.fase - i * .07, lado, .27); }
   }
   // alas plegadas sobre los costados
   if (p.vuelo < .98) for (const lado of [-1, 1]) {
@@ -189,7 +189,7 @@ function dibujar(g, L, p) {
       const u = uni(cruz([0, 1, 0], N)), v = uni(cruz(N, u)), o = deCabeza([OJO[0], OJO[1], lado * 10.2]), q = plano;
       q(o, cab(u), cab(v)); g.fillStyle = '#0b0d0e'; g.beginPath(); g.arc(0, 0, 3, 0, TAU); g.fill();
       g.fillStyle = 'rgba(120,80,50,.55)'; g.beginPath(); g.arc(0, .6, 1.9, 0, PI); g.fill();
-      if (p.parpado > .02) { g.save(); g.beginPath(); g.arc(0, 0, 3.2, 0, TAU); g.clip(); g.fillStyle = '#3f7a5e'; g.fillRect(-3.4, -3.4, 6.8, 6.8 * p.parpado); g.restore(); }
+      if (p.parpado > .02) { g.save(); g.beginPath(); g.arc(0, 0, 3.2, 0, TAU); g.clip(); g.fillStyle = '#1f8fd0'; g.fillRect(-3.4, -3.4, 6.8, 6.8 * p.parpado); g.restore(); }
       if (p.parpado < .5) { g.setTransform(base); const f = foco(o[2]), x = o[0] * f - .7 * n[2], y = o[1] * f - 1.1; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, .95 * sqrt(n[2]), 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(x + 1.5 * n[2], y + 2.3, .45, 0, TAU); g.fill(); }
     }
   };
