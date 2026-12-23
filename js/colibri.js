@@ -1,7 +1,7 @@
 // Colibrí del Arca: vive posado en una ramita anclada abajo a la derecha y de vez en cuando sale a revolotear.
 // Todo se dibuja con código (sin imágenes). No intercepta clics.
 // El pájaro es un volumen: cada pluma ocupa un sitio en 3D y se proyecta en cada cuadro, así gira de verdad y la luz le cambia.
-import { crearRama, RAMA } from './rama.js?v=20261223g';
+import { crearRama, RAMA } from './rama.js?v=20261223h';
 const { PI, sin, cos, abs, min, max, random, hypot, exp, round, sqrt, atan2 } = Math;
 const TAU = PI * 2, G = PI / 180;
 const entre = (a, b) => a + random() * (b - a);
@@ -224,7 +224,7 @@ const TROQ = '#/taxon/5562', DATOS = [
 ];
 const recordar = v => { try { localStorage.setItem(CLAVE, v); } catch { /* sin almacenamiento: vale para esta visita */ } };
 
-export function mountColibri(diseno) {
+export function mountColibri(diseno = 'tropical') {
   if (document.querySelector('.colibri')) return;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const caja = document.createElement('div'); caja.className = 'colibri'; caja.setAttribute('aria-hidden', 'true');
