@@ -33,8 +33,8 @@ async function deEspecie(sci, tx) {
   } else { const w = await wiki(sci, comun); if (w) datos.push(w); }
   const st = iucnFromTaxon(tx), fam = tx?.ancestors?.find(a => a.rank === 'family'), orden = tx?.ancestors?.find(a => a.rank === 'order');
   if (st && !['NE'].includes(st.code)) datos.push({ t: `<b>Estado de conservación:</b> ${esc(st.label.toLowerCase())} (${st.code}).` });
-  const pertenece = [fam && `a la familia ${esc(cap(fam.preferred_common_name) || fam.name)}`, orden && `al orden ${esc(cap(orden.preferred_common_name) || orden.name)}`].filter(Boolean);
-  if (pertenece.length) datos.push({ t: `Pertenece ${lista(pertenece)}.` });
+  const nom = a => esc(cap(a.preferred_common_name) || a.name), linaje = [fam && `<b>Familia:</b> ${nom(fam)}.`, orden && `<b>Orden:</b> ${nom(orden)}.`].filter(Boolean);
+  if (linaje.length) datos.push({ t: linaje.join(' ') });
   return { titulo: comun || sci, sci: comun ? sci : '', datos };
 }
 
@@ -63,5 +63,7 @@ async function deGrupo(slug) {
 export async function infoDe(el) {
   const enlace = el.closest('a[href^="#/"]')?.getAttribute('href'), [, tipo, ...resto] = decodeURIComponent((enlace || location.hash).split('?')[0]).split('/'), clave = resto.join('/');
   const r = tipo === 'grupo' ? await deGrupo(clave) : tipo === 'taxon' || tipo === 'especie' ? await deTaxon(parseInt(clave, 10)) : tipo === 'nombre' ? await deEspecie(clave, null) : null;
+  const grupo = el.querySelector('small')?.textContent.trim(); // catálogo A–Z: de las especies muy raras, al menos su clase y su familia
+  if (r && !r.datos.length && grupo) r.datos.push({ t: `<b>Clase y familia:</b> ${esc(grupo)}. De esta especie hay muy poca información abierta.` });
   return r?.datos.length ? { ...r, href: enlace, enlace: tipo === 'especie' || tipo === 'nombre' ? 'Ver la ficha' : 'Explorar el grupo' } : null;
 }
