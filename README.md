@@ -20,6 +20,8 @@ js/config.js      Parámetros y grupos de la portada  ← lo que más vas a toca
 js/api.js         Capa de servicio: todas las llamadas externas, cola y reintentos
 js/cache.js       Caché en IndexedDB (7 días por defecto)
 js/util.js        Escapado de texto, rangos en español, escala UICN y licencias
+js/eventos.js     Evento especial al entrar en un grupo: 15 segundos de vídeo real (Wikimedia Commons)
+js/salto.js       Salto del dorado en el evento de los peces (foto real recortada en el navegador)
 js/app.js         Rutas y vistas: portada, carpetas, ficha, búsqueda y créditos
 ```
 

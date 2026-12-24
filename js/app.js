@@ -17,6 +17,7 @@ import { mountPlanet } from './planeta.js?v=20261222l';
 import { mountColibri } from './colibri.js?v=20261224a';
 import { mountBichos } from './bichos.js?v=20261224a';
 import { mountMariposa } from './mariposa.js?v=20261224a';
+import { mountEventos, eventoGrupo, cortarEvento } from './eventos.js?v=20261224e';
 import { mountOrbit } from './orbita.js?v=20261222m';
 import * as api from './api.js?v=20261222j';
 import { cacheClear } from './cache.js?v=20261222j';
@@ -28,6 +29,7 @@ import {
 const $ = sel => document.querySelector(sel);
 const main = $('#main');
 const NOPHOTO = CONFIG.demo ? 'En la web publicada, aquí va la foto' : 'Sin foto con licencia abierta';
+let entrando = false;                // un grupo de una sola clase salta a su carpeta sin cortar el evento especial
 let token = 0;                       // cada cambio de ruta invalida las cargas anteriores
 const alive = t => t === token;
 
@@ -52,6 +54,8 @@ const fichasReady = api.getFichasIndex().then(l => { FICHAS = new Map(l.map(x =>
 
 async function route() {
   const t = ++token;
+  if (!entrando) cortarEvento();
+  entrando = false;
   await fichasReady;
   const hash = decodeURIComponent(location.hash.slice(1)) || '/';
   const [path, qs] = hash.split('?');
@@ -144,11 +148,12 @@ async function homeView(t) {
 async function groupView(slug, t) {
   const g = GROUPS.find(x => x.slug === slug);
   if (!g) return homeView(t);
+  eventoGrupo(slug); // 15 segundos de vídeo real si se ha entrado desde la portada
   main.innerHTML = loadingView();
   const taxa = await api.resolveGroup(g);
   if (!alive(t)) return;
   if (!taxa.length) throw new Error('No se pudo cargar este grupo desde iNaturalist.');
-  if (taxa.length === 1) { location.replace(`#/taxon/${taxa[0].id}`); return; }
+  if (taxa.length === 1) { entrando = true; location.replace(`#/taxon/${taxa[0].id}`); return; }
 
   document.title = `${g.name} · Arca de Noé`;
   main.innerHTML = `
@@ -1068,3 +1073,4 @@ route();
 mountColibri(); // colibrí de la esquina: visible en todas las páginas
 mountBichos(); // hormigas, oruga y mariquita en la zona de los insectos
 mountMariposa(); // de vez en cuando pasa una mariposa
+mountEventos(); // evento especial al entrar en cualquier grupo desde la portada
