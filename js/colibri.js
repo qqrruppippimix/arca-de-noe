@@ -251,6 +251,7 @@ const PREGUNTAS = [
   ['¿Con qué saborean las mariposas la hoja en la que se posan?', ['Con las patas', '¡Muy bien! Así saben si es buena planta para poner sus huevos.'], ['Con las alas', 'Con las patas. Así saben si es buena planta para poner sus huevos.']],
   ['¿Quién duerme con medio cerebro despierto?', ['El delfín', '¡Sí! Así puede seguir subiendo a respirar mientras descansa.'], ['El oso', 'Es el delfín: así puede seguir subiendo a respirar mientras descansa.']],
 ];
+const SOLO = 5; // segundos que dura lo que dice por su cuenta si nadie interactúa
 const bolsa = lista => { let quedan = []; return () => { if (!quedan.length) quedan = lista.map(v => [random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]); return quedan.pop(); }; }; // sin repetir hasta agotarlas
 const recordar = v => { try { localStorage.setItem(CLAVE, v); } catch { /* sin almacenamiento: vale para esta visita */ } };
 
@@ -357,8 +358,8 @@ export function mountColibri(diseno = 'tropical') {
   function hablar(que = hablo++ % 3 === 1 ? 'pregunta' : 'frase') { // una de cada tres veces, pregunta
     proxFrase = T + 240; proxPica = max(proxPica, T + 40); charla = null;
     gesto = { tipo: 'pia', t: 0, d: .8 }; guinada = FRENTE + (guinada < FRENTE ? -.35 : .35);
-    if (que === 'pregunta') { const [t, ...r] = preguntada = pregunta(); decir(`<p>${t}</p><p class="colibri-acciones">${r.map((v, i) => `<button type="button" data-resp="${i}">${v[0]}</button>`).join('')}</p>${CERRAR}`, 20); }
-    else decir(`<p>${frase()}</p>${CERRAR}`, 10);
+    if (que === 'pregunta') { const [t, ...r] = preguntada = pregunta(); decir(`<p>${t}</p><p class="colibri-acciones">${r.map((v, i) => `<button type="button" data-resp="${i}">${v[0]}</button>`).join('')}</p>${CERRAR}`, SOLO); }
+    else decir(`<p>${frase()}</p>${CERRAR}`, SOLO);
     espontaneo = true;
   }
   const ocupado = () => !!document.activeElement?.matches('input, textarea, select'); // no interrumpe a quien está escribiendo
@@ -439,10 +440,10 @@ export function mountColibri(diseno = 'tropical') {
       ({ x, y } = percha());
       if (apoyo && !sirve(apoyo.el)) sale = min(sale, 0); // la tarjeta se ha ido de la pantalla
       if (apoyo && dRaton < 150 * k && T - movido < 1.5) { // en una tarjeta se deja tocar: espera y, la primera vez, lo dice
-        sale = max(sale, 3); if (!invitado && !hablando && dRaton < 110 * k) { invitado = true; decir('<p>Púlsame y te cuento algo de esta tarjeta.</p>', 6); }
+        sale = max(sale, 3); if (!invitado && !hablando && dRaton < 110 * k) { invitado = true; decir('<p>Púlsame y te cuento algo de esta tarjeta.</p>', SOLO); }
       }
       if (!hablando) sale -= dt; else if (apoyo && !sirve(apoyo.el)) callar();
-      if (sustos >= 3 && !manso) { manso = true; if (!avisado) { avisado = true; decir('<p>Vale, me fío de ti. Púlsame y te cuento algo.</p>', 7); } }
+      if (sustos >= 3 && !manso) { manso = true; if (!avisado) { avisado = true; decir('<p>Vale, me fío de ti. Púlsame y te cuento algo.</p>', SOLO); } }
       if (!apoyo && !hablando && !gesto && sale > 0 && !ocupado()) {
         if (T > proxFrase) hablar(); else if (T > proxPica) { despegar('pica'); return; }
       }
