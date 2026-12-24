@@ -94,7 +94,7 @@ export function mountMariposa() {
   }
   setInterval(() => { // cuenta solo el tiempo con la página a la vista
     if (document.hidden || mariposa.activa || (falta -= 1) > 0) return;
-    if (oculto() || document.querySelector('.colibri-globo:not([hidden])') || document.activeElement?.matches('input, textarea, select')) { falta = 15; return; } // de una en una
+    if (oculto() || document.querySelector('.colibri-globo:not([hidden]), .bicho') || document.activeElement?.matches('input, textarea, select')) { falta = 15; return; } // de una en una
     falta = entre(...DESPUES); visita();
   }, 1000);
   mariposa.visita = visita;

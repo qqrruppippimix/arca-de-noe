@@ -15,6 +15,7 @@ const SEC_ICONS = {
 };
 import { mountPlanet } from './planeta.js?v=20261222l';
 import { mountColibri } from './colibri.js?v=20261224a';
+import { mountBichos } from './bichos.js?v=20261224a';
 import { mountMariposa } from './mariposa.js?v=20261224a';
 import { mountOrbit } from './orbita.js?v=20261222m';
 import * as api from './api.js?v=20261222j';
@@ -1065,4 +1066,5 @@ document.addEventListener('click', e => {
 setupSearch();
 route();
 mountColibri(); // colibrí de la esquina: visible en todas las páginas
+mountBichos(); // hormigas, oruga y mariquita en la zona de los insectos
 mountMariposa(); // de vez en cuando pasa una mariposa
