@@ -394,6 +394,7 @@ body.drawer-open { overflow: hidden; }
 .colibri.se-va .colibri-rama { opacity: 0; }
 .colibri-ave, .colibri-sombra { position: absolute; left: 0; top: 0; will-change: transform; }
 .colibri-sombra { filter: blur(5px); }
+.mariposa { position: fixed; left: 0; top: 0; z-index: 15; width: 84px; height: 84px; pointer-events: none; filter: drop-shadow(5px 9px 4px rgb(4 22 26 / .35)); }
 .colibri-toc { position: absolute; border: 2px solid rgb(255 255 255 / .95); border-radius: 50%; box-shadow: 0 0 0 1px rgb(4 22 26 / .35), inset 0 0 6px rgb(255 255 255 / .5); }
 .colibri-boton { position: fixed; right: 8px; bottom: 8px; z-index: 16; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .35); border-radius: 50%; background: rgb(14 59 67 / .82); color: #fff; opacity: .6; cursor: pointer; transition: opacity .2s; }
 .colibri-boton:hover, .colibri-boton:focus-visible { opacity: 1; }
@@ -412,4 +413,4 @@ body.drawer-open { overflow: hidden; }
 .colibri-globo a, .colibri-globo [data-otro], .colibri-globo [data-resp] { padding: 4px 0; font: inherit; font-weight: 600; color: inherit; background: none; border: 0; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
 .colibri-cerrar { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--soft); font-size: 22px; line-height: 1; cursor: pointer; }
 @media (pointer: coarse) { .colibri-boton { width: 44px; height: 44px; } }
-@media print { .colibri, .colibri-boton, .colibri-toque, .colibri-globo { display: none; } }
+@media print { .mariposa, .colibri, .colibri-boton, .colibri-toque, .colibri-globo { display: none; } }

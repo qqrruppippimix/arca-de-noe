@@ -2,6 +2,7 @@
 // Todo se dibuja con código (sin imágenes). No intercepta clics.
 // El pájaro es un volumen: cada pluma ocupa un sitio en 3D y se proyecta en cada cuadro, así gira de verdad y la luz le cambia.
 import { infoDe, nombreDe } from './guia.js?v=20261224a';
+import { mariposa } from './mariposa.js?v=20261224a';
 import { crearRama, RAMA } from './rama.js?v=20261224a';
 const { PI, sin, cos, abs, min, max, random, hypot, exp, round, sqrt, atan2 } = Math;
 const TAU = PI * 2, G = PI / 180;
@@ -414,8 +415,9 @@ export function mountColibri(diseno = 'tropical') {
       // cabeza: movimientos rápidos y secos, como los pájaros de verdad
       if ((mira.t -= dt) < 0) { mira = { a: entre(-.4, .3), c: entre(-1.05, 1.05), l: random() < .3 ? entre(-.4, .4) : 0, t: entre(.25, 1.7) }; if (apoyo && random() < .55) mira = { a: entre(.35, .8), c: entre(-.5, .5), l: 0, t: entre(.5, 1.4) }; if (random() < .12 && !hablando) guinada = [.75, 1.25, 1.9, 2.3, 2.6][random() * 5 | 0]; }
       let a = mira.a, c = mira.c, l = mira.l, vel = 22;
-      if (dRaton < 330 && !gesto) { // curiosidad: sigue al ratón con la mirada
-        const dx = prox.x - x, dy = prox.y - (y - 22 * k), z = 120;
+      const ve = mariposa.activa && hypot(mariposa.x - x, mariposa.y - y) < 900 ? mariposa : prox; // si hay una mariposa, no le quita ojo
+      if ((ve === mariposa || dRaton < 330) && !gesto) { // curiosidad: sigue al ratón con la mirada
+        const dx = ve.x - x, dy = ve.y - (y - 22 * k), z = 120;
         c = lim(atan2(z, dx) - p.guinada, -1.5, 1.5); a = lim(atan2(dy, hypot(dx, z)), -.9, .8); l = 0;
         if (!hablando && abs(atan2(z, dx) - guinada) > 1.3) guinada = lim(atan2(z, dx), .75, 2.5);
       }
