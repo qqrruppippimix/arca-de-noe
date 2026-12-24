@@ -275,6 +275,8 @@ export function mountColibri(diseno = 'tropical') {
   let movido = -9, sustos = 0, manso = quieto, avisado = quieto, huyo = -9, regreso = 0, cierra = 0, charla = null, invitado = false, dato = random() * DATOS.length | 0, listo = null;
   const frase = bolsa(FRASES), pregunta = bolsa(PREGUNTAS); // apariciones puntuales, en segundos con la página a la vista
   let proxFrase = 240, proxPica = entre(30, 60), hablo = 0, espontaneo = false, preguntada = null;
+  const TARJETAS = '#main .group, #main .card:not(.sk-card), #main .ccard, #main .gallery .main', ofrecidas = new WeakSet();
+  let encima = null, desde = 0, atento = false, proxOferta = 4; // tarjeta que tiene el ratón encima y desde cuándo
 
   const medir = () => {
     W = document.documentElement.clientWidth; H = innerHeight; k = W < 700 ? .68 : 1; dpr = min(2, devicePixelRatio || 1);
@@ -296,11 +298,16 @@ export function mountColibri(diseno = 'tropical') {
   };
   const ir = (meta, espera, extra = {}) => ({ meta, espera, ...extra });
   const volver = () => tramos.push(ir(() => { const q = percha(); return { x: q.x - 8, y: q.y - 50 * k }; }, .2, { mira: 2.3 }), ir(percha, 0, { posa: true, mira: 2.3 }));
-  const alzar = () => { callar(); estado = 'vuela'; gesto = null; tramos = []; tramo = null; if (!apoyo) vVaiven += .5; };
-  function visitar(el) { // vuela hasta una tarjeta, la mira y se posa en el borde
-    const r = el.getBoundingClientRect(), fx = lim(entre(.25, .75), 50 / r.width, 1 - 50 / r.width);
+  const alzar = () => { callar(); estado = 'vuela'; gesto = null; atento = false; tramos = []; tramo = null; if (!apoyo) vVaiven += .5; };
+  function visitar(el, junto) { // vuela hasta una tarjeta, la mira y se posa en el borde; con "junto", al lado contrario del ratón
+    const r = el.getBoundingClientRect(), fx = lim(junto ? (prox.x > r.left + r.width / 2 ? .25 : .75) : entre(.25, .75), 50 / r.width, 1 - 50 / r.width);
     alzar(); apoyo = { el, fx };
     tramos.push(ir({ x: x - entre(20, 60) * k, y: y - entre(60, 110) * k }, .2), ir(() => { const q = enTarjeta(); return { x: q.x - 70 * k, y: q.y + 26 * k }; }, entre(.6, 1), { mira: DER })); volver();
+  }
+  function ofrecer() { // pregunta si quieren que cuente algo de la tarjeta que están mirando
+    const n = nombreDe(apoyo.el); ofrecidas.add(apoyo.el); atento = false; invitado = true; proxOferta = T + 10; sale = max(sale, 6);
+    gesto = { tipo: 'pia', t: 0, d: .8 }; guinada = FRENTE + (guinada < FRENTE ? -.35 : .35);
+    decir(`<p>¿Quieres que te cuente algo de ${n ? `<b>${limpio(n)}</b>` : 'este animal'}?</p><p class="colibri-acciones"><button type="button" data-si>Sí, cuéntame</button><button type="button" data-no>Ahora no</button></p>${CERRAR}`, SOLO);
   }
   function huir() { // sale disparado en dirección contraria al ratón
     const a = atan2(y - prox.y, x - prox.x) + entre(-.5, .5), d = entre(210, 330) * k; let hx = x + cos(a) * d, hy = y + sin(a) * d;
@@ -335,7 +342,7 @@ export function mountColibri(diseno = 'tropical') {
     if (plan === undefined) plan = apoyo ? 'casa' : T > 45 && random() < .17 ? 'fuera' : random() < .5 ? 'tarjeta' : 'paseo';
     if (plan === 'fuera') return marcharse();
     if (plan === 'pica') return picar();
-    if (plan === 'tarjeta') { const t = [...document.querySelectorAll('#main .group, #main .card:not(.sk-card), #main .ccard, #main .gallery .main')].filter(sirve); if (t.length) return visitar(t[random() * t.length | 0]); }
+    if (plan === 'tarjeta') { const t = [...document.querySelectorAll(TARJETAS)].filter(sirve); if (t.length) return visitar(t[random() * t.length | 0]); }
     alzar(); const deTarjeta = apoyo; apoyo = null;
     const izq = W < 700 ? .14 : .42, alto = () => entre(H * .2, H * .62), lejos = () => entre(W * izq, W - 100 * k);
     let px = x - entre(30, 90) * k;
@@ -390,6 +397,8 @@ export function mountColibri(diseno = 'tropical') {
   }
   globo.addEventListener('click', e => {
     const r = e.target.closest('[data-resp]'); if (r) { gesto = { tipo: 'pia', t: 0, d: .8 }; decir(`<p>${preguntada[1 + +r.dataset.resp][1]}</p>${CERRAR}`, 11); return; }
+    if (e.target.closest('[data-si]')) { contar(); return; }
+    if (e.target.closest('[data-no]') || (globo.querySelector('[data-no]') && e.target.closest('.colibri-cerrar'))) { proxOferta = T + 90; sale = min(sale, 1.5); callar(); return; } // no insiste
     if (espontaneo && e.target.closest('.colibri-cerrar')) proxFrase = T + 900; // si le cierran el globo, calla un buen rato
     if (e.target.closest('[data-otro]')) contar(); else if (e.target.closest('a, .colibri-cerrar')) { callar(); if (!e.target.closest('a')) toque.focus({ preventScroll: true }); } });
   toque.addEventListener('click', e => { if (e.detail && !manso && !apoyo) { prox = { x: e.clientX, y: e.clientY }; huir(); } else globo.hidden || (!charla && !globo.querySelector('a')) ? contar() : callar(); });
@@ -409,14 +418,14 @@ export function mountColibri(diseno = 'tropical') {
     const dRaton = hypot(prox.x - x, prox.y - y), hablando = !globo.hidden;
     if (hablando && T > cierra && !globo.matches(':hover, :focus-within')) callar();
     if (estado === 'fuera') { if ((regreso -= dt) < 0) volverDeFuera(); return; }
-    if (!manso && !(apoyo && estado === 'posado') && dRaton < 66 * k && T - movido < .35 && T - huyo > .55 && !caja.classList.contains('se-va')) huir(); // al principio no se deja tocar
+    if (!manso && !atento && !(apoyo && estado === 'posado') && dRaton < 66 * k && T - movido < .35 && T - huyo > .55 && !caja.classList.contains('se-va')) huir(); // al principio no se deja tocar
 
     if (estado === 'posado') {
       // cabeza: movimientos rápidos y secos, como los pájaros de verdad
       if ((mira.t -= dt) < 0) { mira = { a: entre(-.4, .3), c: entre(-1.05, 1.05), l: random() < .3 ? entre(-.4, .4) : 0, t: entre(.25, 1.7) }; if (apoyo && random() < .55) mira = { a: entre(.35, .8), c: entre(-.5, .5), l: 0, t: entre(.5, 1.4) }; if (random() < .12 && !hablando) guinada = [.75, 1.25, 1.9, 2.3, 2.6][random() * 5 | 0]; }
       let a = mira.a, c = mira.c, l = mira.l, vel = 22;
       const ve = mariposa.activa && hypot(mariposa.x - x, mariposa.y - y) < 900 ? mariposa : prox; // si hay una mariposa, no le quita ojo
-      if ((ve === mariposa || dRaton < 330) && !gesto) { // curiosidad: sigue al ratón con la mirada
+      if ((ve === mariposa || encima || dRaton < 330) && !gesto) { // curiosidad: sigue al ratón con la mirada
         const dx = ve.x - x, dy = ve.y - (y - 22 * k), z = 120;
         c = lim(atan2(z, dx) - p.guinada, -1.5, 1.5); a = lim(atan2(dy, hypot(dx, z)), -.9, .8); l = 0;
         if (!hablando && abs(atan2(z, dx) - guinada) > 1.3) guinada = lim(atan2(z, dx), .75, 2.5);
@@ -446,6 +455,10 @@ export function mountColibri(diseno = 'tropical') {
       }
       if (!hablando) sale -= dt; else if (apoyo && !sirve(apoyo.el)) callar();
       if (sustos >= 3 && !manso) { manso = true; if (!avisado) { avisado = true; decir('<p>Vale, me fío de ti. Púlsame y te cuento algo.</p>', SOLO); } }
+      if (hablando) proxOferta = max(proxOferta, T + 8);
+      else if (encima && T - desde > .9 && T > proxOferta && !ofrecidas.has(encima) && !ocupado() && sirve(encima)) { // atento a la tarjeta que miras
+        if (apoyo?.el === encima) ofrecer(); else { const el = encima; visitar(el, true); atento = true; return; }
+      }
       if (!apoyo && !hablando && !gesto && sale > 0 && !ocupado()) {
         if (T > proxFrase) hablar(); else if (T > proxPica) { despegar('pica'); return; }
       }
@@ -485,7 +498,7 @@ export function mountColibri(diseno = 'tropical') {
       }
       if (liba) vVaiven += sin(T * 9) * .25 * dt;
       if (tramo.t > tramo.dur + tramo.espera) {
-        if (tramo.posa) { estado = 'posado'; if (!apoyo) vVaiven -= .55; sale = apoyo ? entre(9, 15) : entre(9, 20); toque.setAttribute('aria-label', apoyo ? `Colibrí: cuéntame algo de ${nombreDe(apoyo.el)}` : 'Colibrí: cuéntame una curiosidad'); proxGesto = .5; vx = vy = 0; mira.t = 0; }
+        if (tramo.posa) { estado = 'posado'; if (!apoyo) vVaiven -= .55; sale = apoyo ? entre(9, 15) : entre(9, 20); toque.setAttribute('aria-label', apoyo ? `Colibrí: cuéntame algo de ${nombreDe(apoyo.el)}` : 'Colibrí: cuéntame una curiosidad'); proxGesto = .5; vx = vy = 0; mira.t = 0; if (atento) { atento = false; if (apoyo?.el === encima) ofrecer(); } }
         if (tramo.fin) { parar(); return; }
         if (tramo.fuera) { estado = 'fuera'; regreso = entre(15, 35); x = -500; tramo = null; return; }
         tramo = null;
@@ -513,7 +526,8 @@ export function mountColibri(diseno = 'tropical') {
     L = crearAve(document.documentElement.clientWidth >= 700); rama = await crearRama(diseno); lienzo = document.createElement('canvas'); sombra = document.createElement('canvas');
     lienzo.className = 'colibri-ave'; sombra.className = 'colibri-sombra'; caja.append(rama.nodo, sombra, lienzo); g = lienzo.getContext('2d'); gs = sombra.getContext('2d');
     medir(); addEventListener('resize', () => { medir(); if (visible && (quieto || estado === 'posado')) { ({ x, y } = percha()); pintar(); } });
-    const raton = e => { if (hypot(e.clientX - prox.x, e.clientY - prox.y) > 1.5) movido = T; prox = { x: e.clientX, y: e.clientY }; };
+    const raton = e => { if (hypot(e.clientX - prox.x, e.clientY - prox.y) > 1.5) movido = T; prox = { x: e.clientX, y: e.clientY };
+      const el = e.pointerType === 'mouse' ? e.target.closest?.(TARJETAS) || null : null; if (el !== encima && !e.target.closest?.('.colibri-globo, .colibri-toque')) { encima = el; desde = T; } };
     addEventListener('pointermove', raton, { passive: true });
   }
   async function arrancar(entrando) {
