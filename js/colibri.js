@@ -272,7 +272,7 @@ export function mountColibri(diseno = 'tropical') {
   let tramos = [], tramo = null, prox = { x: -999, y: -999 }, apoyo = null; // apoyo: tarjeta en la que está posado (null = su rama)
   let movido = -9, sustos = 0, manso = quieto, avisado = quieto, huyo = -9, regreso = 0, cierra = 0, charla = null, invitado = false, dato = random() * DATOS.length | 0, listo = null;
   const frase = bolsa(FRASES), pregunta = bolsa(PREGUNTAS); // apariciones puntuales, en segundos con la página a la vista
-  let proxFrase = entre(50, 90), proxPica = entre(30, 60), hablo = 0, espontaneo = false, preguntada = null;
+  let proxFrase = 240, proxPica = entre(30, 60), hablo = 0, espontaneo = false, preguntada = null;
 
   const medir = () => {
     W = document.documentElement.clientWidth; H = innerHeight; k = W < 700 ? .68 : 1; dpr = min(2, devicePixelRatio || 1);
@@ -355,7 +355,7 @@ export function mountColibri(diseno = 'tropical') {
   function callar() { globo.hidden = true; charla = null; espontaneo = false; }
   const CERRAR = '<button type="button" class="colibri-cerrar" aria-label="Cerrar">×</button>', limpio = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   function hablar(que = hablo++ % 3 === 1 ? 'pregunta' : 'frase') { // una de cada tres veces, pregunta
-    proxFrase = T + entre(180, 300); proxPica = max(proxPica, T + 40); charla = null;
+    proxFrase = T + 240; proxPica = max(proxPica, T + 40); charla = null;
     gesto = { tipo: 'pia', t: 0, d: .8 }; guinada = FRENTE + (guinada < FRENTE ? -.35 : .35);
     if (que === 'pregunta') { const [t, ...r] = preguntada = pregunta(); decir(`<p>${t}</p><p class="colibri-acciones">${r.map((v, i) => `<button type="button" data-resp="${i}">${v[0]}</button>`).join('')}</p>${CERRAR}`, 20); }
     else decir(`<p>${frase()}</p>${CERRAR}`, 10);
