@@ -256,6 +256,19 @@ const SOLO = 5; // segundos que dura lo que dice por su cuenta si nadie interact
 const bolsa = lista => { let quedan = []; return () => { if (!quedan.length) quedan = lista.map(v => [random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]); return quedan.pop(); }; }; // sin repetir hasta agotarlas
 const recordar = v => { try { localStorage.setItem(CLAVE, v); } catch { /* sin almacenamiento: vale para esta visita */ } };
 
+// Busca dónde poner el cartel: prueba varios sitios y se queda con el que menos tapa. mirada y posada son rectángulos de tarjetas.
+export function colocar(w, h, x, y, k, W, H, mirada, posada, previo) {
+  const S = 10, sitios = [[x - w * .72, y - 62 * k - h], [x + 52 * k, y - h * .6], [x - 52 * k - w, y - h * .6]];
+  for (const r of [mirada, posada]) if (r) sitios.push([r.right + S, max(y - h / 2, r.top)], [r.left - S - w, max(y - h / 2, r.top)], [x + 48 * k, r.top - S - h], [x - 48 * k - w, r.top - S - h], [r.left + r.width / 2 - w / 2, r.bottom + S]);
+  const pisa = (gx, gy, r) => r ? max(0, min(gx + w, r.right) - max(gx, r.left)) * max(0, min(gy + h, r.bottom) - max(gy, r.top)) : 0, ave = { left: x - 34 * k, right: x + 34 * k, top: y - 46 * k, bottom: y + 46 * k };
+  let mejor = null;
+  sitios.forEach(([a, b], i) => {
+    const gx = lim(a, 12, max(12, W - w - 12)), gy = lim(b, 84, max(84, H - h - 12)), coste = pisa(gx, gy, mirada) * 10 + pisa(gx, gy, posada) * 4 + pisa(gx, gy, ave) * 6 + hypot(gx + w / 2 - x, gy + h / 2 - y) * 4 - (i === previo ? 600 : 0);
+    if (!mejor || coste < mejor.coste) mejor = { x: gx, y: gy, i, coste };
+  });
+  return mejor;
+}
+
 export function mountColibri(diseno = 'tropical') {
   if (document.querySelector('.colibri')) return;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -360,7 +373,8 @@ export function mountColibri(diseno = 'tropical') {
   }
   const atras = i => ir(() => { const q = enFlor(i)(); return { x: q.x - 62 * k, y: q.y - 12 }; }, .22, { mira: .02, recula: true }); // sale de la flor marcha atrás
   // ---------- Conversación ----------
-  function decir(html, dura) { globo.innerHTML = html; globo.hidden = false; cierra = T + dura; situar(); }
+  let mirada = null, hueco = null; // tarjeta que no hay que tapar y sitio elegido para el cartel
+  function decir(html, dura) { if (globo.hidden) { hueco = null; mirada = encima || apoyo?.el; } globo.innerHTML = html; globo.hidden = false; cierra = T + dura; situar(); }
   function callar() { globo.hidden = true; charla = null; espontaneo = false; }
   const CERRAR = '<button type="button" class="colibri-cerrar" aria-label="Cerrar">×</button>', limpio = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   function hablar(que = hablo++ % 3 === 1 ? 'pregunta' : 'frase') { // una de cada tres veces, pregunta
@@ -390,10 +404,11 @@ export function mountColibri(diseno = 'tropical') {
     const { info, i } = charla, d = info.datos[i % info.datos.length], [href, enlace] = d.enlace || [info.href, info.enlace];
     decir(`<p class="colibri-titulo"><b>${limpio(info.titulo)}</b>${info.sci ? ` <i>${limpio(info.sci)}</i>` : ''}</p><p>${d.t}</p>${d.fuente ? `<p class="colibri-fuente">Fuente: <a href="${limpio(d.fuente[1])}" target="_blank" rel="noopener">${d.fuente[0]}</a> (CC BY-SA)</p>` : ''}<p class="colibri-acciones">${href ? `<a href="${limpio(href)}">${enlace}</a>` : ''}${info.datos.length > 1 ? '<button type="button" data-otro>Otro dato</button>' : ''}</p>${CERRAR}`, 24);
   }
-  function situar() { // encima; si no cabe, debajo; y si tampoco, al lado, para no taparlo
-    const w = globo.offsetWidth, h = globo.offsetHeight; let gx = lim(x - w * .72, 12, W - w - 12), gy = y - 62 * k - h;
-    if (gy < 84) { gy = y + 70 * k; if (gy + h > H - 12) { gy = lim(y - h / 2, 84, max(84, H - h - 12)); gx = x + 64 * k + w < W - 12 ? x + 64 * k : max(12, x - 64 * k - w); } }
-    globo.style.transform = `translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`;
+  function situar() { // junto al pájaro, pero sin tapar la tarjeta que se está mirando
+    if (encima && T - desde > .7 && !globo.matches(':hover, :focus-within')) mirada = encima; // al ir con el ratón hacia el cartel no se mueve
+    const caja = el => el?.isConnected ? el.getBoundingClientRect() : null;
+    hueco = colocar(globo.offsetWidth, globo.offsetHeight, x, y, k, W, H, caja(mirada), caja(apoyo?.el), hueco?.i);
+    globo.style.transform = `translate3d(${hueco.x.toFixed(1)}px,${hueco.y.toFixed(1)}px,0)`;
   }
   globo.addEventListener('click', e => {
     const r = e.target.closest('[data-resp]'); if (r) { gesto = { tipo: 'pia', t: 0, d: .8 }; decir(`<p>${preguntada[1 + +r.dataset.resp][1]}</p>${CERRAR}`, 11); return; }
