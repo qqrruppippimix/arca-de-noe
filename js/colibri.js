@@ -1,8 +1,8 @@
 // Colibrí del Arca: vive posado en una ramita anclada abajo a la derecha y de vez en cuando sale a revolotear.
 // Todo se dibuja con código (sin imágenes). No intercepta clics.
 // El pájaro es un volumen: cada pluma ocupa un sitio en 3D y se proyecta en cada cuadro, así gira de verdad y la luz le cambia.
-import { infoDe, nombreDe } from './guia.js?v=20261223i';
-import { crearRama, RAMA } from './rama.js?v=20261223i';
+import { infoDe, nombreDe } from './guia.js?v=20261224a';
+import { crearRama, RAMA } from './rama.js?v=20261224a';
 const { PI, sin, cos, abs, min, max, random, hypot, exp, round, sqrt, atan2 } = Math;
 const TAU = PI * 2, G = PI / 180;
 const entre = (a, b) => a + random() * (b - a);
@@ -223,6 +223,35 @@ const TROQ = '#/taxon/5562', DATOS = [
   ['Somos más de 360 especies de colibríes, y todas vivimos en América.', TROQ, 'Conócelas'],
   ['También los hay grandes: el colibrí gigante ronda los 20 gramos, diez veces más que el zunzuncito.', '#/especie/6255', 'Ver la ficha del gigante'],
 ];
+// Lo que dice por su cuenta, muy de vez en cuando
+const FRASES = [
+  'Cada flor que se abre es un pequeño milagro que no pide aplausos.',
+  'La vida lleva miles de millones de años abriéndose camino. Y aquí estamos, tú y yo.',
+  'En una gota de rocío cabe el amanecer entero.',
+  'Nada en la naturaleza tiene prisa, y aun así todo florece.',
+  'Un bosque entero estuvo una vez dormido dentro de unas semillas.',
+  'Qué maravilla: somos parientes de todo lo que vuela, nada, corre y florece.',
+  'El canto de un pájaro al alba es la forma que tiene el día de dar las gracias.',
+  'Mira despacio: hasta la hoja más pequeña guarda un mundo.',
+  'El hierro de tu sangre nació dentro de una estrella. ¿No es pura magia?',
+  'Peso poco más que una moneda y, aun así, el cielo me hace sitio.',
+  'Cuidar un árbol es hacerle un regalo a alguien que aún no ha nacido.',
+  'La lluvia, la tierra, una semilla… y de pronto, la vida.',
+  'El mar respira, el bosque respira, tú respiras. Es el mismo aire dando vueltas.',
+  'Hay belleza en todas partes. A veces solo hace falta quedarse quieto un momento.',
+];
+// Pregunta y respuestas: [lo que se pulsa, lo que contesta]
+const PREGUNTAS = [
+  ['¿Cuándo fue la última vez que te paraste a escuchar a un pájaro?', ['Hoy mismo', '¡Qué bien! Seguro que él también notó que lo escuchabas.'], ['Ni me acuerdo', 'Prueba mañana al amanecer: es cuando mejor cantamos.']],
+  ['Si pudieras ser un animal por un día, ¿qué elegirías?', ['Volar', 'Buena elección. Desde arriba, el mundo no tiene fronteras.'], ['Nadar', 'El mar cubre casi tres cuartas partes del planeta: tendrías dónde elegir.']],
+  ['¿Eres más de mar o de bosque?', ['De mar', 'Pues respira hondo: buena parte del oxígeno de la Tierra lo produce el plancton del mar.'], ['De bosque', 'Allí, bajo tus pies, los hongos y las raíces forman redes inmensas.']],
+  ['¿Has mirado hoy al cielo?', ['Sí', 'Entonces ya has visto el techo de la casa que compartimos todos.'], ['Todavía no', 'Asómate un momento. Yo te guardo el sitio.']],
+  ['¿Sabes quién tiene tres corazones?', ['El pulpo', '¡Eso es! Tres corazones y la sangre azul.'], ['La ballena', 'Es el pulpo: tres corazones y la sangre azul. La ballena tiene uno, pero enorme.']],
+  ['En los caballitos de mar, ¿quién lleva a las crías en el vientre?', ['El padre', '¡Exacto! La madre pone los huevos en la bolsa del padre, y es él quien da a luz.'], ['La madre', 'Es el padre: guarda los huevos en su bolsa hasta que nacen las crías.']],
+  ['¿Con qué saborean las mariposas la hoja en la que se posan?', ['Con las patas', '¡Muy bien! Así saben si es buena planta para poner sus huevos.'], ['Con las alas', 'Con las patas. Así saben si es buena planta para poner sus huevos.']],
+  ['¿Quién duerme con medio cerebro despierto?', ['El delfín', '¡Sí! Así puede seguir subiendo a respirar mientras descansa.'], ['El oso', 'Es el delfín: así puede seguir subiendo a respirar mientras descansa.']],
+];
+const bolsa = lista => { let quedan = []; return () => { if (!quedan.length) quedan = lista.map(v => [random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]); return quedan.pop(); }; }; // sin repetir hasta agotarlas
 const recordar = v => { try { localStorage.setItem(CLAVE, v); } catch { /* sin almacenamiento: vale para esta visita */ } };
 
 export function mountColibri(diseno = 'tropical') {
@@ -242,6 +271,8 @@ export function mountColibri(diseno = 'tropical') {
   let mira = { a: 0, c: 0, l: 0, t: 0 }, gesto = null, proxGesto = 1.6, proxParpadeo = 1.5, parpadeo = 0;
   let tramos = [], tramo = null, prox = { x: -999, y: -999 }, apoyo = null; // apoyo: tarjeta en la que está posado (null = su rama)
   let movido = -9, sustos = 0, manso = quieto, avisado = quieto, huyo = -9, regreso = 0, cierra = 0, charla = null, invitado = false, dato = random() * DATOS.length | 0, listo = null;
+  const frase = bolsa(FRASES), pregunta = bolsa(PREGUNTAS); // apariciones puntuales, en segundos con la página a la vista
+  let proxFrase = entre(50, 90), proxPica = entre(30, 60), hablo = 0, espontaneo = false, preguntada = null;
 
   const medir = () => {
     W = document.documentElement.clientWidth; H = innerHeight; k = W < 700 ? .68 : 1; dpr = min(2, devicePixelRatio || 1);
@@ -279,6 +310,21 @@ export function mountColibri(diseno = 'tropical') {
     alzar(); apoyo = null; const lado = random() < .5 ? -1 : 1;
     tramos.push(ir({ x: x - 50 * k, y: y - 110 * k }, .4), ir({ x: entre(W * .4, W * .7), y: entre(H * .25, H * .45) }, .6, { mira: FRENTE }), ir({ x: lado < 0 ? -190 : W + 190, y: entre(60, H * .4) }, 0, { fuera: true }));
   }
+  function picar() { // se acerca y da unos golpecitos con el pico en la pantalla, como si fuera un cristal
+    alzar(); apoyo = null; proxPica = T + entre(120, 240); proxFrase = max(proxFrase, T + 30);
+    let px, py, n = 0; do { px = entre(W * .3, W * .7); py = entre(H * .36, H * .6); } while (hypot(px - prox.x, py - prox.y) < 190 * k && ++n < 12);
+    const lado = random() < .5 ? -1 : 1, golpes = []; let s = .45;
+    for (let r = 0, R = random() < .4 ? 3 : 2; r < R; r++) { for (let i = 0, N = 2 + (random() * 3 | 0); i < N; i++) { golpes.push(s); s += entre(.15, .2); } s += entre(.5, .9); }
+    tramos.push(ir({ x: x - 50 * k, y: y - 100 * k }, .25), ir({ x: px, y: py }, s, { mira: FRENTE + lado * .5, cerca: 1.4, pica: golpes }), ir({ x: px + 40 * lado * k, y: py - 50 * k }, .3, { mira: FRENTE }));
+    volver();
+  }
+  function toc() { // onda en el punto donde toca la punta del pico
+    const c = marco(p.guinada, p.giro, p.alabeo)([20, -1, 0]), q = marco(p.guinada + p.cuello, p.cabeza, p.alabeo * .25 + p.ladeo)([54, -2, 0]).map((v, i) => v + c[i]), f = foco(q[2]) * k * p.cerca;
+    for (const [tam, espera] of [[44, 0], [80, 70]]) {
+      const o = document.createElement('span'); o.className = 'colibri-toc'; o.style.cssText = `left:${x + q[0] * f}px;top:${y + q[1] * f}px;width:${tam * k}px;height:${tam * k}px`; caja.append(o);
+      o.animate([{ transform: 'translate(-50%,-50%) scale(.1)', opacity: .95 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 480, delay: espera, easing: 'ease-out', fill: 'both' }).onfinish = () => o.remove();
+    }
+  }
   function volverDeFuera() {
     estado = 'vuela'; tramo = null; x = random() < .5 ? -170 : W + 170; y = entre(80, H * .4); vx = vy = 0; p.vuelo = p.altura = 1; tramos = [ir({ x: entre(W * .35, W * .75), y: entre(H * .2, H * .5) }, .6, { mira: FRENTE })]; volver();
   }
@@ -286,6 +332,7 @@ export function mountColibri(diseno = 'tropical') {
     if (estado !== 'posado') return;
     if (plan === undefined) plan = apoyo ? 'casa' : T > 45 && random() < .17 ? 'fuera' : random() < .5 ? 'tarjeta' : 'paseo';
     if (plan === 'fuera') return marcharse();
+    if (plan === 'pica') return picar();
     if (plan === 'tarjeta') { const t = [...document.querySelectorAll('#main .group, #main .card:not(.sk-card), #main .ccard, #main .gallery .main')].filter(sirve); if (t.length) return visitar(t[random() * t.length | 0]); }
     alzar(); const deTarjeta = apoyo; apoyo = null;
     const izq = W < 700 ? .14 : .42, alto = () => entre(H * .2, H * .62), lejos = () => entre(W * izq, W - 100 * k);
@@ -305,9 +352,18 @@ export function mountColibri(diseno = 'tropical') {
   const atras = i => ir(() => { const q = enFlor(i)(); return { x: q.x - 62 * k, y: q.y - 12 }; }, .22, { mira: .02, recula: true }); // sale de la flor marcha atrás
   // ---------- Conversación ----------
   function decir(html, dura) { globo.innerHTML = html; globo.hidden = false; cierra = T + dura; situar(); }
-  function callar() { globo.hidden = true; charla = null; }
+  function callar() { globo.hidden = true; charla = null; espontaneo = false; }
   const CERRAR = '<button type="button" class="colibri-cerrar" aria-label="Cerrar">×</button>', limpio = t => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  function hablar(que = hablo++ % 3 === 1 ? 'pregunta' : 'frase') { // una de cada tres veces, pregunta
+    proxFrase = T + entre(180, 300); proxPica = max(proxPica, T + 40); charla = null;
+    gesto = { tipo: 'pia', t: 0, d: .8 }; guinada = FRENTE + (guinada < FRENTE ? -.35 : .35);
+    if (que === 'pregunta') { const [t, ...r] = preguntada = pregunta(); decir(`<p>${t}</p><p class="colibri-acciones">${r.map((v, i) => `<button type="button" data-resp="${i}">${v[0]}</button>`).join('')}</p>${CERRAR}`, 20); }
+    else decir(`<p>${frase()}</p>${CERRAR}`, 10);
+    espontaneo = true;
+  }
+  const ocupado = () => !!document.activeElement?.matches('input, textarea, select'); // no interrumpe a quien está escribiendo
   function contar() {
+    espontaneo = false;
     if (!quieto) { gesto = { tipo: 'pia', t: 0, d: .8 }; guinada = FRENTE + (guinada < FRENTE ? -.35 : .35); }
     if (apoyo) return contarDe(apoyo.el);
     charla = null; const [t, href, enlace] = DATOS[dato = (dato + 1) % DATOS.length];
@@ -330,7 +386,10 @@ export function mountColibri(diseno = 'tropical') {
     if (gy < 84) { gy = y + 70 * k; if (gy + h > H - 12) { gy = lim(y - h / 2, 84, max(84, H - h - 12)); gx = x + 64 * k + w < W - 12 ? x + 64 * k : max(12, x - 64 * k - w); } }
     globo.style.transform = `translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`;
   }
-  globo.addEventListener('click', e => { if (e.target.closest('[data-otro]')) contar(); else if (e.target.closest('a, .colibri-cerrar')) { callar(); if (!e.target.closest('a')) toque.focus({ preventScroll: true }); } });
+  globo.addEventListener('click', e => {
+    const r = e.target.closest('[data-resp]'); if (r) { gesto = { tipo: 'pia', t: 0, d: .8 }; decir(`<p>${preguntada[1 + +r.dataset.resp][1]}</p>${CERRAR}`, 11); return; }
+    if (espontaneo && e.target.closest('.colibri-cerrar')) proxFrase = T + 900; // si le cierran el globo, calla un buen rato
+    if (e.target.closest('[data-otro]')) contar(); else if (e.target.closest('a, .colibri-cerrar')) { callar(); if (!e.target.closest('a')) toque.focus({ preventScroll: true }); } });
   toque.addEventListener('click', e => { if (e.detail && !manso && !apoyo) { prox = { x: e.clientX, y: e.clientY }; huir(); } else globo.hidden || (!charla && !globo.querySelector('a')) ? contar() : callar(); });
   addEventListener('hashchange', () => { callar(); if (!quieto) setTimeout(() => { // a veces acompaña al abrir una ficha
     if (visible && estado === 'posado' && /^#\/(especie|nombre|taxon)/.test(location.hash) && random() < .65) { const f = document.querySelector('#main .gallery .main') || document.querySelector('#main .card:not(.sk-card)'); if (f && sirve(f)) visitar(f); } }, 2200); });
@@ -384,6 +443,9 @@ export function mountColibri(diseno = 'tropical') {
       }
       if (!hablando) sale -= dt; else if (apoyo && !sirve(apoyo.el)) callar();
       if (sustos >= 3 && !manso) { manso = true; if (!avisado) { avisado = true; decir('<p>Vale, me fío de ti. Púlsame y te cuento algo.</p>', 7); } }
+      if (!apoyo && !hablando && !gesto && sale > 0 && !ocupado()) {
+        if (T > proxFrase) hablar(); else if (T > proxPica) { despegar('pica'); return; }
+      }
       if (sale < 0) despegar(manso && random() < .1 ? 'tarjeta' : undefined);
     } else {
       if (!tramo) {
@@ -404,7 +466,7 @@ export function mountColibri(diseno = 'tropical') {
       let giro = (-42 + 40 * max(0, avance) + 14 * min(0, avance)) * G + lim(vy / 1700, -.3, .3) - acel * -rumbo * -.35; // al frenar levanta el pecho
       if (liba) giro = LIBANDO; if (tramo.posa) giro = mezcla(giro, POSADO, e);
       if ((mira.t -= dt) < 0) mira = { a: entre(-.18, .2), c: entre(-.4, .4), l: 0, t: entre(.25, .8) };
-      const enFrente = tramo.mira === FRENTE && u >= 1, pf = liba ? RAMA.flores[tramo.liba].pico : 0;
+      const enFrente = (tramo.mira === FRENTE || tramo.pica) && u >= 1, pf = liba ? RAMA.flores[tramo.liba].pico : 0;
       sigue('giro', giro, 13); sigue('cabeza', tramo.liba !== undefined && u > .5 ? RAMA.flores[tramo.liba].pico + sin(T * 9) * .03 * (pf ? 1 : 0) : enFrente ? .08 : mira.a, 16);
       sigue('cuello', tramo.liba !== undefined || tramo.recula ? 0 : enFrente ? sin(T * 2.3) * .35 : mira.c, 16); sigue('ladeo', enFrente ? sin(T * 1.7) * .3 : 0, 10); gira(tramo.posa ? 16 : 21);
       sigue('alabeo', lim(vGiro * .045, -.55, .55) + (u >= 1 && !liba ? sin(T * 3.1) * .08 : 0), 12); sigue('empuje', max(0, avance), 10);
@@ -412,6 +474,12 @@ export function mountColibri(diseno = 'tropical') {
       sigue('hueco', 0, 12); sigue('estira', 0, 20); sigue('pico', 0, 20);
       const freno = tramo.posa ? sin(u * PI) : max(0, -acel * rumbo, -avance);
       sigue('abanico', .06 + .15 * freno + (u >= 1 ? .04 + .03 * sin(T * 3) : 0), 16); sigue('cola', .1 * sin(T * 4) + lim(-vy / 1600, -.3, .3) + (u >= 1 ? .22 : 0), 10);
+      if (tramo.pica && u >= 1) { // golpecitos secos: adelanta la cabeza y rebota
+        const s = tramo.t - tramo.dur, cerca = tramo.pica.reduce((m, t) => min(m, abs(s - t)), 9), golpe = max(0, 1 - cerca / .075);
+        if (cerca < .32) { p.cuello = mezcla(p.cuello, 0, .5); p.ladeo = mezcla(p.ladeo, 0, .5); }
+        p.cabeza = mezcla(p.cabeza, .04 + .2 * golpe, .7); p.cerca = 1.4 + .15 * golpe; p.giro += .12 * golpe * dt * 20;
+        while (tramo.dado === undefined || tramo.pica[tramo.dado] <= s) { if (tramo.dado === undefined) { tramo.dado = 0; continue; } tramo.dado++; toc(); }
+      }
       if (liba) vVaiven += sin(T * 9) * .25 * dt;
       if (tramo.t > tramo.dur + tramo.espera) {
         if (tramo.posa) { estado = 'posado'; if (!apoyo) vVaiven -= .55; sale = apoyo ? entre(9, 15) : entre(9, 20); toque.setAttribute('aria-label', apoyo ? `Colibrí: cuéntame algo de ${nombreDe(apoyo.el)}` : 'Colibrí: cuéntame una curiosidad'); proxGesto = .5; vx = vy = 0; mira.t = 0; }
@@ -465,5 +533,5 @@ export function mountColibri(diseno = 'tropical') {
   if (recordado() !== 'no') arrancar(false);
   else caja.hidden = toque.hidden = true;
   rotular();
-  caja.__colibri = { visitar, async cambiarRama(d) { const n = await crearRama(d); rama.nodo.replaceWith(n.nodo); rama = n; medir(); }, despegar, contar, huir, p, get sustos() { return sustos; }, get manso() { return manso; }, get apoyo() { return apoyo?.el.className; }, get pos() { return { x, y }; }, get estado() { return estado + (tramo?.liba !== undefined ? ' liba' : tramo?.posa ? ' posa' : tramo?.recula ? ' recula' : tramo?.rapido ? ' huye' : tramo?.mira === FRENTE ? ' frente' : ''); } };
+  caja.__colibri = { visitar, async cambiarRama(d) { const n = await crearRama(d); rama.nodo.replaceWith(n.nodo); rama = n; medir(); }, despegar, contar, hablar, huir, p, get sustos() { return sustos; }, get manso() { return manso; }, get apoyo() { return apoyo?.el.className; }, get pos() { return { x, y }; }, get estado() { return estado + (tramo?.liba !== undefined ? ' liba' : tramo?.posa ? ' posa' : tramo?.recula ? ' recula' : tramo?.rapido ? ' huye' : tramo?.mira === FRENTE ? ' frente' : ''); } };
 }
