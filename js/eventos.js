@@ -1,7 +1,5 @@
 // Evento especial al entrar en un grupo desde la portada: 15 segundos de vídeo real de esos animales difuminado de fondo, por detrás de las tarjetas.
 // Los vídeos se ven en directo desde Wikimedia Commons, con su autor y su licencia. No interceptan clics y se cortan al cambiar de página o con Escape.
-import { crearSalto, FOTO } from './salto.js?v=20261224e';
-
 const BASE = 'https://upload.wikimedia.org/wikipedia/commons/';
 const VIDEOS = {
   arrecife: { ruta: '2/24/Tropical_Fish_Banner_Fish_on_Coral_Reef.webm', autor: 'underwatercam', lic: 'CC BY 3.0', hd: true },
@@ -35,20 +33,20 @@ const VIDEOS = {
 };
 // Planos de cada grupo: [vídeo, segundo en que empieza, segundos que dura (suman 15), encuadre vertical, velocidad]
 const ESCENAS = {
-  mamiferos: { alto: .86, planos: [['elefantes', 32.5, 8, '40%'], ['nus', 4.6, 7, '40%']] },
-  aves: { alto: .86, planos: [['estorninos', 12.2, 7.5, '45%'], ['flamencos', 111.6, 7.5, '35%']] },
-  reptiles: { alto: .86, planos: [['serpiente', 51, 5, '50%'], ['camaleon', 4, 4.6, '12%'], ['tortuga', 9, 5.4, '45%']] },
-  anfibios: { alto: .86, planos: [['ranita', 62, 7.5, '30%'], ['ranita', 99, 7.5, '20%']] },
-  peces: { alto: .6, agua: true, salto: true, planos: [['arrecife', 0, 15, '70%', .86]] },
-  insectos: { alto: .86, planos: [['monarca', 4, 7.5, '45%'], ['acraea', 1, 7.5, '30%']] },
-  aracnidos: { alto: .86, planos: [['saltarina', 16, 7.5, '45%'], ['tejedora', 28, 7.5, '50%']] },
-  crustaceos: { alto: .86, planos: [['ermitano', .5, 7.5, '55%'], ['cangrejo', 37, 7.5, '45%']] },
-  miriapodos: { alto: .86, planos: [['bola', 12, 7.5, '50%'], ['milpies', 1, 7.5, '45%']] },
-  moluscos: { alto: .86, planos: [['caracol', 33, 7, '45%'], ['pulpo', .8, 8, '35%']] },
-  cnidarios: { alto: .74, agua: true, planos: [['ortiga', 2, 7, '45%'], ['ortigas', 3, 8, '45%']] },
-  equinodermos: { alto: .86, planos: [['estrella', 3.6, 7.4, '55%', .56], ['voltereta', 142, 7.6, '45%', 4]] },
-  anelidos: { alto: .86, planos: [['lombriz', 8, 5, '50%'], ['fuego', 88, 5, '55%'], ['tubos', 12, 5, '50%']] },
-  esponjas: { alto: .74, agua: true, planos: [['cuerda', 3, 7.5, '45%'], ['cristal', 57.6, 7.5, '40%']] },
+  mamiferos: [['elefantes', 32.5, 8, '40%'], ['nus', 4.6, 7, '40%']],
+  aves: [['estorninos', 12.2, 7.5, '45%'], ['flamencos', 111.6, 7.5, '35%']],
+  reptiles: [['serpiente', 51, 5, '50%'], ['camaleon', 4, 4.6, '12%'], ['tortuga', 9, 5.4, '45%']],
+  anfibios: [['ranita', 62, 7.5, '30%'], ['ranita', 99, 7.5, '20%']],
+  peces: [['arrecife', 0, 15, '70%', .86]],
+  insectos: [['monarca', 4, 7.5, '45%'], ['acraea', 1, 7.5, '30%']],
+  aracnidos: [['saltarina', 16, 7.5, '45%'], ['tejedora', 28, 7.5, '50%']],
+  crustaceos: [['ermitano', .5, 7.5, '55%'], ['cangrejo', 37, 7.5, '45%']],
+  miriapodos: [['bola', 12, 7.5, '50%'], ['milpies', 1, 7.5, '45%']],
+  moluscos: [['caracol', 33, 7, '45%'], ['pulpo', .8, 8, '35%']],
+  cnidarios: [['ortiga', 2, 7, '45%'], ['ortigas', 3, 8, '45%']],
+  equinodermos: [['estrella', 3.6, 7.4, '55%', .56], ['voltereta', 142, 7.6, '45%', 4]],
+  anelidos: [['lombriz', 8, 5, '50%'], ['fuego', 88, 5, '55%'], ['tubos', 12, 5, '50%']],
+  esponjas: [['cuerda', 3, 7.5, '45%'], ['cristal', 57.6, 7.5, '40%']],
 };
 const FUNDIDO = .9, ESPERA = 12; // segundos de fundido entre planos y de espera máxima a que cargue el vídeo
 const suave = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -85,9 +83,9 @@ function fuentes(v, video, t) {
 
 export function preparar(slug) {
   const esc = ESCENAS[slug], caja = document.createElement('div'), pantalla = document.createElement('div'), cred = document.createElement('p');
-  caja.className = `evento${esc.agua ? ' evento--agua' : ''}`; caja.style.setProperty('--alto', esc.alto); cred.className = 'evento-credito'; pantalla.className = 'evento-planos'; caja.append(pantalla);
+  caja.className = 'evento'; cred.className = 'evento-credito'; pantalla.className = 'evento-planos'; caja.append(pantalla);
   let ini = 0;
-  const planos = esc.planos.map(([id, seg, dura, y, vel]) => {
+  const planos = esc.map(([id, seg, dura, y, vel]) => {
     const v = document.createElement('video');
     v.muted = v.playsInline = true; v.preload = 'auto'; v.disablePictureInPicture = true; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
     v.style.objectPosition = `50% ${y}`; if (vel) v.defaultPlaybackRate = v.playbackRate = vel;
@@ -96,53 +94,36 @@ export function preparar(slug) {
     const p = { v, id, ini, dura }; ini += dura; return p;
   });
   const total = ini;
-  let raf = 0, tope = 0, fin = false, t = 0, antes = 0, espera = 0, puesto = null, svg = null, salto = null;
-  if (esc.agua) { // línea de la superficie
-    caja.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><path class="lamina"/><path class="reflejo"/></svg>');
-    svg = caja.querySelectorAll('path');
-    if (esc.salto) salto = crearSalto();
-  }
-  const quita = () => { fin = true; cancelAnimationFrame(raf); clearTimeout(tope); planos.forEach(p => { p.v.pause(); p.v.replaceChildren(); p.v.removeAttribute('src'); p.v.load(); }); caja.remove(); cred.remove(); salto?.lienzo.remove(); if (!document.querySelector('.evento')) document.body.classList.remove('con-evento'); };
+  let raf = 0, tope = 0, fin = false, t = 0, antes = 0, espera = 0, puesto = null;
+  const quita = () => { fin = true; cancelAnimationFrame(raf); clearTimeout(tope); planos.forEach(p => { p.v.pause(); p.v.replaceChildren(); p.v.removeAttribute('src'); p.v.load(); }); caja.remove(); cred.remove(); if (!document.querySelector('.evento')) document.body.classList.remove('con-evento'); };
 
-  function olas(sube, dt) { // el agua entra desde abajo con oleaje
-    const W = caja.clientWidth, H = caja.clientHeight, k = W < 700 ? .6 : 1, pts = [], base = H - (H - 34 * k) * sube;
-    const alt = x => base + (Math.sin(x * .0062 / k - t * 1.5) * 11 + Math.sin(x * .0151 / k - t * 2.3 + 1) * 5 + Math.sin(x * .033 / k + t * 3.1) * 2) * k * (1 + 1.6 * (1 - sube)) + (salto?.onda(x, t) ?? 0);
-    for (let x = 0; x <= W + 12; x += 12) pts.push([x, alt(x)]);
-    const linea = pts.map(([x, y]) => `${x} ${y.toFixed(1)}`).join(' L');
-    caja.style.setProperty('--agua', `path("M${linea} L${W + 12} ${H} L0 ${H} Z")`);
-    svg[0].setAttribute('d', `M${linea}`); svg[1].setAttribute('d', `M${pts.map(([x, y]) => `${x} ${(y + 9 * k + Math.sin(x * .02 + t * 2) * 3).toFixed(1)}`).join(' L')}`);
-    const arriba = innerHeight - H; salto?.pinta(t, dt, x => arriba + alt(x), sube > .9);
-  }
   function paso(ahora) {
     if (fin) return;
     const v0 = planos.find(p => t < p.ini + p.dura) || planos.at(-1);
     // si la red se atasca, el reloj espera al vídeo en lugar de saltarse el plano
     const pasa = antes ? Math.min(.1, (ahora - antes) / 1000) : 0, listo = v0.v.readyState >= 3 || v0.v.ended || espera > 3;
-    const dt = listo ? pasa : 0;
-    if (!listo) { espera += pasa; if (espera > 3) t = Math.max(t, total - 1.8); } // y si tarda demasiado, termina con lo que ya se ve
-    t += dt;
+    if (listo) t += pasa;
+    else { espera += pasa; if (espera > 3) t = Math.max(t, total - 1.8); } // y si tarda demasiado, termina con lo que ya se ve
     antes = ahora;
     if (t >= total) { if (actual === ev) actual = null; return quita(); }
     planos.forEach((p, i) => {
       const op = !i ? 1 : p.v.readyState < 2 ? 0 : suave(t, p.ini - FUNDIDO / 2, p.ini + FUNDIDO / 2);
       p.v.style.opacity = op;
       if (op > 0 && t < p.ini + p.dura + FUNDIDO) { if (p.v.paused && !p.v.ended) p.v.play().catch(() => {}); } else if (!p.v.paused) p.v.pause();
-      if (t >= p.ini && puesto !== p.id && t < p.ini + p.dura) { puesto = p.id; const d = VIDEOS[p.id]; cred.innerHTML = `Vídeo: ${enlace(d.ruta.split('/').pop(), d)}${salto ? ` · Foto: ${enlace(FOTO.pagina, FOTO)}` : ''}`; }
+      if (t >= p.ini && puesto !== p.id && t < p.ini + p.dura) { puesto = p.id; const d = VIDEOS[p.id]; cred.innerHTML = `Vídeo: ${enlace(d.ruta.split('/').pop(), d)}`; }
     });
     const s = suave(t, 0, 1.8) * (1 - suave(t, total - 1.7, total));
-    if (esc.agua) olas(s, dt); else { caja.style.opacity = s; caja.style.translate = `0 ${(1 - s) * 18}%`; }
-    cred.style.opacity = s;
+    caja.style.opacity = cred.style.opacity = s;
     raf = requestAnimationFrame(paso);
   }
   const ev = {
     empieza() {
       document.body.append(caja, cred); document.body.classList.add('con-evento');
-      if (salto) { document.body.append(salto.lienzo); salto.mide(); }
       const v = planos[0].v, ya = () => { clearTimeout(tope); if (!fin && !raf) raf = requestAnimationFrame(paso); };
       if (v.readyState >= 3) ya(); else v.addEventListener('canplay', ya, { once: true });
       tope = setTimeout(() => { if (!raf) quita(); }, ESPERA * 1000); // sin conexión suficiente, no pasa nada
     },
-    corta() { if (fin) return; fin = true; cancelAnimationFrame(raf); caja.style.transition = 'opacity .3s'; caja.style.opacity = 0; cred.remove(); salto?.lienzo.remove(); setTimeout(quita, 320); },
+    corta() { if (fin) return; fin = true; cancelAnimationFrame(raf); caja.style.transition = 'opacity .3s'; caja.style.opacity = 0; cred.remove(); setTimeout(quita, 320); },
   };
   return ev;
 }

@@ -14,10 +14,11 @@ const SEC_ICONS = {
     <path d="M15 27c-2 3.5 2 6.5 0 10s1 5 0 6"/><path d="M21 27c-1.5 4 1.5 7 0 11"/><path d="M27 27c1.5 4-1.5 7 0 11"/><path d="M33 27c2 3.5-2 6.5 0 10s-1 5 0 6"/></svg>`,
 };
 import { mountPlanet } from './planeta.js?v=20261222l';
-import { mountColibri } from './colibri.js?v=20261224a';
+import { mountColibri } from './colibri.js?v=20261225b';
 import { mountBichos } from './bichos.js?v=20261224a';
 import { mountMariposa } from './mariposa.js?v=20261224a';
-import { mountEventos, eventoGrupo, cortarEvento } from './eventos.js?v=20261224e';
+import { mountEventos, eventoGrupo, cortarEvento } from './eventos.js?v=20261225a';
+import { juegosView, salirJuegos } from './juegos.js?v=20261225b';
 import { mountOrbit } from './orbita.js?v=20261222m';
 import * as api from './api.js?v=20261222j';
 import { cacheClear } from './cache.js?v=20261222j';
@@ -45,6 +46,7 @@ if (CONFIG.demo) {
 // #/especie/41641         ficha de especie
 // #/buscar/lobo           resultados de búsqueda
 // #/creditos              créditos y fuentes
+// #/juegos                página de juegos (js/juegos.js)
 // #/progreso              total de fichas que se pueden ver, por grupo
 // #/fichas-arca           control interno de las fichas con texto propio (sin enlaces desde la web)
 // #/nombre/Lynx pardinus  abre la ficha de una especie por su nombre científico
@@ -56,6 +58,7 @@ async function route() {
   const t = ++token;
   if (!entrando) cortarEvento();
   entrando = false;
+  salirJuegos();
   await fichasReady;
   const hash = decodeURIComponent(location.hash.slice(1)) || '/';
   const [path, qs] = hash.split('?');
@@ -71,6 +74,7 @@ async function route() {
       case 'especie': return await speciesView(parseInt(parts[1], 10), t);
       case 'buscar': return await searchView(parts.slice(1).join('/'), t);
       case 'creditos': return creditsView();
+      case 'juegos': return juegosView(main);
       case 'progreso': return await progressView(t);
       case 'fichas-arca': return arcaView();
       case 'catalogo': return await catalogView(parts[1], t);

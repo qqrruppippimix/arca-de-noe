@@ -21,7 +21,8 @@ js/api.js         Capa de servicio: todas las llamadas externas, cola y reintent
 js/cache.js       Caché en IndexedDB (7 días por defecto)
 js/util.js        Escapado de texto, rangos en español, escala UICN y licencias
 js/eventos.js     Evento especial al entrar en un grupo: 15 segundos de vídeo real (Wikimedia Commons)
-js/salto.js       Salto del dorado en el evento de los peces (foto real recortada en el navegador)
+js/juegos.js      Página de juegos: «El reto del Arca», preguntas con temporizador y tres vidas
+js/juegos/        Las preguntas, un archivo por nivel (ninos, aficionados, expertos) y una pregunta por línea
 js/app.js         Rutas y vistas: portada, carpetas, ficha, búsqueda y créditos
 ```
 

@@ -269,6 +269,9 @@ export function colocar(w, h, x, y, k, W, H, mirada, posada, previo) {
   return mejor;
 }
 
+// Compañero de juego: lo usa js/juegos.js. Si el colibrí está oculto, no hace nada.
+export const colibri = { entrar(el, toca) { this.espera = { el, toca }; }, salir() { this.espera = null; }, gesto() {}, habla() {} };
+
 export function mountColibri(diseno = 'tropical') {
   if (document.querySelector('.colibri')) return;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -289,6 +292,7 @@ export function mountColibri(diseno = 'tropical') {
   const frase = bolsa(FRASES), pregunta = bolsa(PREGUNTAS); // apariciones puntuales, en segundos con la página a la vista
   let proxFrase = 240, proxPica = entre(30, 60), hablo = 0, espontaneo = false, preguntada = null;
   const TARJETAS = '#main .group, #main .card:not(.sk-card), #main .ccard, #main .gallery .main', ofrecidas = new WeakSet();
+  let juego = null; // mientras se juega: { el: panel donde se posa, toca: qué hacer al pulsarlo, habla: hasta cuándo mira de frente }
   let encima = null, desde = 0, atento = false, proxOferta = 4; // tarjeta que tiene el ratón encima y desde cuándo
 
   const medir = () => {
@@ -317,6 +321,19 @@ export function mountColibri(diseno = 'tropical') {
     alzar(); apoyo = { el, fx };
     tramos.push(ir({ x: x - entre(20, 60) * k, y: y - entre(60, 110) * k }, .2), ir(() => { const q = enTarjeta(); return { x: q.x - 70 * k, y: q.y + 26 * k }; }, entre(.6, 1), { mira: DER })); volver();
   }
+  // ---------- Juego ----------
+  function bailar() { // unas vueltas rápidas en el aire y otra vez a su sitio
+    alzar(); const r = juego.el.getBoundingClientRect(), cx = min(r.right - 34 * k, W - 50 * k), cy = max(r.top - 64 * k, 60), a0 = T;
+    tramos.push(ir(() => { const a = (T - a0) * 7.5; return { x: cx + cos(a) * 46 * k, y: cy + sin(a) * 44 * k }; }, 1.7), ir({ x: cx, y: cy - 20 * k }, .5, { mira: FRENTE, cerca: 1.25 })); volver();
+  }
+  function entrarJuego(el, toca) {
+    juego = { el, toca, habla: 0 }; if (!visible || !L || quieto) return;
+    callar(); encima = null; caja.classList.add('en-juego'); if (estado === 'fuera') { x = W + 170; y = H * .3; vx = vy = 0; p.vuelo = p.altura = 1; }
+    apoyo = { el, get fx() { return 1 - 58 * k / max(120, el.getBoundingClientRect().width); } }; bailar();
+  }
+  function salirJuego() { if (!juego) return; juego = null; caja.classList.remove('en-juego'); if (!visible || !L || quieto || !apoyo) return; alzar(); apoyo = null; volver(); }
+  const DURA = { ahueca: 1, pia: .8, cola: .7, aletea: .55, triste: 1.6 };
+  Object.assign(colibri, { entrar: entrarJuego, salir: salirJuego, habla(s) { if (juego) juego.habla = T + s; }, gesto(tipo) { if (!juego || !visible || quieto || estado !== 'posado') return; if (tipo === 'fiesta') bailar(); else gesto = { tipo, t: 0, d: DURA[tipo] || .8 }; } });
   function ofrecer() { // pregunta si quieren que cuente algo de la tarjeta que están mirando
     const n = nombreDe(apoyo.el); ofrecidas.add(apoyo.el); atento = false; invitado = true; proxOferta = T + 10; sale = max(sale, 6);
     gesto = { tipo: 'pia', t: 0, d: .8 }; guinada = FRENTE + (guinada < FRENTE ? -.35 : .35);
@@ -416,7 +433,7 @@ export function mountColibri(diseno = 'tropical') {
     if (e.target.closest('[data-no]') || (globo.querySelector('[data-no]') && e.target.closest('.colibri-cerrar'))) { proxOferta = T + 90; sale = min(sale, 1.5); callar(); return; } // no insiste
     if (espontaneo && e.target.closest('.colibri-cerrar')) proxFrase = T + 900; // si le cierran el globo, calla un buen rato
     if (e.target.closest('[data-otro]')) contar(); else if (e.target.closest('a, .colibri-cerrar')) { callar(); if (!e.target.closest('a')) toque.focus({ preventScroll: true }); } });
-  toque.addEventListener('click', e => { if (e.detail && !manso && !apoyo) { prox = { x: e.clientX, y: e.clientY }; huir(); } else globo.hidden || (!charla && !globo.querySelector('a')) ? contar() : callar(); });
+  toque.addEventListener('click', e => { if (juego) { juego.toca?.(); return; } if (e.detail && !manso && !apoyo) { prox = { x: e.clientX, y: e.clientY }; huir(); } else globo.hidden || (!charla && !globo.querySelector('a')) ? contar() : callar(); });
   addEventListener('hashchange', () => { callar(); if (!quieto) setTimeout(() => { // a veces acompaña al abrir una ficha
     if (visible && estado === 'posado' && /^#\/(especie|nombre|taxon)/.test(location.hash) && random() < .65) { const f = document.querySelector('#main .gallery .main') || document.querySelector('#main .card:not(.sk-card)'); if (f && sirve(f)) visitar(f); } }, 2200); });
   const punto = m => typeof m === 'function' ? m() : m;
@@ -430,10 +447,11 @@ export function mountColibri(diseno = 'tropical') {
     p.respira = sin(T * 7.5); p.brillo = sin(T * .8);
     const sigue = (campo, meta, vel) => { p[campo] += (meta - p[campo]) * (1 - exp(-vel * dt)); };
     const gira = w => { vGiro += (w * w * (guinada - p.guinada) - 1.5 * w * vGiro) * dt; p.guinada += vGiro * dt; }; // gira con un pequeño rebote
-    const dRaton = hypot(prox.x - x, prox.y - y), hablando = !globo.hidden;
-    if (hablando && T > cierra && !globo.matches(':hover, :focus-within')) callar();
+    const dRaton = hypot(prox.x - x, prox.y - y), hablando = !globo.hidden || juego?.habla > T;
+    if (!globo.hidden && T > cierra && !globo.matches(':hover, :focus-within')) callar();
     if (estado === 'fuera') { if ((regreso -= dt) < 0) volverDeFuera(); return; }
-    if (!manso && !atento && !(apoyo && estado === 'posado') && dRaton < 66 * k && T - movido < .35 && T - huyo > .55 && !caja.classList.contains('se-va')) huir(); // al principio no se deja tocar
+    if (juego) { sale = 9; proxOferta = T + 9; }
+    if (!juego && !manso && !atento && !(apoyo && estado === 'posado') && dRaton < 66 * k && T - movido < .35 && T - huyo > .55 && !caja.classList.contains('se-va')) huir(); // al principio no se deja tocar
 
     if (estado === 'posado') {
       // cabeza: movimientos rápidos y secos, como los pájaros de verdad
@@ -457,6 +475,7 @@ export function mountColibri(diseno = 'tropical') {
         if (gesto.tipo === 'acicala') { a = 1.05 + sin(T * 24) * .1; c = p.guinada > FRENTE ? -.75 : .75; l = .3; hueco = .45 * onda; pico = .3 + .3 * sin(T * 24); vel = 11; }
         if (gesto.tipo === 'estira') { estira = onda; abanico = .045 + .13 * onda; cola = .15 * onda; giro += .16 * onda; }
         if (gesto.tipo === 'pia') { pico = max(0, sin(u * TAU * 3)) * 1.3; a -= .16; hueco = .3 * onda; }
+        if (gesto.tipo === 'triste') { a = .75; l = .35 * sin(u * PI); hueco = .55 * onda; vel = 9; }
         if (gesto.tipo === 'cola') { cola = sin(u * TAU * 2) * .22; abanico = .045 + .1 * onda; }
         if (gesto.tipo === 'aletea') { vuelo = onda * .9; giro += .1 * onda; }
         if (u >= 1) { gesto = null; proxGesto = entre(1, 3.4); }
@@ -464,11 +483,11 @@ export function mountColibri(diseno = 'tropical') {
       sigue('cabeza', a, vel); sigue('cuello', c, vel); sigue('ladeo', l, 16); sigue('hueco', hueco, 14); sigue('estira', estira, 12); sigue('pico', pico, 30); sigue('lengua', lengua, 25);
       sigue('cola', cola, 18); sigue('abanico', abanico, 12); sigue('vuelo', vuelo, 24); sigue('giro', giro, 14); sigue('alabeo', 0, 14); sigue('empuje', 0, 10); sigue('cerca', 1, 8); sigue('altura', 0, 8); gira(15);
       ({ x, y } = percha());
-      if (apoyo && !sirve(apoyo.el)) sale = min(sale, 0); // la tarjeta se ha ido de la pantalla
-      if (apoyo && dRaton < 150 * k && T - movido < 1.5) { // en una tarjeta se deja tocar: espera y, la primera vez, lo dice
+      if (apoyo && !juego && !sirve(apoyo.el)) sale = min(sale, 0); // la tarjeta se ha ido de la pantalla
+      if (apoyo && !juego && dRaton < 150 * k && T - movido < 1.5) { // en una tarjeta se deja tocar: espera y, la primera vez, lo dice
         sale = max(sale, 3); if (!invitado && !hablando && dRaton < 110 * k) { invitado = true; decir('<p>Púlsame y te cuento algo de esta tarjeta.</p>', SOLO); }
       }
-      if (!hablando) sale -= dt; else if (apoyo && !sirve(apoyo.el)) callar();
+      if (!hablando) sale -= dt; else if (apoyo && !juego && !sirve(apoyo.el)) callar();
       if (sustos >= 3 && !manso) { manso = true; if (!avisado) { avisado = true; decir('<p>Vale, me fío de ti. Púlsame y te cuento algo.</p>', SOLO); } }
       if (hablando) proxOferta = max(proxOferta, T + 8);
       else if (encima && T - desde > .9 && T > proxOferta && !ofrecidas.has(encima) && !ocupado() && sirve(encima)) { // atento a la tarjeta que miras
@@ -513,7 +532,7 @@ export function mountColibri(diseno = 'tropical') {
       }
       if (liba) vVaiven += sin(T * 9) * .25 * dt;
       if (tramo.t > tramo.dur + tramo.espera) {
-        if (tramo.posa) { estado = 'posado'; if (!apoyo) vVaiven -= .55; sale = apoyo ? entre(9, 15) : entre(9, 20); toque.setAttribute('aria-label', apoyo ? `Colibrí: cuéntame algo de ${nombreDe(apoyo.el)}` : 'Colibrí: cuéntame una curiosidad'); proxGesto = .5; vx = vy = 0; mira.t = 0; if (atento) { atento = false; if (apoyo?.el === encima) ofrecer(); } }
+        if (tramo.posa) { estado = 'posado'; if (!apoyo) vVaiven -= .55; sale = apoyo ? entre(9, 15) : entre(9, 20); toque.setAttribute('aria-label', juego ? 'Colibrí: pídele ayuda' : apoyo ? `Colibrí: cuéntame algo de ${nombreDe(apoyo.el)}` : 'Colibrí: cuéntame una curiosidad'); proxGesto = .5; vx = vy = 0; mira.t = 0; if (atento) { atento = false; if (apoyo?.el === encima) ofrecer(); } }
         if (tramo.fin) { parar(); return; }
         if (tramo.fuera) { estado = 'fuera'; regreso = entre(15, 35); x = -500; tramo = null; return; }
         tramo = null;
@@ -552,6 +571,7 @@ export function mountColibri(diseno = 'tropical') {
     if (quieto) { p.cabeza = -.05; p.cuello = -.3; pintar(); return; }
     if (entrando) { estado = 'vuela'; x = W * .6; y = -120; p.vuelo = p.altura = 1; volver(); }
     if (!bucle) { antes = performance.now(); bucle = requestAnimationFrame(cuadro); }
+    if (juego) entrarJuego(juego.el, juego.toca); // ha llegado con el juego ya abierto
   }
   function irse() {
     callar(); toque.hidden = true; if (quieto || !bucle || estado === 'fuera') { parar(); return; }
@@ -562,6 +582,7 @@ export function mountColibri(diseno = 'tropical') {
   const rotular = () => { const t = visible ? 'Ocultar el colibrí' : 'Mostrar el colibrí'; boton.setAttribute('aria-label', t); boton.title = t; boton.classList.toggle('oculto', !visible); };
   boton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="aspa" d="M6 6l12 12M18 6L6 18"/><path class="ave" d="M2 8l8 1.6C10.600 7.500 12.800 6.700 14.500 7.800L20 3.500C20.800 8 18.800 11.500 16 13c-1.500 3.500-4 5.500-7.500 8 .3-3.500.8-6 1.700-8.600"/></svg>';
   boton.addEventListener('click', () => { const oculta = visible && !caja.classList.contains('se-va'); recordar(oculta ? 'no' : 'si'); if (oculta) { irse(); visible = false; rotular(); visible = !!bucle; } else { arrancar(true); rotular(); } });
+  if (colibri.espera) { juego = { ...colibri.espera, habla: 0 }; colibri.espera = null; }
   if (recordado() !== 'no') arrancar(false);
   else caja.hidden = toque.hidden = true;
   rotular();
