@@ -390,7 +390,9 @@ body.drawer-open { overflow: hidden; }
 .jg { padding-block: 24px 72px; max-width: 920px; }
 .jg-cabeza h1 { margin-bottom: .15em; }
 .jg-cabeza .lead { margin: 0; }
-.jg:not([data-pantalla=niveles]) .jg-cabeza, .jg[data-pantalla=pregunta] .crumbs { display: none; }
+.jg:not([data-pantalla=hub]) .jg-cabeza, .jg:is([data-pantalla=pregunta], [data-pantalla=tablero]) .crumbs { display: none; }
+.jugando .top { position: static; }
+.jugando .jg { min-height: 100svh; }
 .jg-escena { display: flex; align-items: flex-end; min-height: 104px; padding: 12px 128px 26px 0; }
 .jg-dice { position: relative; margin: 0 0 0 auto; padding: 12px 18px; border-radius: 18px; background: var(--sea); color: #fff; font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .jg-dice::after { content: ''; position: absolute; right: -9px; bottom: 14px; border: 8px solid transparent; border-left: 12px solid var(--sea); border-right: 0; }
@@ -454,6 +456,55 @@ body.drawer-open { overflow: hidden; }
 .jg h3 { margin: 32px 0 10px; font-weight: 800; }
 .jg-repaso { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .jg-repaso b, .jg-repaso span { display: block; }
+/* Portada de los juegos */
+.jg-juegos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.jg-juego { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 0; border-radius: var(--radius); font: inherit; text-align: left; color: #fff; cursor: pointer; transition: transform .2s; }
+.jg-juego:hover { transform: translateY(-3px); }
+.jg-juego > b { font: 800 26px/1.1 'Archivo', sans-serif; }
+.jg-juego--reto { background: #155763; }
+.jg-juego--parejas { background: #2c7a3f; }
+.jg-dibujo { display: flex; gap: 8px; height: 76px; margin-bottom: 8px; }
+.jg-dibujo i { display: grid; place-items: center; width: 60px; border-radius: 12px; background: rgb(255 255 255 / .2); font: 800 34px 'Archivo', sans-serif; transition: rotate .3s; }
+.jg-dibujo i:first-child { rotate: -6deg; }
+.jg-dibujo i:nth-child(2) { rotate: 4deg; }
+.jg-juego--parejas .jg-dibujo i { background: rgb(255 255 255 / .92) url('../img/logo-simbolo.webp') center / 70% no-repeat; }
+.jg-juego--parejas .jg-dibujo i:nth-child(3) { rotate: -3deg; background: rgb(255 255 255 / .25); }
+.jg-juego:hover .jg-dibujo i { rotate: 0deg; }
+.jg-marca { color: var(--soft); font-weight: 600; }
+/* Parejas del Arca */
+.pj-arriba .jg-marcador { padding-right: 60px; }
+.jg[data-pantalla=tablero] .jg-escena { min-height: 84px; padding-block: 8px 18px; }
+.jg[data-pantalla=tablero] .jg-caja { padding: 18px clamp(12px, 3vw, 28px) 22px; }
+.jg[data-pantalla=tablero] .jg-tiempo { margin: 6px 0 4px; }
+.pj-viendo .jg-barra i { background: #d08a1d; }
+.pj-linea { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 18px; min-height: 48px; margin-bottom: 8px; }
+.pj-fase { margin: 0; font: 800 20px 'Archivo', sans-serif; outline: 0; }
+.pj-mesa { display: grid; justify-content: center; gap: var(--sep, 10px); }
+.pj-carta { width: var(--lado); height: var(--lado); padding: 0; border: 0; background: none; border-radius: 12%; perspective: 700px; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
+.pj-carta:disabled { cursor: default; }
+.pj-cuerpo { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform .38s cubic-bezier(.3, .8, .4, 1) var(--d, 0ms); }
+.pj-carta.vista .pj-cuerpo { transform: none; }
+.pj-cara, .pj-dorso { position: absolute; inset: 0; overflow: hidden; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 2px 8px rgb(4 22 26 / .22); }
+.pj-cara img { width: 100%; height: 100%; object-fit: cover; }
+.pj-cara b { position: absolute; inset: auto 0 0; padding: 14px 6px 5px; background: linear-gradient(transparent, rgb(4 22 26 / .82)); color: #fff; font: 600 14px/1.15 'Source Sans 3', sans-serif; text-align: center; }
+.chicas .pj-cara b { display: none; }
+.pj-dorso { display: grid; place-items: center; transform: rotateY(180deg); background: var(--sea); border: 3px solid #fff; }
+.pj-dorso img { width: 62%; }
+.pj-carta:hover:enabled:not(.vista) .pj-dorso { background: #155763; }
+.pj-carta.hecha .pj-cara { box-shadow: 0 0 0 4px #2c9a4a; }
+.pj-carta.hecha { animation: pj-salto .45s ease-out; cursor: default; }
+.pj-carta.mal .pj-cara { box-shadow: 0 0 0 4px #d8452a; }
+.pj-carta.perdida .pj-cara { opacity: .6; }
+@keyframes pj-salto { 45% { transform: scale(1.08); } }
+.pj-titulo { margin: 14px 0 .3em; }
+.pj-dato { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; margin-top: 18px; padding: 14px; border-radius: var(--radius); background: var(--bg); }
+.pj-dato img { width: 150px; height: 150px; object-fit: cover; border-radius: 10px; }
+.pj-dato b { font: 800 20px 'Archivo', sans-serif; }
+.pj-dato i { color: var(--soft); }
+.pj-dato p { margin: 6px 0; }
+.pj-autores { margin-top: 22px; color: var(--soft); font-size: 14px; }
+.pj-autores summary { cursor: pointer; min-height: 32px; }
+@media (max-width: 700px) { .pj-dato { grid-template-columns: 96px 1fr; gap: 12px; } .pj-dato img { width: 96px; height: 96px; } .jg[data-pantalla=tablero] .jg-caja { padding: 12px 10px 14px; } .pj-fase { font-size: 18px; } .pj-arriba .jg-marcador { gap: 8px 10px; padding-right: 44px; flex-wrap: nowrap; white-space: nowrap; } .pj-arriba .jg-puntos b { font-size: 18px; } }
 /* Por equipos */
 .jg-porequipos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 14px; padding: 18px 20px; border-radius: var(--radius); background: var(--bg); }
 .jg-porequipos > div { flex: 1 1 260px; }
@@ -488,7 +539,6 @@ body.drawer-open { overflow: hidden; }
 .jg-podio small { display: block; font-size: 15px; font-weight: 400; }
 .jg-podio .jg-puntos { white-space: nowrap; }
 @media (max-width: 700px) {
-  .jugando .top { position: static; }
   .jg { padding-block: 14px 72px; min-height: 100svh; }
   .jg-escena { min-height: 84px; padding: 8px 88px 18px 0; }
   .jg-dice { padding: 9px 14px; font-size: 16px; }
