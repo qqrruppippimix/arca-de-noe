@@ -1,4 +1,4 @@
-// Página de juegos (#/juegos). Primer juego: «El reto del Arca», preguntas con temporizador y tres vidas.
+// Página de juegos (#/juegos). Primer juego: «El reto del Arca», preguntas con temporizador y tres vidas, en solitario o por equipos.
 // Las preguntas están en js/juegos/ (un archivo por nivel) y solo se descargan al elegir nivel. El colibrí explica las normas y acompaña.
 import { colibri } from './colibri.js?v=20261225b';
 import { esc, num } from './util.js?v=20261222j';
@@ -9,6 +9,8 @@ const NIVELES = {
   aficionados: { nombre: 'Aficionados', para: 'Para curiosos de la naturaleza', seg: 25, txt: 'Animales, ecosistemas y biología con algo más de miga.' },
   expertos: { nombre: 'Expertos', para: 'Para quien sabe mucho', seg: 20, txt: 'Taxonomía, evolución, ecología y conservación, sin concesiones.' },
 };
+const MAX_EQUIPOS = 4, RONDAS = [5, 10, 15], COLORES = ['#c8452a', '#1f6fa8', '#2c7a3f', '#7a3f8f'], SUGERIDOS = ['Linces', 'Delfines', 'Camaleones', 'Lechuzas'];
+const lista = l => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} y ${l.at(-1)}`;
 const TEMAS = { A: 'Animales', E: 'Ecosistemas', B: 'Biología', C: 'Conservación' };
 const TITULOS = [[60, 'Leyenda del Arca'], [30, 'Guardián del Arca'], [15, 'Naturalista'], [5, 'Explorador'], [0, 'Polluelo con ganas de volar']];
 const DICE = {
@@ -57,69 +59,123 @@ export function juegosView(main) {
         <button type="button" class="jg-nivel jg-nivel--${id}" data-nivel="${id}">
           <b>${n.nombre}</b><span class="jg-para">${n.para}</span><span>${n.txt}</span>
           <span class="jg-datos">200 preguntas · ${n.seg} segundos${rec[id] ? ` · Récord: ${num(rec[id])}` : ''}</span>
-        </button>`).join('')}</div>`);
+        </button>`).join('')}</div>
+      <div class="jg-porequipos"><div><h3>¿Sois varios?</h3><p>De 2 a ${MAX_EQUIPOS} equipos, una pregunta cada uno. Cada equipo puede jugar en su nivel.</p></div><button type="button" class="btn btn--coral" data-equipos>Jugar por equipos</button></div>`);
     dice(saludo, 7);
   }
 
+  // ---------- Formar equipos ----------
+  let equipos = null, rondas = 10;
+  function formar(saludo) {
+    partida = null; const g = leer().equipos; equipos ||= g?.lista?.length > 1 ? g.lista.slice(0, MAX_EQUIPOS) : [{ nombre: '', nivel: 'aficionados' }, { nombre: '', nivel: 'aficionados' }]; if (g?.rondas && RONDAS.includes(g.rondas)) rondas = g.rondas;
+    pantalla('equipos', `
+      <h2>Partida por equipos</h2>
+      <form class="jg-form" autocomplete="off">
+        <div class="jg-lista">${equipos.map((e, i) => `
+          <div class="jg-equipo" style="--eq:${COLORES[i]}">
+            <label><span>Nombre del equipo ${i + 1}</span><input type="text" name="nombre" maxlength="22" value="${esc(e.nombre)}" placeholder="${SUGERIDOS[i]}"></label>
+            <label><span>Nivel</span><select name="nivel">${Object.entries(NIVELES).map(([id, n]) => `<option value="${id}" ${id === e.nivel ? 'selected' : ''}>${n.nombre}</option>`).join('')}</select></label>
+            ${equipos.length > 2 ? `<button type="button" class="jg-suave" data-fuera="${i}" aria-label="Quitar el equipo ${i + 1}">Quitar</button>` : ''}
+          </div>`).join('')}</div>
+        ${equipos.length < MAX_EQUIPOS ? '<button type="button" class="jg-suave" data-otro-equipo>Añadir otro equipo</button>' : ''}
+        <fieldset class="jg-rondas"><legend>Preguntas por equipo</legend>${RONDAS.map(r => `<label><input type="radio" name="rondas" value="${r}" ${r === rondas ? 'checked' : ''}><span>${r}</span></label>`).join('')}</fieldset>
+        <p class="jg-botones"><button type="submit" class="btn btn--coral">Continuar</button><button type="button" class="jg-suave" data-niveles>Jugar en solitario</button></p>
+      </form>`);
+    if (saludo) dice(saludo, 7);
+  }
+  function recoger() { // guarda lo escrito antes de volver a pintar o de empezar
+    const f = caja.querySelector('.jg-form'); if (!f) return;
+    equipos = [...f.querySelectorAll('.jg-equipo')].map(d => ({ nombre: d.querySelector('input').value.trim(), nivel: d.querySelector('select').value }));
+    rondas = +f.querySelector('[name=rondas]:checked').value;
+  }
+  caja.addEventListener('submit', e => {
+    e.preventDefault(); recoger();
+    const nombres = equipos.map((q, i) => (q.nombre || SUGERIDOS[i]).toLocaleLowerCase('es')), repe = nombres.findIndex((n, i) => nombres.indexOf(n) !== i);
+    if (repe >= 0) { dice('Hay dos equipos con el mismo nombre. ¡Así me lío!', 5); caja.querySelectorAll('.jg-equipo input')[repe].focus(); return; }
+    guardar({ ...leer(), equipos: { lista: equipos, rondas } });
+    normasEquipos();
+  });
+
   // ---------- Normas: las cuenta el colibrí una a una ----------
   function normas(id) {
-    const n = NIVELES[id], lista = [
+    const n = NIVELES[id];
+    explicar(`Nivel ${n.nombre}: así se juega`, [
       ['El tiempo', `Tienes ${n.seg} segundos para responder cada pregunta.`],
       ['Las vidas', `Empiezas con ${VIDAS} vidas. Pierdes una si fallas o si se acaba el tiempo.`],
       ['Los puntos', `Cada acierto suma ${PUNTOS} puntos, y hasta ${RAPIDEZ} más si respondes rápido. Cada ${CADA} aciertos seguidos, ${PREMIO} de premio.`],
       ['Mi ayuda', `Una vez por partida puedes pedirme una pista y quito ${id === 'ninos' ? 'una respuesta falsa' : 'dos respuestas falsas'}.`],
-    ];
-    pantalla('normas', `
-      <h2>Nivel ${n.nombre}: así se juega</h2>
-      <ol class="jg-normas">${lista.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
-      <p class="jg-botones"><button type="button" class="btn btn--coral" data-empezar="${id}">Empezar</button><button type="button" class="jg-suave" data-niveles>Cambiar de nivel</button></p>`);
-    caja.querySelector('[data-empezar]').focus({ preventScroll: true });
+    ], '¡Bien elegido! Te cuento cómo se juega.', '¿Listo? Pulsa «Empezar» cuando quieras.', '<button type="button" class="jg-suave" data-niveles>Cambiar de nivel</button>', () => empezar([{ nombre: '', nivel: id }]));
     cargar(id).catch(() => {}); // se va descargando mientras se leen las normas
+  }
+  const conNombre = () => equipos.map((e, i) => ({ nombre: e.nombre || SUGERIDOS[i], nivel: e.nivel, color: COLORES[i] }));
+  function normasEquipos() {
+    const l = conNombre(), segs = [...new Set(l.map(e => NIVELES[e.nivel].seg))];
+    explicar('Por equipos: así se juega', [
+      ['Los turnos', `Una pregunta para cada equipo, por orden. ${rondas} preguntas por equipo.`],
+      ['El tiempo', segs.length > 1 ? `Depende del nivel: ${l.map(e => `${e.nombre}, ${NIVELES[e.nivel].seg} segundos`).join('; ')}.` : `Cada equipo tiene ${segs[0]} segundos por pregunta.`],
+      ['Las vidas', `Cada equipo tiene ${VIDAS} vidas. Si las pierde, deja de responder pero conserva sus puntos.`],
+      ['Los puntos', `Cada acierto suma ${PUNTOS}, y hasta ${RAPIDEZ} más por rapidez. Gana el equipo con más puntos.`],
+      ['Mi ayuda', 'Cada equipo puede pedirme una pista por partida.'],
+    ], `¡${lista(l.map(e => e.nombre))}! Qué buenos equipos.`, `¿Listos? Empieza el equipo ${l[0].nombre}.`, '<button type="button" class="jg-suave" data-equipos>Cambiar los equipos</button>', () => empezar(conNombre(), rondas));
+    l.forEach(e => cargar(e.nivel).catch(() => {}));
+  }
+  function explicar(titulo, puntos, hola, listos, otro, empieza) {
+    pantalla('normas', `
+      <h2>${titulo}</h2>
+      <ol class="jg-normas">${puntos.map(([t, d]) => `<li><b>${t}</b><span>${esc(d)}</span></li>`).join('')}</ol>
+      <p class="jg-botones"><button type="button" class="btn btn--coral" data-empezar>Empezar</button>${otro}</p>`);
+    alEmpezar = empieza; caja.querySelector('[data-empezar]').focus({ preventScroll: true });
     const li = [...caja.querySelectorAll('.jg-normas li')]; let i = -1;
-    dice('¡Bien elegido! Te cuento cómo se juega.', 4);
+    dice(hola, 4);
     const sigue = () => {
       li[i]?.classList.remove('on'); i++;
-      if (i >= li.length) { dice('¿Listo? Pulsa «Empezar» cuando quieras.', 5); colibri.gesto('aletea'); return; }
-      li[i].classList.add('on'); dice(lista[i][1], 6); if (i === 3) colibri.gesto('ahueca');
-      charla = setTimeout(sigue, 2600 + lista[i][1].length * 42);
+      if (i >= li.length) { dice(listos, 5); colibri.gesto('aletea'); return; }
+      li[i].classList.add('on'); dice(puntos[i][1], 6); if (i === li.length - 1) colibri.gesto('ahueca');
+      charla = setTimeout(sigue, 2600 + puntos[i][1].length * 42);
     };
     charla = setTimeout(sigue, 2600);
   }
 
   // ---------- Partida ----------
-  const cargadas = {};
+  const cargadas = {}; let alEmpezar = null;
   async function cargar(id) {
     return cargadas[id] ||= import(`./juegos/${id}.js?v=${V}`).then(m => m.default.trim().split('\n').map((l, i) => { const p = l.split('|'); return { i, tema: p[0], q: p[1], ok: p[2], no: p.slice(3, -1), exp: p.at(-1) }; }), e => { delete cargadas[id]; throw e; });
   }
-  async function empezar(id) {
-    parar();
-    let todas; const yo = partida = { id };
-    try { todas = await cargar(id); } catch { if (partida === yo) dice('No he podido traer las preguntas. Comprueba tu conexión y prueba otra vez.', 6); return; }
+  // quienes: [{ nombre, nivel, color }]; uno solo y sin nombre es la partida en solitario. rondas: preguntas por equipo
+  async function empezar(quienes, limite = Infinity) {
+    parar(); const yo = partida = {}, mazos = {};
+    try {
+      for (const id of new Set(quienes.map(q => q.nivel))) { // primero las que aún no han salido en otras partidas; cuando se agotan, vuelven a empezar
+        const todas = await cargar(id), vistas = new Set((leer().vistas || {})[id] || []);
+        mazos[id] = { n: 0, cola: [...baraja(todas.filter(p => !vistas.has(p.i))), ...baraja(todas.filter(p => vistas.has(p.i)))] };
+      }
+    } catch { if (partida === yo) dice('No he podido traer las preguntas. Comprueba tu conexión y prueba otra vez.', 6); return; }
     if (partida !== yo) return;
-    // primero las que aún no han salido en otras partidas; cuando se agotan, vuelven a empezar
-    const vistas = new Set((leer().vistas || {})[id] || []), nuevas = todas.filter(p => !vistas.has(p.i));
-    Object.assign(yo, { cola: [...baraja(nuevas), ...baraja(todas.filter(p => vistas.has(p.i)))], n: 0, vidas: VIDAS, puntos: 0, aciertos: 0, racha: 0, mejor: 0, fallos: [], pista: true });
-    dice('¡Allá vamos! Mucha suerte.', 4); colibri.gesto('fiesta');
+    Object.assign(yo, { grupo: quienes.length > 1, limite, turno: 0, otra: () => empezar(quienes, limite), jugs: quienes.map(q => ({ ...q, mazo: mazos[q.nivel], hechas: 0, vidas: VIDAS, puntos: 0, aciertos: 0, racha: 0, mejor: 0, fallos: [], pista: true })) });
+    dice(yo.grupo ? `¡Allá vamos! Empieza el equipo ${quienes[0].nombre}.` : '¡Allá vamos! Mucha suerte.', 4); colibri.gesto('fiesta');
     pregunta();
   }
-  const marcador = () => `<div class="jg-marcador">
-      <span class="jg-vidas" role="img" aria-label="${partida.vidas} ${partida.vidas === 1 ? 'vida' : 'vidas'}">${Array.from({ length: VIDAS }, (_, i) => `<i class="${i < partida.vidas ? 'viva' : ''}">${CORAZON}</i>`).join('')}</span>
-      <span class="jg-puntos"><b>${num(partida.puntos)}</b> puntos</span>
-      ${partida.racha > 1 ? `<span class="jg-racha">Racha de ${partida.racha}</span>` : ''}
-    </div>`;
+  const activo = j => j.vidas > 0 && j.hechas < partida.limite && j.mazo.n < j.mazo.cola.length;
+  const siguiente = () => { const n = partida.jugs.length; for (let k = 1; k <= n; k++) { const i = (partida.turno + k) % n; if (activo(partida.jugs[i])) return i; } return -1; };
+  const vidas = j => `<span class="jg-vidas" role="img" aria-label="${j.vidas} ${j.vidas === 1 ? 'vida' : 'vidas'}">${Array.from({ length: VIDAS }, (_, i) => `<i class="${i < j.vidas ? 'viva' : ''}">${CORAZON}</i>`).join('')}</span>`;
+  const marcador = () => partida.grupo
+    ? `<ul class="jg-marcador jg-marcador--eq">${partida.jugs.map((j, i) => `<li class="${i === partida.turno ? 'on' : ''} ${j.vidas ? '' : 'sin'}" style="--eq:${j.color}" ${i === partida.turno ? 'aria-current="true"' : ''}><b class="jg-nom">${esc(j.nombre)}</b>${vidas(j)}<span class="jg-puntos"><b>${num(j.puntos)}</b> puntos</span></li>`).join('')}</ul>`
+    : (j => `<div class="jg-marcador">${vidas(j)}<span class="jg-puntos"><b>${num(j.puntos)}</b> puntos</span>${j.racha > 1 ? `<span class="jg-racha">Racha de ${j.racha}</span>` : ''}</div>`)(partida.jugs[0]);
 
   function pregunta() {
-    const g = partida, p = g.cola[g.n]; if (!p) return final(true);
-    const n = NIVELES[g.id], ops = baraja([p.ok, ...p.no]), voz = g.id === 'ninos' && 'speechSynthesis' in window; let queda = n.seg, cerrada = false, aviso = false, antes = performance.now();
+    const m = partida, g = m.jugs[m.turno], p = g.mazo.cola[g.mazo.n++], n = NIVELES[g.nivel], peques = g.nivel === 'ninos';
+    const ops = baraja([p.ok, ...p.no]), voz = peques && 'speechSynthesis' in window; let queda = n.seg, cerrada = false, aviso = false, antes = performance.now();
     pantalla('pregunta', `${marcador()}
       <div class="jg-tiempo"><span class="jg-barra"><i></i></span><b role="timer" aria-label="Segundos restantes">${n.seg}</b></div>
-      <p class="jg-tema">Pregunta ${g.n + 1} · ${TEMAS[p.tema]}</p>
+      ${m.grupo ? `<p class="jg-turno" style="--eq:${g.color}">Turno de <b>${esc(g.nombre)}</b></p>` : ''}
+      <p class="jg-tema">Pregunta ${g.hechas + 1}${m.limite < Infinity ? ` de ${m.limite}` : ''} · ${m.grupo ? `Nivel ${n.nombre} · ` : ''}${TEMAS[p.tema]}</p>
       <h2 class="jg-pregunta" tabindex="-1">${esc(p.q)}</h2>
       <div class="jg-ops">${ops.map((o, i) => `<button type="button" class="jg-op" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="jg-tras"></div>
       <p class="jg-botones jg-ayudas">${g.pista ? '<button type="button" class="jg-suave" data-pista>Pedir una pista al colibrí</button>' : ''}${voz ? '<button type="button" class="jg-suave" data-voz>Leer en voz alta</button>' : ''}</p>`);
     const barra = caja.querySelector('.jg-barra i'), cifra = caja.querySelector('.jg-tiempo b'), bs = [...caja.querySelectorAll('.jg-op')];
     caja.querySelector('.jg-pregunta').focus({ preventScroll: true });
+    if (m.grupo && g.hechas) dice(`¡Os toca, ${g.nombre}!`, 3);
     reloj = setInterval(() => {
       const ahora = performance.now(), dt = (ahora - antes) / 1000; antes = ahora;
       if (document.hidden) return; // si se cambia de pestaña, el reloj espera
@@ -127,56 +183,73 @@ export function juegosView(main) {
       if (queda <= 5 && !aviso) { aviso = true; caja.querySelector('.jg-tiempo').classList.add('prisa'); dice(alguna(DICE.prisa), 3); colibri.gesto('cola'); }
       if (!queda) cerrar(-1);
     }, 100);
-    g.pidePista = () => {
+    m.pidePista = () => {
       if (cerrada || !g.pista) return; g.pista = false; caja.querySelector('[data-pista]')?.remove();
-      baraja(bs.filter(b => ops[b.dataset.i] !== p.ok)).slice(0, g.id === 'ninos' ? 1 : 2).forEach(b => { b.disabled = true; b.classList.add('fuera'); });
-      dice(g.id === 'ninos' ? 'Esta no es. ¡Ahora te toca a ti!' : 'Estas dos no son. ¡Ahora te toca a ti!', 4); colibri.gesto('aletea');
+      baraja(bs.filter(b => ops[b.dataset.i] !== p.ok)).slice(0, peques ? 1 : 2).forEach(b => { b.disabled = true; b.classList.add('fuera'); });
+      const toca = m.grupo ? `¡Ánimo, ${g.nombre}!` : '¡Ahora te toca a ti!'; dice(`${peques ? 'Esta no es.' : 'Estas dos no son.'} ${toca}`, 4); colibri.gesto('aletea');
     };
-    g.lee = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance([p.q, ...ops.map((o, i) => `${i + 1}: ${o}.`)].join(' ')); u.lang = 'es-ES'; u.rate = .95; speechSynthesis.speak(u); };
+    m.lee = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance([p.q, ...ops.map((o, i) => `${i + 1}: ${o}.`)].join(' ')); u.lang = 'es-ES'; u.rate = .95; speechSynthesis.speak(u); };
     function cerrar(i) {
-      if (cerrada) return; cerrada = true; parar(); g.n++;
+      if (cerrada) return; cerrada = true; parar(); g.hechas++;
       const bien = i >= 0 && ops[i] === p.ok; let suma = 0;
       bs.forEach((b, j) => { b.disabled = true; if (ops[j] === p.ok) b.classList.add('bien'); else if (j === i) b.classList.add('mal'); });
-      const d = leer(); d.vistas ||= {}; const v = new Set(d.vistas[g.id] || []); if (v.size >= g.cola.length) v.clear(); v.add(p.i); d.vistas[g.id] = [...v]; guardar(d);
+      const d = leer(); d.vistas ||= {}; const v = new Set(d.vistas[g.nivel] || []); if (v.size >= g.mazo.cola.length) v.clear(); v.add(p.i); d.vistas[g.nivel] = [...v]; guardar(d);
       if (bien) {
         g.aciertos++; g.racha++; g.mejor = Math.max(g.mejor, g.racha); const premio = g.racha % CADA === 0; suma = PUNTOS + Math.round(RAPIDEZ * queda / n.seg) + (premio ? PREMIO : 0); g.puntos += suma;
-        if (premio) { dice(`¡${g.racha} seguidas! Esto merece un baile.`, 5); colibri.gesto('fiesta'); } else { dice(alguna(DICE.bien), 4); colibri.gesto('aletea'); }
+        if (premio) { dice(`¡${g.racha} seguidas${m.grupo ? ` de ${g.nombre}` : ''}! Esto merece un baile.`, 5); colibri.gesto('fiesta'); } else { dice(m.grupo ? `¡Muy bien, ${g.nombre}!` : alguna(DICE.bien), 4); colibri.gesto('aletea'); }
       } else {
         g.vidas--; g.racha = 0; g.fallos.push(p); colibri.gesto('triste');
-        dice(!g.vidas ? 'Se acabaron las vidas, ¡pero has volado muy alto!' : g.vidas === 1 ? alguna(DICE.ultima) : alguna(i < 0 ? DICE.tiempo : DICE.mal), 5);
+        dice(m.grupo ? (!g.vidas ? `El equipo ${g.nombre} se queda sin vidas, ¡pero sus puntos cuentan!` : g.vidas === 1 ? `¡Ojo, ${g.nombre}! Os queda una vida.` : alguna(i < 0 ? DICE.tiempo : DICE.mal))
+          : !g.vidas ? 'Se acabaron las vidas, ¡pero has volado muy alto!' : g.vidas === 1 ? alguna(DICE.ultima) : alguna(i < 0 ? DICE.tiempo : DICE.mal), 5);
       }
       caja.querySelector('.jg-marcador').outerHTML = marcador(); caja.querySelector('.jg-ayudas').remove();
-      const fin = !g.vidas || !g.cola[g.n];
+      const sig = siguiente(), otro = sig >= 0 && m.jugs[sig];
       caja.querySelector('.jg-tras').innerHTML = `<p class="jg-exp" role="status"><b>${bien ? `¡Correcto! +${suma} puntos.` : `${i < 0 ? 'Se acabó el tiempo.' : 'No es esa.'} La respuesta es: ${esc(p.ok)}.`}</b> ${esc(p.exp)}</p>
-        <p class="jg-botones"><button type="button" class="btn btn--coral" data-sigue>${fin ? 'Ver mi puntuación' : 'Siguiente pregunta'}</button></p>`;
+        <p class="jg-botones"><button type="button" class="btn btn--coral" data-sigue>${!otro ? (m.grupo ? 'Ver el resultado' : 'Ver mi puntuación') : m.grupo ? `Turno de ${esc(otro.nombre)}` : 'Siguiente pregunta'}</button></p>`;
       const b = caja.querySelector('[data-sigue]'); b.focus({ preventScroll: true }); if (b.getBoundingClientRect().bottom > innerHeight) b.scrollIntoView({ block: 'end', behavior: 'smooth' });
-      g.sigue = () => fin ? final(!!g.vidas) : pregunta();
+      m.sigue = () => { if (!otro) return m.grupo ? podio() : final(g.vidas > 0); m.turno = sig; pregunta(); };
     }
-    g.responde = cerrar;
+    m.responde = cerrar;
     teclas = e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input, textarea, select')) return; const i = +e.key - 1; if (bs[i] && !bs[i].disabled && !cerrada) { e.preventDefault(); cerrar(i); } };
   }
 
   // ---------- Final ----------
+  const repaso = fallos => fallos.length ? `<h3>Para repasar</h3><ul class="jg-repaso">${fallos.map(p => `<li><b>${esc(p.q)}</b><span>${esc(p.ok)}. ${esc(p.exp)}</span></li>`).join('')}</ul>` : '';
   function final(completo) {
-    const g = partida, d = leer(); d.record ||= {}; const previo = d.record[g.id] || 0, record = g.puntos > previo; if (record) { d.record[g.id] = g.puntos; guardar(d); }
+    const g = partida.jugs[0], d = leer(); d.record ||= {}; const previo = d.record[g.nivel] || 0, record = g.puntos > previo; if (record) { d.record[g.nivel] = g.puntos; guardar(d); }
+    alEmpezar = partida.otra;
     pantalla('final', `
-      <p class="jg-tema">Nivel ${NIVELES[g.id].nombre}</p>
+      <p class="jg-tema">Nivel ${NIVELES[g.nivel].nombre}</p>
       <h2>${completo ? '¡Has respondido todas las preguntas!' : 'Fin de la partida'}</h2>
       <p class="jg-total"><b>${num(g.puntos)}</b> puntos</p>
       <p class="jg-titulo">${TITULOS.find(([m]) => g.aciertos >= m)[1]}</p>
       <dl class="jg-cifras"><div><dt>Aciertos</dt><dd>${g.aciertos}</dd></div><div><dt>Mejor racha</dt><dd>${g.mejor}</dd></div><div><dt>${record ? 'Nuevo récord' : 'Tu récord'}</dt><dd>${num(Math.max(previo, g.puntos))}</dd></div></dl>
-      <p class="jg-botones"><button type="button" class="btn btn--coral" data-empezar="${g.id}">Jugar otra vez</button><button type="button" class="jg-suave" data-niveles>Cambiar de nivel</button></p>
-      ${g.fallos.length ? `<h3>Para repasar</h3><ul class="jg-repaso">${g.fallos.map(p => `<li><b>${esc(p.q)}</b><span>${esc(p.ok)}. ${esc(p.exp)}</span></li>`).join('')}</ul>` : ''}`);
+      <p class="jg-botones"><button type="button" class="btn btn--coral" data-empezar>Jugar otra vez</button><button type="button" class="jg-suave" data-niveles>Cambiar de nivel</button></p>
+      ${repaso(g.fallos)}`);
     caja.querySelector('[data-empezar]').focus({ preventScroll: true });
     if (record && g.aciertos) { dice('¡Nuevo récord! Estoy que no quepo en mis plumas.', 7); colibri.gesto('fiesta'); }
     else dice(g.aciertos >= 5 ? '¡Qué buena partida! ¿Echamos otra?' : 'Cada partida enseña algo nuevo. ¿Probamos otra vez?', 6);
+  }
+  function podio() {
+    const orden = [...partida.jugs].sort((a, b) => b.puntos - a.puntos), ganan = orden.filter(j => j.puntos === orden[0].puntos), empate = ganan.length > 1; alEmpezar = partida.otra;
+    pantalla('final', `
+      <p class="jg-tema">Fin de la partida</p>
+      <h2>${empate ? `¡Empate entre ${esc(lista(ganan.map(j => j.nombre)))}!` : `¡Victoria para ${esc(orden[0].nombre)}!`}</h2>
+      <ol class="jg-podio">${orden.map(j => `<li style="--eq:${j.color}"><b class="jg-puesto">${1 + orden.findIndex(o => o.puntos === j.puntos)}</b><span class="jg-nom"><b>${esc(j.nombre)}</b><small>Nivel ${NIVELES[j.nivel].nombre} · ${j.aciertos} de ${j.hechas} aciertos · Mejor racha: ${j.mejor}</small></span><span class="jg-puntos"><b>${num(j.puntos)}</b> puntos</span></li>`).join('')}</ol>
+      <p class="jg-botones"><button type="button" class="btn btn--coral" data-empezar>Jugar la revancha</button><button type="button" class="jg-suave" data-equipos>Cambiar los equipos</button><button type="button" class="jg-suave" data-niveles>Jugar en solitario</button></p>
+      ${repaso(partida.jugs.flatMap(j => j.fallos))}`);
+    caja.querySelector('[data-empezar]').focus({ preventScroll: true });
+    dice(empate ? '¡Empate! Esto pide una revancha.' : `¡Enhorabuena, ${orden[0].nombre}! Qué gran partida, equipos.`, 7); colibri.gesto('fiesta');
   }
 
   caja.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.nivel) normas(d.nivel);
-    else if (d.empezar) empezar(d.empezar);
+    else if ('empezar' in d) alEmpezar?.();
     else if ('niveles' in d) niveles('¿Qué nivel te apetece ahora?');
+    else if ('equipos' in d) formar('¡Me encantan los equipos! Poned vuestros nombres.');
+    else if ('otroEquipo' in d) { recoger(); equipos.push({ nombre: '', nivel: equipos.at(-1).nivel }); formar(); caja.querySelectorAll('.jg-equipo input')[equipos.length - 1].focus(); }
+    else if (d.fuera !== undefined) { recoger(); equipos.splice(+d.fuera, 1); formar(); caja.querySelector('.jg-equipo input').focus(); }
     else if (d.i !== undefined) partida?.responde(+d.i);
     else if ('sigue' in d) partida?.sigue();
     else if ('pista' in d) partida?.pidePista();
@@ -185,7 +258,7 @@ export function juegosView(main) {
 
   niveles('¡Qué alegría que vengas a jugar! Elige un nivel y te cuento las normas.');
   colibri.entrar(caja, () => { // al pulsar al colibrí
-    if (raiz.dataset.pantalla === 'pregunta' && partida?.pista && caja.querySelector('[data-pista]')) partida.pidePista();
+    if (raiz.dataset.pantalla === 'pregunta' && caja.querySelector('[data-pista]')) partida.pidePista();
     else { colibri.gesto('pia'); dice(raiz.dataset.pantalla === 'pregunta' ? 'Esta vez confío en ti.' : '¡Pío! Cuando quieras, jugamos.', 4); }
   });
 }
