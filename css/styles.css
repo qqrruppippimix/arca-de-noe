@@ -390,7 +390,7 @@ body.drawer-open { overflow: hidden; }
 .jg { padding-block: 24px 72px; max-width: 920px; }
 .jg-cabeza h1 { margin-bottom: .15em; }
 .jg-cabeza .lead { margin: 0; }
-.jg:not([data-pantalla=hub]) .jg-cabeza, .jg:is([data-pantalla=pregunta], [data-pantalla=tablero]) .crumbs { display: none; }
+.jg:not([data-pantalla=hub]) .jg-cabeza, .jg:is([data-pantalla=pregunta], [data-pantalla=tablero], [data-pantalla=foto]) .crumbs { display: none; }
 .jugando .top { position: static; }
 .jugando .jg { min-height: 100svh; }
 .jg-escena { display: flex; align-items: flex-end; min-height: 104px; padding: 12px 128px 26px 0; }
@@ -457,7 +457,7 @@ body.drawer-open { overflow: hidden; }
 .jg-repaso { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .jg-repaso b, .jg-repaso span { display: block; }
 /* Portada de los juegos */
-.jg-juegos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.jg-juegos { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 14px; }
 .jg-juego { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 0; border-radius: var(--radius); font: inherit; text-align: left; color: #fff; cursor: pointer; transition: transform .2s; }
 .jg-juego:hover { transform: translateY(-3px); }
 .jg-juego > b { font: 800 26px/1.1 'Archivo', sans-serif; }
@@ -473,9 +473,9 @@ body.drawer-open { overflow: hidden; }
 .jg-marca { color: var(--soft); font-weight: 600; }
 /* Parejas del Arca */
 .pj-arriba .jg-marcador { padding-right: 60px; }
-.jg[data-pantalla=tablero] .jg-escena { min-height: 84px; padding-block: 8px 18px; }
-.jg[data-pantalla=tablero] .jg-caja { padding: 18px clamp(12px, 3vw, 28px) 22px; }
-.jg[data-pantalla=tablero] .jg-tiempo { margin: 6px 0 4px; }
+.jg:is([data-pantalla=tablero], [data-pantalla=foto]) .jg-escena { min-height: 84px; padding-block: 8px 18px; }
+.jg:is([data-pantalla=tablero], [data-pantalla=foto]) .jg-caja { padding: 18px clamp(12px, 3vw, 28px) 22px; }
+.jg:is([data-pantalla=tablero], [data-pantalla=foto]) .jg-tiempo { margin: 6px 0 4px; }
 .pj-viendo .jg-barra i { background: #d08a1d; }
 .pj-linea { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 18px; min-height: 48px; margin-bottom: 8px; }
 .pj-fase { margin: 0; font: 800 20px 'Archivo', sans-serif; outline: 0; }
@@ -504,7 +504,41 @@ body.drawer-open { overflow: hidden; }
 .pj-dato p { margin: 6px 0; }
 .pj-autores { margin-top: 22px; color: var(--soft); font-size: 14px; }
 .pj-autores summary { cursor: pointer; min-height: 32px; }
-@media (max-width: 700px) { .pj-dato { grid-template-columns: 96px 1fr; gap: 12px; } .pj-dato img { width: 96px; height: 96px; } .jg[data-pantalla=tablero] .jg-caja { padding: 12px 10px 14px; } .pj-fase { font-size: 18px; } .pj-arriba .jg-marcador { gap: 8px 10px; padding-right: 44px; flex-wrap: nowrap; white-space: nowrap; } .pj-arriba .jg-puntos b { font-size: 18px; } }
+@media (max-width: 700px) { .pj-dato { grid-template-columns: 96px 1fr; gap: 12px; } .pj-dato img { width: 96px; height: 96px; } .jg:is([data-pantalla=tablero], [data-pantalla=foto]) .jg-caja { padding: 12px 10px 14px; } .pj-fase { font-size: 18px; } .pj-arriba .jg-marcador { gap: 8px 10px; padding-right: 44px; flex-wrap: nowrap; white-space: nowrap; } .pj-arriba .jg-puntos b { font-size: 18px; } }
+/* ¿Quién soy? */
+.jg-juego--quien { background: #8a3324; }
+.jg-juego--quien .jg-dibujo i { width: 120px; background: radial-gradient(circle at 34% 58%, #f2a33a 0 20%, transparent 44%), radial-gradient(circle at 70% 36%, #fff 0 10%, transparent 36%), #3f7f5c; filter: blur(3px); transition: rotate .3s, filter .5s; }
+.jg-juego--quien:hover .jg-dibujo i { filter: blur(1px); }
+.qn { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px 26px; margin-top: 12px; }
+.qn-foto { margin: 0; }
+.qn-marco { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); background: var(--sea); }
+.qn-marco img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .12s linear; }
+.qn-marco img.clara { transition: transform .5s ease-out, filter .5s ease-out; }
+.qn-foto figcaption { min-height: 20px; margin-top: 6px; color: var(--soft); font-size: 14px; }
+.qn .jg-pregunta { margin-bottom: .45em; }
+.qn-ops { grid-template-columns: 1fr; gap: 8px; }
+.qn-ops .jg-op { min-height: 50px; padding-block: 7px; }
+.qn-form { display: flex; gap: 8px; }
+.qn-form input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; }
+.qn-form input::placeholder { color: var(--soft); }
+.qn-nota { min-height: 1.4em; margin: 8px 0 0; font-weight: 600; }
+.qn-pistas { display: grid; gap: 4px; margin: 10px 0 0; }
+.qn-pistas div { display: flex; gap: 8px; line-height: 1.35; }
+.qn-pistas dt { flex: none; color: var(--soft); font-weight: 600; }
+.qn-pistas dd { margin: 0; }
+.qn .jg-botones { margin-top: 10px; }
+.qn-fallo { margin: 0 0 6px; font: 800 19px/1.25 'Archivo', sans-serif; color: light-dark(#a5341c, #ff9d86); }
+.qn-fallo.si { color: light-dark(#226534, #7fd498); }
+.qn-sci { margin: 0; color: var(--soft); }
+@media (max-width: 700px) {
+  .qn { grid-template-columns: 1fr; margin-top: 8px; }
+  .qn-marco { aspect-ratio: auto; height: clamp(170px, 33svh, 340px); }
+  .qn .qn-ops { grid-template-columns: 1fr 1fr; }
+  .qn .qn-ops .jg-op { gap: 8px; padding-inline: 10px; font-size: 16px; }
+  .qn-ops kbd { display: none; }
+  .qn-foto figcaption:empty { display: none; }
+  .qn .jg-pregunta { font-size: 24px; }
+}
 /* Por equipos */
 .jg-porequipos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 14px; padding: 18px 20px; border-radius: var(--radius); background: var(--bg); }
 .jg-porequipos > div { flex: 1 1 260px; }
