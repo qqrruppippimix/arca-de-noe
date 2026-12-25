@@ -1,9 +1,10 @@
 // Página de juegos (#/juegos). Aquí están la portada y «El reto del Arca», preguntas con temporizador y tres vidas, en solitario o por equipos.
-// Los otros juegos: «Parejas del Arca» está en js/parejas.js y «¿Quién soy?», en js/quien.js.
+// Los otros juegos: «Parejas del Arca» está en js/parejas.js «¿Quién soy?», en js/quien.js y «¡Todos al Arca!», en js/todos.js.
 // Las preguntas están en js/juegos/ (un archivo por nivel) y solo se descargan al elegir nivel. El colibrí explica las normas y acompaña.
 import { colibri } from './colibri.js?v=20261225b';
 import { crearParejas } from './parejas.js?v=20261225d';
 import { crearQuien, recordQuien } from './quien.js?v=20261225e';
+import { crearTodos, recordTodos } from './todos.js?v=20261225f';
 import { esc, num } from './util.js?v=20261222j';
 
 const V = '20261225b', VIDAS = 3, CLAVE = 'arca-reto', PUNTOS = 100, RAPIDEZ = 50, CADA = 5, PREMIO = 100;
@@ -43,7 +44,7 @@ export function juegosView(main) {
     <div class="jg-caja"></div>
   </section>`;
   const raiz = main.querySelector('.jg'), caja = raiz.querySelector('.jg-caja'), globo = raiz.querySelector('.jg-dice');
-  let reloj = 0, charla = 0, partida = null, teclas = null, alParar = null, parejas = null, quien = null, actual = 'reto'; // actual: juego que atiende a los niveles y a los equipos
+  let reloj = 0, charla = 0, partida = null, teclas = null, alParar = null, parejas = null, quien = null, todos = null, actual = 'reto'; // actual: juego que atiende a los niveles y a los equipos
   const parar = () => { alParar?.(); alParar = null; clearInterval(reloj); clearTimeout(charla); reloj = charla = 0; speechSynthesis?.cancel?.(); };
   const alTeclado = e => teclas?.(e);
   document.addEventListener('keydown', alTeclado);
@@ -58,19 +59,20 @@ export function juegosView(main) {
   function pantalla(nombre, html) {
     parar(); teclas = null; raiz.dataset.pantalla = nombre; caja.innerHTML = html;
     raiz.querySelector('.crumbs').innerHTML = `<a href="#/">Inicio</a>${titulo ? `<a href="#/juegos" data-hub>Juegos</a><span>${titulo}</span>` : '<span>Juegos</span>'}`;
-    const amplia = !['hub', 'niveles'].includes(nombre) && (innerWidth <= 700 || (['tablero', 'normas', 'foto'].includes(nombre) && innerHeight < 860));
+    const amplia = !['hub', 'niveles'].includes(nombre) && (innerWidth <= 700 || (['tablero', 'normas', 'foto', 'arca'].includes(nombre) && innerHeight < 860));
     document.body.classList.toggle('jugando', amplia); scrollTo({ top: amplia ? raiz.querySelector('.jg-escena').getBoundingClientRect().top + scrollY : 0, behavior: 'instant' });
   }
 
   // ---------- Portada: elegir juego ----------
   function hub(saludo) {
-    partida = null; quien?.fuera(); actual = 'reto'; titulo = ''; const q = recordQuien(), p = (() => { try { return JSON.parse(localStorage.getItem('arca-parejas')) || {}; } catch { return {}; } })(), mejor = Math.max(0, ...Object.values(leer().record || {}));
+    partida = null; quien?.fuera(); todos?.fuera(); actual = 'reto'; titulo = ''; const q = recordQuien(), t = recordTodos(), p = (() => { try { return JSON.parse(localStorage.getItem('arca-parejas')) || {}; } catch { return {}; } })(), mejor = Math.max(0, ...Object.values(leer().record || {}));
     pantalla('hub', `
       <h2>¿A qué jugamos?</h2>
       <div class="jg-juegos">
         <button type="button" class="jg-juego jg-juego--reto" data-juego="reto"><span class="jg-dibujo" aria-hidden="true"><i>?</i><i>!</i></span><b>El reto del Arca</b><span>600 preguntas contra el reloj, en tres niveles. En solitario o por equipos.</span><span class="jg-datos">${mejor ? `Récord: ${num(mejor)}` : 'Pon a prueba lo que sabes'}</span></button>
         <button type="button" class="jg-juego jg-juego--parejas" data-juego="parejas"><span class="jg-dibujo" aria-hidden="true"><i></i><i></i><i></i></span><b>Parejas del Arca</b><span>Memoriza dónde está cada animal y encuentra las parejas antes de que se acabe el tiempo.</span><span class="jg-datos">${p.puntos ? `Récord: ${num(p.puntos)}, nivel ${p.nivel}` : 'Pon a prueba tu memoria'}</span></button>
         <button type="button" class="jg-juego jg-juego--quien" data-juego="quien"><span class="jg-dibujo" aria-hidden="true"><i></i></span><b>¿Quién soy?</b><span>Una foto misteriosa se va aclarando. Adivina qué animal es cuanto antes, en solitario o por equipos.</span><span class="jg-datos">${q ? `Récord: ${num(q)}` : 'Pon a prueba tu vista'}</span></button>
+        <button type="button" class="jg-juego jg-juego--arca" data-juego="arca"><span class="jg-dibujo" aria-hidden="true"><i></i></span><b>¡Todos al Arca!</b><span>El barco zarpa. Manda a cada animal por la puerta de su grupo antes de que se acabe el tiempo.</span><span class="jg-datos">${t ? `Récord: ${num(t)}` : 'Pon a prueba tus reflejos'}</span></button>
       </div>`);
     dice(saludo, 7);
   }
@@ -80,6 +82,11 @@ export function juegosView(main) {
       titulo = '¿Quién soy?'; actual = 'quien';
       quien ||= crearQuien({ caja, dice, pantalla, explicar, alParar: f => { alParar = f; }, alTecla: f => { teclas = f; }, colibri, marcador, podio, esc, num, baraja, alguna });
       quien.niveles('¿Reconoces a un animal con solo verle un trocito? Elige un nivel.'); return;
+    }
+    if (juego === 'arca') {
+      titulo = '¡Todos al Arca!'; actual = 'arca';
+      todos ||= crearTodos({ caja, dice, pantalla, explicar, alParar: f => { alParar = f; }, alTecla: f => { teclas = f; }, colibri, vidas: (v, n) => vidas({ vidas: v }, n), esc, num, baraja, alguna });
+      todos.niveles('¡Todos a bordo! ¿Sabes por qué puerta entra cada uno?'); return;
     }
     titulo = 'Parejas del Arca'; parejas ||= crearParejas({ caja, dice, pantalla, explicar, alParar: f => { alParar = f; }, colibri, vidas: (v, n) => vidas({ vidas: v }, n), esc, num, baraja, alguna }); parejas.inicio();
   }
@@ -279,15 +286,17 @@ export function juegosView(main) {
     dice(empate ? '¡Empate! Esto pide una revancha.' : `¡Enhorabuena, ${orden[0].nombre}! Qué gran partida, equipos.`, 7); colibri.gesto('fiesta');
   }
 
+  const otro = () => ({ quien, arca: todos })[actual]; // juego con sus propios niveles, si no es el de preguntas
   caja.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.pj) parejas.pulsa(b);
     else if (d.qn) quien.pulsa(b);
+    else if (d.ta) todos.pulsa(b);
     else if ('hub' in d) hub('¿A qué te apetece jugar ahora?');
     else if (d.juego) abrir(d.juego);
-    else if (d.nivel) (actual === 'quien' ? quien.normas : normas)(d.nivel);
+    else if (d.nivel) (otro()?.normas || normas)(d.nivel);
     else if ('empezar' in d) alEmpezar?.();
-    else if ('niveles' in d) (actual === 'quien' ? quien.niveles : niveles)('¿Qué nivel te apetece ahora?');
+    else if ('niveles' in d) (otro()?.niveles || niveles)('¿Qué nivel te apetece ahora?');
     else if ('equipos' in d) formar('¡Me encantan los equipos! Poned vuestros nombres.');
     else if ('otroEquipo' in d) { recoger(); equipos.push({ nombre: '', nivel: equipos.at(-1).nivel }); formar(); caja.querySelectorAll('.jg-equipo input')[equipos.length - 1].focus(); }
     else if (d.fuera !== undefined) { recoger(); equipos.splice(+d.fuera, 1); formar(); caja.querySelector('.jg-equipo input').focus(); }
@@ -304,6 +313,7 @@ export function juegosView(main) {
     if (raiz.dataset.pantalla === 'pregunta' && caja.querySelector('[data-pista]')) partida.pidePista();
     else if (raiz.dataset.pantalla === 'tablero') { if (!parejas.ayuda()) dice('Esta vez confío en tu memoria.', 3); }
     else if (raiz.dataset.pantalla === 'foto') { if (!quien.ayuda()) dice('¡Tú puedes! Mira los colores y las formas.', 3); }
+    else if (raiz.dataset.pantalla === 'arca') { if (!todos.ayuda()) dice('¡Corre, que zarpa!', 3); }
     else { colibri.gesto('pia'); dice(raiz.dataset.pantalla === 'pregunta' ? 'Esta vez confío en ti.' : '¡Pío! Cuando quieras, jugamos.', 4); }
   });
 }

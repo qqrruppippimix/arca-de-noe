@@ -24,6 +24,7 @@ js/eventos.js     Evento especial al entrar en un grupo: 15 segundos de vídeo r
 js/juegos.js      Página de juegos: «El reto del Arca», preguntas con temporizador y tres vidas
 js/parejas.js     «Parejas del Arca», juego de memoria con fotos (animales en js/juegos/animales.js)
 js/quien.js       «¿Quién soy?», adivinar el animal de una foto que se aclara (animales y pistas en js/juegos/quien.js)
+js/todos.js       «¡Todos al Arca!», clasificar animales por grupo antes de que zarpe el barco (usa js/juegos/quien.js)
 js/juegos/        Las preguntas, un archivo por nivel (ninos, aficionados, expertos) y una pregunta por línea
 js/app.js         Rutas y vistas: portada, carpetas, ficha, búsqueda y créditos
 ```
